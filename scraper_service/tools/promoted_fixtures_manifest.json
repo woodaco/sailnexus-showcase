@@ -1,0 +1,6 @@
+{
+  "version": "1.0",
+  "description": "Sidecar registry of fixtures promoted from approved moderation. Distinct from capture_manifest.json (hand-curated URLs) — this file is managed by the fixture promotion pipeline and should not be edited by hand.",
+  "last_updated": null,
+  "fixtures": {}
+}

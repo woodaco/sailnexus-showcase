@@ -1,0 +1,11 @@
+{
+  "id": "{{id}}",
+  "object": "event",
+  "api_version": "{{api_version}}",
+  "created": {{created}},
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": null, "idempotency_key": null },
+  "type": "{{type}}",
+  "data": { "object": {{object}} }
+}

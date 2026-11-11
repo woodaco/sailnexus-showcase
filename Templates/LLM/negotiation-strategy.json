@@ -1,0 +1,179 @@
+{
+    "targetPrice": 0,
+    "strategy": {
+        "approachType": "Collaborative/Competitive/Problem-Solving",
+        "walkAwayPrice": 0,
+        "openingOffer": 0,
+        "timeStrategy": "immediate/patient/deadline-driven",
+        "negotiationStyle": "direct/diplomatic/analytical",
+        "pricingStrategy": {
+            "initialOfferRatio": 0.85,
+            "concessionPlan": [
+                {
+                    "stepNumber": 1,
+                    "pricePoint": 0,
+                    "concessionReason": "justification",
+                    "conditions": ["requirements for this concession"],
+                    "expectedResponse": "likely seller reaction"
+                }
+            ],
+            "priceJustification": ["reasons for price target"],
+            "alternativeValuePropositions": [
+                {
+                    "type": "closing speed/terms/etc",
+                    "description": "specific offer",
+                    "estimatedValue": 0,
+                    "feasibility": "High/Medium/Low"
+                }
+            ]
+        },
+        "relationshipApproach": "professional/personal/business-focused"
+    },
+    "leveragePoints": {
+        "priceJustifications": [
+            {
+                "reason": "specific market factor",
+                "evidenceType": "comparable sales/market data/condition",
+                "priceImpact": 0,
+                "strength": "Strong/Medium/Weak",
+                "documentation": ["supporting evidence"]
+            }
+        ],
+        "marketConditions": ["current market factors favoring buyer"],
+        "boatSpecificIssues": [
+            {
+                "issueType": "maintenance/upgrade/age",
+                "description": "specific concern",
+                "repairCost": 0,
+                "urgency": "Immediate/Soon/Future",
+                "negotiationValue": 0
+            }
+        ],
+        "timingAdvantages": ["seasonal/market timing benefits"],
+        "sellerMotivation": {
+            "motivationType": "assessed motivation",
+            "urgencyLevel": "Low/Medium/High",
+            "indicators": ["signs of motivation"],
+            "leverageOpportunities": ["ways to capitalize"]
+        },
+        "buyerAdvantages": ["specific buyer strengths"]
+    },
+    "tactics": {
+        "keyTalkingPoints": [
+            {
+                "point": "negotiation argument",
+                "context": "when to use",
+                "supportingEvidence": ["backup data"],
+                "timing": "early/mid/late negotiation",
+                "expectedResponse": "likely reaction"
+            }
+        ],
+        "concessionsToRequest": [
+            {
+                "type": "price/terms/equipment",
+                "description": "specific request",
+                "estimatedValue": 0,
+                "priority": "High/Medium/Low",
+                "justification": "reasoning for request"
+            }
+        ],
+        "emotionalApproach": "logical/emotional/mixed",
+        "anchoringStrategy": {
+            "anchorPoint": 0,
+            "justification": "reasoning for anchor",
+            "presentation": "how to present"
+        }
+    },
+    "preparation": {
+        "researchNeeded": [
+            {
+                "task": "research item",
+                "sources": ["where to find info"],
+                "priority": "High/Medium/Low",
+                "timeRequired": "estimated time"
+            }
+        ],
+        "documentsToGather": [
+            {
+                "document": "specific document",
+                "purpose": "why needed",
+                "source": "where to get",
+                "urgency": "High/Medium/Low"
+            }
+        ],
+        "expertsToConsult": [
+            {
+                "expertType": "surveyor/mechanic/etc",
+                "purpose": "consultation goal",
+                "timing": "before/during/after negotiation",
+                "estimatedCost": 0
+            }
+        ],
+        "financingPreparation": {
+            "preApprovalStatus": "recommended status",
+            "downPaymentReady": true,
+            "negotiationLeverage": "how financing helps"
+        }
+    },
+    "riskMitigation": {
+        "contingencies": [
+            {
+                "contingency": "specific protection",
+                "purpose": "what it protects against",
+                "conditions": ["trigger conditions"],
+                "timeframe": "duration"
+            }
+        ],
+        "exitStrategies": [
+            {
+                "scenario": "when to walk away",
+                "action": "how to exit gracefully",
+                "consequences": ["what happens next"]
+            }
+        ]
+    },
+    "expectedOutcome": {
+        "likelyFinalPrice": 0,
+        "negotiationDuration": "estimated timeframe",
+        "successProbability": 75,
+        "bestCaseScenario": {
+            "finalPrice": 0,
+            "concessions": ["additional gains"],
+            "timeline": "completion time"
+        },
+        "worstCaseScenario": {
+            "finalPrice": 0,
+            "conditions": ["unfavorable terms"],
+            "timeline": "extended negotiation"
+        },
+        "mostLikelyScenario": {
+            "finalPrice": 0,
+            "concessions": ["expected compromises"],
+            "timeline": "realistic timeframe"
+        }
+    },
+    "phaseStrategy": [
+        {
+            "phaseName": "Initial Contact/Discovery/Negotiation/Closing",
+            "objectives": ["phase goals"],
+            "tactics": ["specific actions"],
+            "expectedOutcome": "phase result",
+            "duration": "time estimate"
+        }
+    ],
+    "contingencyPlans": [
+        {
+            "scenario": "possible situation",
+            "response": "planned reaction",
+            "tactics": ["alternative approaches"],
+            "probability": "likelihood"
+        }
+    ],
+    "communicationStrategy": {
+        "communicationStyle": "professional/friendly/direct",
+        "keyMessages": ["core messages to convey"],
+        "channelPreference": "email/phone/in-person",
+        "timingStrategy": "when to contact"
+    },
+    "analysisDate": "2024-07-04"
+}

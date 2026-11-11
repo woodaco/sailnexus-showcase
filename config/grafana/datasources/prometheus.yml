@@ -1,0 +1,81 @@
+# Grafana Datasource Configuration for Prometheus
+# This file is automatically loaded by Grafana on startup
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+    
+    # Basic auth (if needed)
+    # basicAuth: true
+    # basicAuthUser: admin
+    # secureJsonData:
+    #   basicAuthPassword: password
+    
+    jsonData:
+      timeInterval: "15s"
+      httpMethod: "POST"
+      manageAlerts: true
+      alertmanagerUid: alertmanager
+      
+      # Custom headers
+      customQueryParameters: ""
+      
+      # Prometheus specific settings
+      prometheusType: "Prometheus"
+      prometheusVersion: "2.40.0"
+      
+      # Query optimization
+      queryTimeout: "60s"
+      timeInterval: "15s"
+      
+      # Enable exemplars
+      exemplarTraceIdDestinations:
+        - name: trace_id
+          datasourceUid: jaeger
+    
+    uid: prometheus_uid
+    version: 1
+
+  # Alertmanager datasource (if available)
+  - name: Alertmanager
+    type: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    editable: true
+    
+    jsonData:
+      implementation: "prometheus"
+      handleGrafanaManagedAlerts: true
+    
+    uid: alertmanager
+    version: 1
+
+  # Loki for logs (if available)
+  # - name: Loki
+  #   type: loki
+  #   access: proxy
+  #   url: http://loki:3100
+  #   editable: true
+  #   
+  #   jsonData:
+  #     maxLines: 1000
+  #     timeout: 60s
+  #     
+  #   uid: loki_uid
+  #   version: 1
+
+  # Jaeger for tracing (if available)
+  # - name: Jaeger
+  #   type: jaeger
+  #   access: proxy
+  #   url: http://jaeger:16686
+  #   editable: true
+  #   
+  #   uid: jaeger
+  #   version: 1

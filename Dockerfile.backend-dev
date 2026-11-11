@@ -1,0 +1,65 @@
+# Development-mode backend image. Runs `dotnet watch` against a
+# bind-mounted source tree for hot reload. Production image is still
+# the multi-stage Dockerfile in this repo root.
+FROM mcr.microsoft.com/dotnet/sdk:9.0
+
+WORKDIR /src
+
+# Tools: curl for healthchecks, docker CLI so the running backend can
+# talk to the host Docker daemon via the mounted /var/run/docker.sock
+# (ManagedLlmOrchestrator spawns llama-server containers this way).
+#
+# The whole apt block is wrapped in a retry loop because BuildKit's
+# build sandbox occasionally cannot resolve apt mirrors — most often on
+# hosts where /etc/resolv.conf points at systemd-resolved (127.0.0.53),
+# and the BuildKit netns has no fallback. The host-level fix is
+# `./scripts/setup-host.sh` (writes explicit DNS into
+# /etc/docker/daemon.json). This retry loop is the secondary defense
+# against transient apt mirror flakes; if it exhausts all attempts, the
+# error message points at setup-host.sh so the operator knows what to
+# do. Mirrors the retry pattern used for `dotnet restore` in the main
+# Dockerfile.
+RUN for i in 1 2 3 4 5; do \
+        echo "apt install attempt $i/5" && \
+        apt-get update \
+        && apt-get install -y --no-install-recommends curl ca-certificates gnupg \
+        && install -m 0755 -d /etc/apt/keyrings \
+        && curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg \
+        && chmod a+r /etc/apt/keyrings/docker.gpg \
+        && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable" > /etc/apt/sources.list.d/docker.list \
+        && apt-get update \
+        && apt-get install -y --no-install-recommends docker-ce-cli procps \
+        && rm -rf /var/lib/apt/lists/* \
+        && break || \
+        (echo "apt install failed (likely BuildKit DNS — see scripts/setup-host.sh on the host); sleeping ${i}0s..." && sleep ${i}0); \
+        if [ "$i" = "5" ]; then \
+            echo "FATAL: apt install failed 5 times. Run ./scripts/setup-host.sh on the host to configure BuildKit DNS, then rebuild."; \
+            exit 1; \
+        fi; \
+    done
+
+# Install vsdbg so VS Code's "Docker Attach" launch config can debug the
+# running process with breakpoints. Installed to /vsdbg to match the path
+# referenced in .vscode/launch.json.
+RUN curl -fsSL https://aka.ms/getvsdbgsh | bash /dev/stdin -v latest -l /vsdbg
+
+# Warm the NuGet cache by restoring against just the csproj, so a later
+# source-only change doesn't blow away the restore layer.
+COPY SailNexus.csproj ./
+RUN dotnet restore SailNexus.csproj
+
+ENV ASPNETCORE_URLS=http://+:7107 \
+    ASPNETCORE_ENVIRONMENT=Development \
+    DOTNET_USE_POLLING_FILE_WATCHER=1 \
+    DOTNET_WATCH_SUPPRESS_MSBUILD_INCREMENTALISM=1
+
+EXPOSE 7107
+
+# Source is bind-mounted at runtime; `dotnet watch` picks up edits and
+# restarts the process in place. --no-hot-reload because several of our
+# EF-based startup flows don't survive MetadataUpdate.
+ENTRYPOINT ["dotnet", "watch", "run", \
+    "--project", "SailNexus.csproj", \
+    "--no-hot-reload", \
+    "--urls", "http://+:7107", \
+    "--no-launch-profile"]

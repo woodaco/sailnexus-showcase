@@ -1,0 +1,151 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SailNexus.Tests</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <BaseOutputPath>bin\E2E\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\E2E\</BaseIntermediateOutputPath>
+    <!-- VSTest / Visual Studio Test Window honor this MSBuild property when
+         dotnet test or Test Explorer (C# Dev Kit) runs this project.
+         Drives ASPNETCORE_ENVIRONMENT + E2E_USE_EXTERNAL_STACK + base URL
+         + JWT triple. Unit + Frontend test projects don't set this so they
+         keep their defaults. The two fake VS Code settings keys
+         (dotnet.unitTests.runSettingsPath, omnisharp.testRunSettings) are
+         not honored by C# Dev Kit; this is the real wiring. -->
+    <RunSettingsFilePath>$(MSBuildThisFileDirectory)E2E\e2e.runsettings</RunSettingsFilePath>
+  </PropertyGroup>
+
+  <!-- Web SDK implicit usings that test files depend on -->
+  <ItemGroup>
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.AspNetCore.Hosting" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Routing" />
+    <Using Include="Microsoft.Extensions.Configuration" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <Using Include="System.Net.Http.Json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="E2E/**/*.cs" />
+    <None Include="E2E/**/*.feature" />
+    <!-- xunit.runner.json must sit next to the test assembly, not in an
+         E2E/ subdirectory. Use Link to flatten the output path. Without
+         this xUnit silently ignores the file and parallelizes test
+         collections, which causes /api/admin/test-fixtures/reset calls
+         from different feature collections to clobber each other. -->
+    <Content Include="E2E\xunit.runner.json" Link="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    Reqnroll's `GenerateReqnrollFilesForBuild` target writes
+    `*.feature.cs` files into the source tree (e.g. E2E/Features/PageHealth.feature.cs)
+    DURING the build, populating @(ReqnrollGeneratedFiles).
+
+    With EnableDefaultItems=false + an explicit `<Compile Include="E2E/**/*.cs" />`
+    glob, the glob is evaluated at MSBuild parse time — BEFORE codegen runs —
+    so on a fresh checkout (CI) the generated files exist on disk only AFTER
+    the parse, missing from @(Compile), and the resulting test assembly has
+    zero Reqnroll-generated test classes. The TRX comes back with
+    "No test matches the given testcase filter" and the job greenlights an
+    empty suite.
+
+    Locally the files already exist from prior builds, so the glob catches
+    them and the local build looks fine — masking the bug.
+
+    Fix: re-inject @(ReqnrollGeneratedFiles) into @(Compile) AFTER codegen
+    runs, BEFORE CoreCompile. Idempotent — Exclude="@(Compile)" prevents
+    double-listing on incremental builds where the source tree already has
+    the files.
+  -->
+  <!--
+    Reqnroll 2.0.3 ships its own IncludeCodeBehindFilesInProject target
+    (~/.nuget/packages/reqnroll.tools.msbuild.generation/2.0.3/build/
+    Reqnroll.Tools.MsBuild.Generation.targets) — but its <Compile>
+    inject is gated on `Condition="'$(UsingMicrosoftNETSdk)' != 'true'"`,
+    skipping SDK-style projects on the assumption the SDK's default
+    Compile glob will pick up the generated files. We've disabled
+    `EnableDefaultItems` and use an explicit `E2E/**/*.cs` glob, so
+    NEITHER side wires the generated files in: the SDK glob is off,
+    and Reqnroll's branch is skipped because we ARE using the SDK.
+    Result: zero Reqnroll-generated test classes in the assembly,
+    `dotnet test` with the Category=e2e filter matches zero tests, and
+    the TRX is empty. Reproducible after a clean checkout.
+  -->
+  <Target Name="IncludeReqnrollGeneratedFiles"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="UpdateFeatureFilesInProject">
+    <ItemGroup>
+      <Compile Include="@(ReqnrollGeneratedFiles)" Exclude="@(Compile)" />
+    </ItemGroup>
+    <Message Importance="high"
+             Text="Reqnroll: injected @(ReqnrollGeneratedFiles->Count()) generated files into @(Compile)" />
+  </Target>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SailNexus.csproj" />
+    <!-- Explicit reference to the test-contract DTOs (also pulled in
+         transitively via SailNexus.csproj). Keeping it explicit makes
+         the dependency obvious to anyone tracing where E2ESeedSnapshot
+         comes from. -->
+    <ProjectReference Include="..\src\SailNexus.Testing.Contracts\SailNexus.Testing.Contracts.csproj" />
+    <ProjectReference Include="SailNexus.Tests.Unit.csproj" />
+  </ItemGroup>
+
+  <!--
+    Historical: there was a BeforeTargets="VSTest" hook here that ran
+    ./scripts/e2e-stack.sh up unconditionally so any path to "run E2E
+    tests" (CLI, Test Explorer, launch configs, wrapper) brought up
+    the stack first. The intent was sound — "no way to silently test
+    against a stale backend container" — but the implementation
+    misfired badly because the hook also fires for ANY dotnet test
+    against any solution that includes this csproj:
+
+      - dotnet test SailNexus.ci.slnf (unit tests filtered to exclude
+        E2E) — still brought up the e2e stack
+      - Pressing F5 against any test file in VS Code — same
+      - The unit-tests CI step — same
+
+    The fallout: the dev stack and the e2e stack ended up running side
+    by side on the operator's machine repeatedly, and on the
+    self-hosted CI runner. The escape-hatch env var only mitigated
+    paths where the operator remembered to set it.
+
+    Replaced with an explicit-entry-point model:
+      ./scripts/e2e-stack.sh test  → brings the stack up, runs tests,
+                                     tears down. Uses the stack-lock
+                                     mutex; coexists safely with dev.
+      ./scripts/e2e-stack.sh up    → manual bring-up for ad-hoc work.
+
+    If you `dotnet test Tests/SailNexus.Tests.E2E.csproj` directly,
+    you are responsible for `./scripts/e2e-stack.sh up` first. The
+    test fixture verifies the backend is reachable on boot and
+    fails fast with a clear message if the stack isn't running.
+  -->
+
+
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.40.0" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="Reqnroll" Version="2.0.3" />
+    <PackageReference Include="Reqnroll.xUnit" Version="2.0.3" />
+  </ItemGroup>
+
+</Project>

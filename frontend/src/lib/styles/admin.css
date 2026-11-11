@@ -1,0 +1,1131 @@
+/* Admin Styles - Light/Dark Mode Support
+ * Light mode: Clean, professional with subtle ocean tints
+ * Dark mode: Gaming/cyber aesthetic with glows and gradients
+ */
+
+:global(.cyber-card) {
+  @apply border backdrop-blur-md transition-all duration-300 relative overflow-hidden rounded-lg;
+  /* Light mode defaults */
+  border-color: hsl(var(--border));
+  background: linear-gradient(to bottom right, hsl(var(--card)), hsl(var(--card) / 0.95));
+  box-shadow: 0 4px 20px -5px hsl(214 84% 45% / 0.15);
+}
+
+:global(.dark .cyber-card) {
+  @apply border-ocean-600 bg-gradient-to-br from-neutral-800 via-neutral-700 to-ocean-900;
+  background-color: rgb(23 23 23 / 0.92);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 0 0 0 hsl(214 84% 45% / 0.2);
+}
+
+:global(.cyber-card:hover) {
+  border-color: hsl(214 84% 45% / 0.5);
+  box-shadow: 0 8px 30px -8px hsl(214 84% 45% / 0.25);
+}
+
+:global(.dark .cyber-card:hover) {
+  @apply border-ocean-400;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3), 0 0 20px hsl(214 84% 45% / 0.3);
+}
+
+:global(.cyber-card::before) {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(214 84% 45% / 0.3), transparent);
+  animation: scan 3s infinite;
+}
+
+:global(.dark .cyber-card::before) {
+  background: linear-gradient(90deg, transparent, hsl(214 84% 45% / 0.5), transparent);
+}
+
+:global(.command-card) {
+  @apply border backdrop-blur-md transition-all duration-300 rounded-lg;
+  border-color: hsl(var(--border));
+  background: linear-gradient(to bottom right, hsl(var(--card)), hsl(var(--card) / 0.95));
+  box-shadow: 0 4px 20px -5px hsl(214 84% 45% / 0.15);
+}
+
+:global(.dark .command-card) {
+  @apply border-ocean-400 bg-gradient-to-br from-ocean-900 via-neutral-800 to-purple-900;
+  background-color: rgba(15, 23, 42, 0.92);
+  border-color: hsl(214 84% 45% / 0.5);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 0 0 0 hsl(214 84% 45% / 0.2);
+  animation: command-glow 4s ease-in-out infinite alternate;
+}
+
+:global(.command-card:hover) {
+  border-color: hsl(214 84% 45% / 0.6);
+  box-shadow: 0 8px 30px -8px hsl(214 84% 45% / 0.25);
+}
+
+:global(.dark .command-card:hover) {
+  @apply border-ocean-300;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3), 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+:global(.gaming-card) {
+  @apply border backdrop-blur-md transition-all duration-300 rounded-lg;
+  @apply hover:transform hover:scale-[1.02];
+  border-color: hsl(var(--border));
+  background: linear-gradient(to bottom right, hsl(var(--card)), hsl(var(--card) / 0.95));
+  box-shadow: 0 4px 20px -5px hsl(270 70% 50% / 0.15);
+}
+
+:global(.dark .gaming-card) {
+  @apply border-purple-400 bg-gradient-to-br from-purple-900 via-slate-800 to-pink-900;
+  background-color: rgba(15, 23, 42, 0.92);
+  border-color: rgba(196, 181, 253, 0.5);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 0 0 0 rgba(196, 181, 253, 0.2);
+}
+
+:global(.gaming-card:hover) {
+  border-color: hsl(270 70% 60% / 0.5);
+  box-shadow: 0 8px 30px -8px hsl(270 70% 50% / 0.25);
+}
+
+:global(.dark .gaming-card:hover) {
+  @apply border-purple-300;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(196, 181, 253, 0.3);
+}
+
+:global(.maritime-card) {
+  @apply border backdrop-blur-md transition-all duration-300 rounded-lg;
+  border-color: hsl(var(--border));
+  background: linear-gradient(to bottom right, hsl(var(--card)), hsl(var(--card) / 0.95));
+  box-shadow: 0 4px 20px -5px hsl(187 85% 43% / 0.15);
+}
+
+:global(.dark .maritime-card) {
+  @apply border-aqua-400 bg-gradient-to-br from-aqua-900 via-neutral-800 to-aqua-900;
+  background-color: rgba(15, 23, 42, 0.92);
+  border-color: hsl(187 85% 43% / 0.5);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 0 0 0 hsl(187 85% 43% / 0.2);
+}
+
+:global(.maritime-card:hover) {
+  border-color: hsl(187 85% 50% / 0.5);
+  box-shadow: 0 8px 30px -8px hsl(187 85% 43% / 0.25);
+}
+
+:global(.dark .maritime-card:hover) {
+  @apply border-aqua-300;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3), 0 0 20px hsl(187 85% 43% / 0.3);
+}
+
+:global(.danger-card) {
+  @apply border backdrop-blur-md transition-all duration-300 rounded-lg;
+  border-color: hsl(0 84% 60% / 0.3);
+  background: linear-gradient(to bottom right, hsl(var(--card)), hsl(0 84% 95% / 0.3));
+  box-shadow: 0 4px 20px -5px hsl(0 84% 60% / 0.15);
+}
+
+:global(.dark .danger-card) {
+  @apply border-red-400 bg-gradient-to-br from-red-900 via-slate-800 to-orange-900;
+  background-color: rgba(15, 23, 42, 0.92);
+  border-color: rgba(248, 113, 113, 0.5);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 0 0 0 rgba(248, 113, 113, 0.2);
+}
+
+:global(.danger-card:hover) {
+  border-color: hsl(0 84% 60% / 0.5);
+  box-shadow: 0 8px 30px -8px hsl(0 84% 60% / 0.25);
+}
+
+:global(.dark .danger-card:hover) {
+  @apply border-red-300;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(248, 113, 113, 0.3);
+}
+
+:global(.metric-display) {
+  animation: metric-pulse 2s ease-in-out infinite;
+  transition: all 0.3s ease-out;
+  position: relative;
+  z-index: 2;
+}
+
+:global(.metric-display:hover) {
+  animation: maritime-highlight 0.6s ease-out, metric-pulse 1s ease-in-out infinite;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+:global(.holographic-text) {
+  @apply font-sans transition-all duration-300;
+  color: hsl(214 84% 45%);
+}
+
+:global(.dark .holographic-text) {
+  @apply bg-gradient-to-r from-ocean-300 via-ocean-400 to-purple-400 bg-clip-text text-transparent;
+  text-shadow:
+    0 0 10px rgba(6, 182, 212, 0.4),
+    0 0 20px rgba(59, 130, 246, 0.2),
+    0 0 30px rgba(147, 51, 234, 0.1);
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.3));
+}
+
+:global(.holographic-text:hover) {
+  color: hsl(214 84% 55%);
+}
+
+:global(.dark .holographic-text:hover) {
+  animation: maritime-highlight 0.8s ease-out;
+  text-shadow:
+    0 0 15px rgba(6, 182, 212, 0.6),
+    0 0 30px rgba(59, 130, 246, 0.4),
+    0 0 45px rgba(147, 51, 234, 0.2);
+  filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.5));
+}
+
+:global(.cyber-button) {
+  @apply bg-gradient-to-r from-ocean-500 to-ocean-600 text-white;
+  @apply border border-ocean-600 rounded-lg px-4 py-2;
+  @apply transition-all duration-300;
+  @apply hover:from-ocean-400 hover:to-ocean-500;
+  @apply hover:shadow-lg;
+  @apply active:scale-95;
+  position: relative;
+  overflow: hidden;
+}
+
+:global(.cyber-button::before) {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+:global(.cyber-button:hover::before) {
+  left: 100%;
+}
+
+:global(.command-button) {
+  @apply bg-gradient-to-r from-ocean-500 to-purple-600 text-white;
+  @apply border border-ocean-400 rounded-lg px-4 py-2;
+  @apply transition-all duration-300;
+  @apply hover:from-ocean-400 hover:to-purple-500;
+  @apply hover:shadow-lg;
+}
+
+:global(.maritime-button) {
+  @apply bg-gradient-to-r from-aqua-500 to-aqua-600 text-white;
+  @apply border border-aqua-400 rounded-lg px-4 py-2;
+  @apply transition-all duration-300;
+  @apply hover:from-aqua-400 hover:to-aqua-500;
+  @apply hover:shadow-lg;
+}
+
+:global(.cyber-input) {
+  @apply border rounded-lg px-3 py-2 transition-all duration-300;
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+:global(.cyber-input::placeholder) {
+  color: hsl(var(--muted-foreground));
+}
+
+:global(.cyber-input:focus) {
+  border-color: hsl(214 84% 45%);
+  box-shadow: 0 0 0 2px hsl(214 84% 45% / 0.2);
+}
+
+:global(.dark .cyber-input) {
+  @apply bg-neutral-800 border-ocean-600 text-ocean-100 placeholder-ocean-400;
+}
+
+:global(.dark .cyber-input:focus) {
+  @apply border-ocean-400;
+  box-shadow: 0 0 0 2px hsl(214 84% 45% / 0.3);
+}
+
+:global(.cyber-select) {
+  @apply border rounded-lg px-3 py-2;
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+:global(.cyber-select:focus) {
+  border-color: hsl(214 84% 45%);
+  box-shadow: 0 0 0 2px hsl(214 84% 45% / 0.2);
+}
+
+:global(.dark .cyber-select) {
+  @apply bg-neutral-800 border-ocean-600 text-ocean-100;
+}
+
+:global(.dark .cyber-select:focus) {
+  @apply border-ocean-400;
+}
+
+:global(.status-active) {
+  background: linear-gradient(to right, hsl(142 71% 45% / 0.1), hsl(160 84% 39% / 0.1));
+  border-color: hsl(142 71% 45% / 0.3);
+  color: hsl(142 71% 35%);
+}
+
+:global(.dark .status-active) {
+  background: linear-gradient(to right, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.2));
+  border-color: rgba(74, 222, 128, 0.3);
+  color: hsl(142 71% 65%);
+}
+
+:global(.status-inactive) {
+  background: linear-gradient(to right, hsl(var(--muted) / 0.2), hsl(var(--muted) / 0.2));
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+:global(.dark .status-inactive) {
+  background: linear-gradient(to right, hsl(0 0% 50% / 0.2), hsl(0 0% 50% / 0.2));
+  border-color: hsl(0 0% 40% / 0.3);
+  color: hsl(0 0% 70%);
+}
+
+:global(.status-error) {
+  background: linear-gradient(to right, hsl(0 84% 60% / 0.1), hsl(25 95% 53% / 0.1));
+  border-color: hsl(0 84% 60% / 0.3);
+  color: hsl(0 84% 40%);
+}
+
+:global(.dark .status-error) {
+  background: linear-gradient(to right, rgba(239, 68, 68, 0.2), rgba(249, 115, 22, 0.2));
+  border-color: rgba(248, 113, 113, 0.3);
+  color: hsl(0 84% 70%);
+}
+
+:global(.status-warning) {
+  background: linear-gradient(to right, hsl(38 92% 50% / 0.1), hsl(38 92% 50% / 0.1));
+  border-color: hsl(38 92% 50% / 0.3);
+  color: hsl(38 92% 35%);
+}
+
+:global(.dark .status-warning) {
+  background: linear-gradient(to right, rgba(234, 179, 8, 0.2), rgba(245, 158, 11, 0.2));
+  border-color: rgba(250, 204, 21, 0.3);
+  color: hsl(38 92% 70%);
+}
+
+:global(.metric-card) {
+  @apply border-2 transition-all duration-500 ease-out cursor-pointer rounded-lg;
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  box-shadow: 0 4px 20px -5px hsl(214 84% 45% / 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+:global(.dark .metric-card) {
+  border-image: linear-gradient(45deg,
+    rgba(6, 182, 212, 0.8),
+    rgba(59, 130, 246, 0.6),
+    rgba(147, 51, 234, 0.4),
+    rgba(6, 182, 212, 0.8)) 1;
+  background: linear-gradient(135deg,
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(30, 41, 59, 0.85) 25%,
+    rgba(20, 35, 55, 0.90) 50%,
+    rgba(25, 40, 65, 0.85) 75%,
+    rgba(15, 23, 42, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(6, 182, 212, 0.2),
+    inset 0 -1px 0 rgba(147, 51, 234, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(6, 182, 212, 0.3),
+    0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+:global(.metric-card::before) {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, hsl(214 84% 45% / 0.05), transparent);
+  transition: left 0.6s ease-out;
+  z-index: 1;
+}
+
+:global(.dark .metric-card::before) {
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(6, 182, 212, 0.1),
+    rgba(147, 51, 234, 0.1),
+    transparent);
+}
+
+:global(.metric-card:hover::before) {
+  left: 100%;
+}
+
+:global(.metric-card:hover) {
+  transform: translateY(-2px);
+  border-color: hsl(214 84% 45% / 0.5);
+  box-shadow: 0 8px 30px -8px hsl(214 84% 45% / 0.2);
+}
+
+:global(.dark .metric-card:hover) {
+  transform: translateY(-4px) scale(1.02);
+  border-image: linear-gradient(45deg,
+    rgba(6, 182, 212, 1.0),
+    rgba(59, 130, 246, 0.8),
+    rgba(147, 51, 234, 0.6),
+    rgba(6, 182, 212, 1.0)) 1;
+  box-shadow:
+    inset 0 1px 0 rgba(6, 182, 212, 0.4),
+    inset 0 -1px 0 rgba(147, 51, 234, 0.2),
+    0 12px 48px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(6, 182, 212, 0.6),
+    0 0 40px rgba(6, 182, 212, 0.3),
+    0 0 80px rgba(59, 130, 246, 0.2);
+}
+
+/* Metric Card Variants - Light Mode Bases */
+:global(.metric-card-emerald) {
+  @apply border-2 transition-all duration-500 ease-out cursor-pointer rounded-lg;
+  border-color: hsl(160 84% 39% / 0.3);
+  background: hsl(var(--card));
+  box-shadow: 0 4px 20px -5px hsl(160 84% 39% / 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+:global(.dark .metric-card-emerald) {
+  border-image: linear-gradient(45deg,
+    rgba(16, 185, 129, 0.8),
+    rgba(34, 197, 94, 0.6),
+    rgba(20, 184, 166, 0.4),
+    rgba(16, 185, 129, 0.8)) 1;
+  background: linear-gradient(135deg,
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(20, 40, 35, 0.85) 25%,
+    rgba(15, 35, 30, 0.90) 50%,
+    rgba(25, 45, 40, 0.85) 75%,
+    rgba(15, 23, 42, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(16, 185, 129, 0.2),
+    inset 0 -1px 0 rgba(20, 184, 166, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(16, 185, 129, 0.3),
+    0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+:global(.metric-card-emerald:hover) {
+  transform: translateY(-2px);
+  border-color: hsl(160 84% 39% / 0.5);
+}
+
+:global(.dark .metric-card-emerald:hover) {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    inset 0 1px 0 rgba(16, 185, 129, 0.4),
+    0 0 40px rgba(16, 185, 129, 0.3);
+}
+
+:global(.metric-card-purple) {
+  @apply border-2 transition-all duration-500 ease-out cursor-pointer rounded-lg;
+  border-color: hsl(270 70% 50% / 0.3);
+  background: hsl(var(--card));
+  box-shadow: 0 4px 20px -5px hsl(270 70% 50% / 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+:global(.dark .metric-card-purple) {
+  border-image: linear-gradient(45deg,
+    rgba(147, 51, 234, 0.8),
+    rgba(168, 85, 247, 0.6),
+    rgba(192, 132, 252, 0.4),
+    rgba(147, 51, 234, 0.8)) 1;
+  background: linear-gradient(135deg,
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(35, 20, 40, 0.85) 25%,
+    rgba(30, 15, 45, 0.90) 50%,
+    rgba(40, 25, 50, 0.85) 75%,
+    rgba(15, 23, 42, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(147, 51, 234, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(147, 51, 234, 0.1);
+}
+
+:global(.metric-card-purple:hover) {
+  transform: translateY(-2px);
+  border-color: hsl(270 70% 50% / 0.5);
+}
+
+:global(.dark .metric-card-purple:hover) {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    inset 0 1px 0 rgba(147, 51, 234, 0.4),
+    0 0 40px rgba(147, 51, 234, 0.3);
+}
+
+:global(.metric-card-red) {
+  @apply border-2 transition-all duration-500 ease-out cursor-pointer rounded-lg;
+  border-color: hsl(0 84% 60% / 0.3);
+  background: hsl(var(--card));
+  box-shadow: 0 4px 20px -5px hsl(0 84% 60% / 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+:global(.dark .metric-card-red) {
+  border-image: linear-gradient(45deg,
+    rgba(248, 113, 113, 0.8),
+    rgba(239, 68, 68, 0.6),
+    rgba(251, 146, 60, 0.4),
+    rgba(248, 113, 113, 0.8)) 1;
+  background: linear-gradient(135deg,
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(40, 20, 20, 0.85) 25%,
+    rgba(35, 15, 15, 0.90) 50%,
+    rgba(45, 25, 25, 0.85) 75%,
+    rgba(15, 23, 42, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 113, 113, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(248, 113, 113, 0.1);
+}
+
+:global(.metric-card-red:hover) {
+  transform: translateY(-2px);
+  border-color: hsl(0 84% 60% / 0.5);
+}
+
+:global(.dark .metric-card-red:hover) {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 113, 113, 0.4),
+    0 0 40px rgba(248, 113, 113, 0.3);
+}
+
+:global(.navigation-panel) {
+  @apply p-6 rounded-lg;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+}
+
+:global(.dark .navigation-panel) {
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+}
+
+:global(.command-bridge) {
+  @apply h-full;
+  background: hsl(var(--background));
+  background-image:
+    radial-gradient(circle at 25% 25%, hsl(214 84% 45% / 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, hsl(270 70% 50% / 0.03) 0%, transparent 50%);
+}
+
+:global(.dark .command-bridge) {
+  @apply bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+}
+
+:global(.data-stream) {
+  position: relative;
+  overflow: hidden;
+}
+
+:global(.data-stream::after) {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(214 84% 45% / 0.3), transparent);
+  animation: data-flow 2s linear infinite;
+}
+
+:global(.dark .data-stream::after) {
+  background: linear-gradient(90deg, transparent, hsl(214 84% 45% / 0.5), transparent);
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes command-glow {
+  from {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.2), 0 0 50px rgba(168, 85, 247, 0.1);
+  }
+}
+
+@keyframes metric-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes maritime-highlight {
+  0% {
+    transform: scale(1);
+    filter: brightness(1) saturate(1);
+  }
+  25% {
+    transform: scale(1.05);
+    filter: brightness(1.2) saturate(1.3);
+  }
+  50% {
+    transform: scale(1.08);
+    filter: brightness(1.4) saturate(1.5);
+  }
+  75% {
+    transform: scale(1.03);
+    filter: brightness(1.1) saturate(1.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1) saturate(1);
+  }
+}
+
+@keyframes admin-glow {
+  0% {
+    box-shadow:
+      inset 0 1px 0 rgba(6, 182, 212, 0.2),
+      0 0 20px rgba(6, 182, 212, 0.1);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(6, 182, 212, 0.4),
+      0 0 40px rgba(6, 182, 212, 0.3),
+      0 0 80px rgba(59, 130, 246, 0.2);
+  }
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(6, 182, 212, 0.2),
+      0 0 20px rgba(6, 182, 212, 0.1);
+  }
+}
+
+@keyframes data-flow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+ * Admin design tokens — full light / dark mode support.
+ *
+ * Background: admin pages and components hard-code `bg-slate-950`,
+ * `text-cyan-100`, `border-cyan-400/20`, etc. These were authored for the
+ * dark "command bridge" aesthetic and don't adapt to light mode.
+ *
+ * Rather than touching every component, this layer:
+ *   1. Defines a small token vocabulary (background, surface, text,
+ *      border, accent) with light and dark values.
+ *   2. Scopes overrides under `body.admin-shell-mounted` so they only
+ *      apply while the admin layout is mounted — the rest of the app's
+ *      use of slate/cyan utilities is untouched.
+ *   3. Re-maps the common hardcoded utility classes to those tokens.
+ *
+ * Dark-mode values are exact Tailwind palette HSLs, so a dark-mode admin
+ * page renders pixel-identical to before. Light-mode values are designed
+ * to give a clean white-card-on-cool-gray look that matches the rest of
+ * the app's light aesthetic, with saturated cyan accents that pop on white.
+ * ────────────────────────────────────────────────────────────────────── */
+
+body.admin-shell-mounted {
+  /* LIGHT MODE (default — no .dark on html) */
+  --admin-bg: 214 32% 96%;            /* very light cool gray */
+  --admin-surface: 0 0% 100%;          /* white */
+  --admin-surface-soft: 214 22% 94%;   /* faint cool gray */
+  --admin-text-strong: 222 47% 11%;    /* slate-900 */
+  --admin-text: 215 28% 17%;           /* slate-800 */
+  --admin-text-muted: 215 16% 47%;     /* slate-500 */
+  --admin-accent: 192 91% 36%;         /* cyan-600 — saturated on white */
+  --admin-accent-strong: 192 82% 31%;  /* cyan-700 */
+  --admin-border-base: 215 25% 35%;    /* slate, opacities give weights */
+  --admin-input-bg: 0 0% 100%;
+  --admin-input-border: 213 27% 84%;   /* slate-300 */
+}
+
+.dark body.admin-shell-mounted {
+  /* DARK MODE — preserves current "command bridge" colors exactly */
+  --admin-bg: 229 84% 5%;              /* slate-950 */
+  --admin-surface: 222 47% 11%;        /* slate-900 */
+  --admin-surface-soft: 222 47% 11%;
+  --admin-text-strong: 183 100% 96%;   /* cyan-50 */
+  --admin-text: 185 96% 90%;           /* cyan-100 */
+  --admin-text-muted: 187 92% 69%;     /* cyan-300 */
+  --admin-accent: 188 86% 53%;         /* cyan-400 */
+  --admin-accent-strong: 186 94% 82%;  /* cyan-200 */
+  --admin-border-base: 188 86% 53%;    /* cyan-400 */
+  --admin-input-bg: 222 47% 11%;       /* slate-900 */
+  --admin-input-border: 188 86% 53%;
+}
+
+/* ─ Backgrounds ────────────────────────────────────────────────────── */
+body.admin-shell-mounted .bg-slate-950           { background-color: hsl(var(--admin-bg)); }
+body.admin-shell-mounted .bg-slate-950\/95       { background-color: hsl(var(--admin-bg) / 0.95); }
+body.admin-shell-mounted .bg-slate-950\/85       { background-color: hsl(var(--admin-bg) / 0.85); }
+body.admin-shell-mounted .bg-slate-950\/60       { background-color: hsl(var(--admin-bg) / 0.6); }
+body.admin-shell-mounted .bg-slate-900           { background-color: hsl(var(--admin-surface)); }
+body.admin-shell-mounted .bg-slate-900\/95       { background-color: hsl(var(--admin-surface) / 0.95); }
+body.admin-shell-mounted .bg-slate-900\/90       { background-color: hsl(var(--admin-surface) / 0.9); }
+body.admin-shell-mounted .bg-slate-900\/80       { background-color: hsl(var(--admin-surface) / 0.8); }
+body.admin-shell-mounted .bg-slate-900\/60       { background-color: hsl(var(--admin-surface) / 0.6); }
+body.admin-shell-mounted .bg-slate-900\/50       { background-color: hsl(var(--admin-surface) / 0.5); }
+body.admin-shell-mounted .bg-slate-900\/40       { background-color: hsl(var(--admin-surface) / 0.4); }
+body.admin-shell-mounted .bg-slate-900\/30       { background-color: hsl(var(--admin-surface) / 0.3); }
+body.admin-shell-mounted .bg-slate-800           { background-color: hsl(var(--admin-surface-soft)); }
+body.admin-shell-mounted .bg-slate-800\/50       { background-color: hsl(var(--admin-surface-soft) / 0.5); }
+body.admin-shell-mounted .bg-slate-800\/30       { background-color: hsl(var(--admin-surface-soft) / 0.3); }
+body.admin-shell-mounted .bg-slate-700           { background-color: hsl(var(--admin-input-bg)); }
+body.admin-shell-mounted .bg-slate-700\/50       { background-color: hsl(var(--admin-input-bg) / 0.5); }
+body.admin-shell-mounted .bg-slate-700\/30       { background-color: hsl(var(--admin-input-bg) / 0.3); }
+
+/* ─ Text colors ────────────────────────────────────────────────────── */
+body.admin-shell-mounted .text-cyan-50           { color: hsl(var(--admin-text-strong)); }
+body.admin-shell-mounted .text-cyan-100          { color: hsl(var(--admin-text)); }
+body.admin-shell-mounted .text-cyan-200          { color: hsl(var(--admin-text)); }
+body.admin-shell-mounted .text-cyan-200\/80      { color: hsl(var(--admin-text) / 0.85); }
+body.admin-shell-mounted .text-cyan-200\/60      { color: hsl(var(--admin-text) / 0.7); }
+body.admin-shell-mounted .text-cyan-100\/80      { color: hsl(var(--admin-text-strong) / 0.85); }
+body.admin-shell-mounted .text-cyan-100\/60      { color: hsl(var(--admin-text-strong) / 0.7); }
+body.admin-shell-mounted .text-cyan-300          { color: hsl(var(--admin-text-muted)); }
+body.admin-shell-mounted .text-cyan-300\/90      { color: hsl(var(--admin-text-muted) / 0.9); }
+body.admin-shell-mounted .text-cyan-300\/80      { color: hsl(var(--admin-text-muted) / 0.85); }
+body.admin-shell-mounted .text-cyan-300\/70      { color: hsl(var(--admin-text-muted) / 0.8); }
+body.admin-shell-mounted .text-cyan-300\/60      { color: hsl(var(--admin-text-muted) / 0.7); }
+body.admin-shell-mounted .text-cyan-300\/50      { color: hsl(var(--admin-text-muted) / 0.6); }
+body.admin-shell-mounted .text-cyan-300\/40      { color: hsl(var(--admin-text-muted) / 0.5); }
+body.admin-shell-mounted .text-cyan-300\/30      { color: hsl(var(--admin-text-muted) / 0.4); }
+body.admin-shell-mounted .text-cyan-400          { color: hsl(var(--admin-accent)); }
+body.admin-shell-mounted .text-cyan-400\/60      { color: hsl(var(--admin-accent) / 0.6); }
+body.admin-shell-mounted .text-cyan-400\/40      { color: hsl(var(--admin-accent) / 0.4); }
+body.admin-shell-mounted .text-slate-200         { color: hsl(var(--admin-text-strong)); }
+body.admin-shell-mounted .text-slate-300         { color: hsl(var(--admin-text)); }
+body.admin-shell-mounted .text-slate-400         { color: hsl(var(--admin-text-muted)); }
+body.admin-shell-mounted .text-slate-500         { color: hsl(var(--admin-text-muted) / 0.85); }
+
+/* ─ Borders ────────────────────────────────────────────────────────── */
+body.admin-shell-mounted .border-cyan-400        { border-color: hsl(var(--admin-accent)); }
+body.admin-shell-mounted .border-cyan-400\/10    { border-color: hsl(var(--admin-border-base) / 0.1); }
+body.admin-shell-mounted .border-cyan-400\/15    { border-color: hsl(var(--admin-border-base) / 0.15); }
+body.admin-shell-mounted .border-cyan-400\/20    { border-color: hsl(var(--admin-border-base) / 0.22); }
+body.admin-shell-mounted .border-cyan-400\/30    { border-color: hsl(var(--admin-border-base) / 0.32); }
+body.admin-shell-mounted .border-cyan-400\/40    { border-color: hsl(var(--admin-border-base) / 0.4); }
+body.admin-shell-mounted .border-cyan-400\/50    { border-color: hsl(var(--admin-accent) / 0.5); }
+body.admin-shell-mounted .border-cyan-400\/60    { border-color: hsl(var(--admin-accent) / 0.6); }
+body.admin-shell-mounted .border-slate-700       { border-color: hsl(var(--admin-input-border)); }
+body.admin-shell-mounted .border-slate-600       { border-color: hsl(var(--admin-input-border)); }
+
+/* ─ Accent fills (active nav, hover bg, etc.) ──────────────────────── */
+body.admin-shell-mounted .bg-cyan-400\/5         { background-color: hsl(var(--admin-accent) / 0.06); }
+body.admin-shell-mounted .bg-cyan-400\/10        { background-color: hsl(var(--admin-accent) / 0.1); }
+body.admin-shell-mounted .bg-cyan-400\/15        { background-color: hsl(var(--admin-accent) / 0.15); }
+body.admin-shell-mounted .bg-cyan-400\/20        { background-color: hsl(var(--admin-accent) / 0.2); }
+
+/* ─ Placeholder + focus ────────────────────────────────────────────── */
+body.admin-shell-mounted ::placeholder           { color: hsl(var(--admin-text-muted) / 0.55); }
+body.admin-shell-mounted .focus\:border-cyan-400\/60:focus  { border-color: hsl(var(--admin-accent) / 0.6); }
+body.admin-shell-mounted .focus\:ring-cyan-400\/60:focus    { --tw-ring-color: hsl(var(--admin-accent) / 0.6); }
+body.admin-shell-mounted .focus\:border-amber-400\/60:focus { border-color: hsl(38 92% 50% / 0.6); }
+
+/* ─ Status colors — translucent on dark, solid pastels on light ────────
+ * Status badges (Healthy/Degraded/Failed/etc.) are authored as
+ * bg-{color}-{400,500}/{10,15,20} for dark mode where 10-20% opacity over
+ * a slate-950 surface produces a subtle tint. On a white surface those
+ * same translucent overlays nearly disappear. In light mode we override
+ * each opacity tier to a solid pastel of the same hue. Dark mode keeps
+ * the original translucent treatment.
+ * ──────────────────────────────────────────────────────────────────── */
+
+/* Emerald / success */
+body.admin-shell-mounted .bg-emerald-400\/10,
+body.admin-shell-mounted .bg-emerald-500\/10  { background-color: hsl(152 76% 93%); }
+body.admin-shell-mounted .bg-emerald-400\/15,
+body.admin-shell-mounted .bg-emerald-500\/15,
+body.admin-shell-mounted .bg-emerald-400\/20,
+body.admin-shell-mounted .bg-emerald-500\/20  { background-color: hsl(152 65% 86%); }
+body.admin-shell-mounted .border-emerald-300\/20,
+body.admin-shell-mounted .border-emerald-300\/30,
+body.admin-shell-mounted .border-emerald-400\/20,
+body.admin-shell-mounted .border-emerald-400\/30,
+body.admin-shell-mounted .border-emerald-400\/40,
+body.admin-shell-mounted .border-emerald-500\/20,
+body.admin-shell-mounted .border-emerald-500\/30  { border-color: hsl(152 65% 65%); }
+body.admin-shell-mounted .text-emerald-50,
+body.admin-shell-mounted .text-emerald-100,
+body.admin-shell-mounted .text-emerald-200,
+body.admin-shell-mounted .text-emerald-300,
+body.admin-shell-mounted .text-emerald-300\/70,
+body.admin-shell-mounted .text-emerald-400  { color: hsl(160 84% 28%); }
+body.admin-shell-mounted .text-emerald-500,
+body.admin-shell-mounted .text-emerald-600  { color: hsl(160 84% 25%); }
+.dark body.admin-shell-mounted .bg-emerald-400\/10  { background-color: hsl(152 81% 67% / 0.1); }
+.dark body.admin-shell-mounted .bg-emerald-500\/10  { background-color: hsl(160 84% 39% / 0.1); }
+.dark body.admin-shell-mounted .bg-emerald-400\/15  { background-color: hsl(152 81% 67% / 0.15); }
+.dark body.admin-shell-mounted .bg-emerald-500\/15  { background-color: hsl(160 84% 39% / 0.15); }
+.dark body.admin-shell-mounted .bg-emerald-400\/20  { background-color: hsl(152 81% 67% / 0.2); }
+.dark body.admin-shell-mounted .bg-emerald-500\/20  { background-color: hsl(160 84% 39% / 0.2); }
+.dark body.admin-shell-mounted .border-emerald-300\/20  { border-color: hsl(152 76% 80% / 0.2); }
+.dark body.admin-shell-mounted .border-emerald-300\/30  { border-color: hsl(152 76% 80% / 0.3); }
+.dark body.admin-shell-mounted .border-emerald-400\/20  { border-color: hsl(152 81% 67% / 0.2); }
+.dark body.admin-shell-mounted .border-emerald-400\/30  { border-color: hsl(152 81% 67% / 0.3); }
+.dark body.admin-shell-mounted .border-emerald-400\/40  { border-color: hsl(152 81% 67% / 0.4); }
+.dark body.admin-shell-mounted .border-emerald-500\/20  { border-color: hsl(160 84% 39% / 0.2); }
+.dark body.admin-shell-mounted .border-emerald-500\/30  { border-color: hsl(160 84% 39% / 0.3); }
+.dark body.admin-shell-mounted .text-emerald-50  { color: hsl(151 81% 96%); }
+.dark body.admin-shell-mounted .text-emerald-100  { color: hsl(149 80% 90%); }
+.dark body.admin-shell-mounted .text-emerald-200  { color: hsl(152 76% 80%); }
+.dark body.admin-shell-mounted .text-emerald-300  { color: hsl(156 72% 67%); }
+.dark body.admin-shell-mounted .text-emerald-300\/70  { color: hsl(156 72% 67% / 0.7); }
+.dark body.admin-shell-mounted .text-emerald-400  { color: hsl(158 64% 52%); }
+.dark body.admin-shell-mounted .text-emerald-500  { color: hsl(160 84% 39%); }
+.dark body.admin-shell-mounted .text-emerald-600  { color: hsl(161 94% 30%); }
+
+/* Green (alias for emerald in some places) */
+body.admin-shell-mounted .bg-green-400\/10,
+body.admin-shell-mounted .bg-green-500\/10  { background-color: hsl(142 76% 93%); }
+body.admin-shell-mounted .bg-green-400\/20,
+body.admin-shell-mounted .bg-green-500\/20  { background-color: hsl(142 65% 86%); }
+body.admin-shell-mounted .border-green-400\/20,
+body.admin-shell-mounted .border-green-400\/30,
+body.admin-shell-mounted .border-green-500\/20,
+body.admin-shell-mounted .border-green-500\/30  { border-color: hsl(142 65% 60%); }
+body.admin-shell-mounted .text-green-300,
+body.admin-shell-mounted .text-green-400  { color: hsl(142 71% 30%); }
+body.admin-shell-mounted .text-green-500,
+body.admin-shell-mounted .text-green-600  { color: hsl(142 71% 28%); }
+.dark body.admin-shell-mounted .bg-green-400\/10  { background-color: hsl(141 84% 56% / 0.1); }
+.dark body.admin-shell-mounted .bg-green-500\/10  { background-color: hsl(142 71% 45% / 0.1); }
+.dark body.admin-shell-mounted .bg-green-400\/20  { background-color: hsl(141 84% 56% / 0.2); }
+.dark body.admin-shell-mounted .bg-green-500\/20  { background-color: hsl(142 71% 45% / 0.2); }
+.dark body.admin-shell-mounted .border-green-400\/20  { border-color: hsl(141 84% 56% / 0.2); }
+.dark body.admin-shell-mounted .border-green-400\/30  { border-color: hsl(141 84% 56% / 0.3); }
+.dark body.admin-shell-mounted .border-green-500\/20  { border-color: hsl(142 71% 45% / 0.2); }
+.dark body.admin-shell-mounted .border-green-500\/30  { border-color: hsl(142 71% 45% / 0.3); }
+.dark body.admin-shell-mounted .text-green-300  { color: hsl(142 77% 73%); }
+.dark body.admin-shell-mounted .text-green-400  { color: hsl(141 84% 56%); }
+.dark body.admin-shell-mounted .text-green-500  { color: hsl(142 71% 45%); }
+.dark body.admin-shell-mounted .text-green-600  { color: hsl(142 76% 36%); }
+
+/* Rose / danger soft */
+body.admin-shell-mounted .bg-rose-400\/10,
+body.admin-shell-mounted .bg-rose-500\/10  { background-color: hsl(0 86% 95%); }
+body.admin-shell-mounted .bg-rose-400\/15,
+body.admin-shell-mounted .bg-rose-500\/15,
+body.admin-shell-mounted .bg-rose-400\/20,
+body.admin-shell-mounted .bg-rose-500\/20  { background-color: hsl(0 86% 89%); }
+body.admin-shell-mounted .border-rose-300\/20,
+body.admin-shell-mounted .border-rose-300\/30,
+body.admin-shell-mounted .border-rose-300\/40,
+body.admin-shell-mounted .border-rose-400\/20,
+body.admin-shell-mounted .border-rose-400\/30,
+body.admin-shell-mounted .border-rose-400\/40,
+body.admin-shell-mounted .border-rose-500\/20,
+body.admin-shell-mounted .border-rose-500\/30  { border-color: hsl(0 76% 75%); }
+body.admin-shell-mounted .text-rose-200,
+body.admin-shell-mounted .text-rose-300  { color: hsl(0 74% 42%); }
+body.admin-shell-mounted .text-rose-400,
+body.admin-shell-mounted .text-rose-500  { color: hsl(0 84% 45%); }
+body.admin-shell-mounted .text-rose-50,
+body.admin-shell-mounted .text-rose-100  { color: hsl(0 86% 22%); }
+.dark body.admin-shell-mounted .bg-rose-400\/10  { background-color: hsl(0 91% 71% / 0.1); }
+.dark body.admin-shell-mounted .bg-rose-500\/10  { background-color: hsl(0 84% 60% / 0.1); }
+.dark body.admin-shell-mounted .bg-rose-400\/15  { background-color: hsl(0 91% 71% / 0.15); }
+.dark body.admin-shell-mounted .bg-rose-500\/15  { background-color: hsl(0 84% 60% / 0.15); }
+.dark body.admin-shell-mounted .bg-rose-400\/20  { background-color: hsl(0 91% 71% / 0.2); }
+.dark body.admin-shell-mounted .bg-rose-500\/20  { background-color: hsl(0 84% 60% / 0.2); }
+.dark body.admin-shell-mounted .border-rose-300\/20  { border-color: hsl(0 96% 89% / 0.2); }
+.dark body.admin-shell-mounted .border-rose-300\/30  { border-color: hsl(0 96% 89% / 0.3); }
+.dark body.admin-shell-mounted .border-rose-300\/40  { border-color: hsl(0 96% 89% / 0.4); }
+.dark body.admin-shell-mounted .border-rose-400\/20  { border-color: hsl(0 91% 71% / 0.2); }
+.dark body.admin-shell-mounted .border-rose-400\/30  { border-color: hsl(0 91% 71% / 0.3); }
+.dark body.admin-shell-mounted .border-rose-400\/40  { border-color: hsl(0 91% 71% / 0.4); }
+.dark body.admin-shell-mounted .border-rose-500\/20  { border-color: hsl(0 84% 60% / 0.2); }
+.dark body.admin-shell-mounted .border-rose-500\/30  { border-color: hsl(0 84% 60% / 0.3); }
+.dark body.admin-shell-mounted .text-rose-50  { color: hsl(0 100% 97%); }
+.dark body.admin-shell-mounted .text-rose-100  { color: hsl(0 100% 94%); }
+.dark body.admin-shell-mounted .text-rose-200  { color: hsl(0 96% 89%); }
+.dark body.admin-shell-mounted .text-rose-300  { color: hsl(0 94% 82%); }
+.dark body.admin-shell-mounted .text-rose-400  { color: hsl(0 91% 71%); }
+.dark body.admin-shell-mounted .text-rose-500  { color: hsl(0 84% 60%); }
+
+/* Red */
+body.admin-shell-mounted .bg-red-400\/10,
+body.admin-shell-mounted .bg-red-500\/10  { background-color: hsl(0 86% 95%); }
+body.admin-shell-mounted .bg-red-400\/20,
+body.admin-shell-mounted .bg-red-500\/20  { background-color: hsl(0 86% 89%); }
+body.admin-shell-mounted .border-red-400\/20,
+body.admin-shell-mounted .border-red-400\/30,
+body.admin-shell-mounted .border-red-400\/50,
+body.admin-shell-mounted .border-red-500\/20,
+body.admin-shell-mounted .border-red-500\/30  { border-color: hsl(0 76% 75%); }
+body.admin-shell-mounted .text-red-300,
+body.admin-shell-mounted .text-red-400  { color: hsl(0 74% 42%); }
+body.admin-shell-mounted .text-red-500  { color: hsl(0 84% 45%); }
+.dark body.admin-shell-mounted .bg-red-400\/10  { background-color: hsl(0 94% 77% / 0.1); }
+.dark body.admin-shell-mounted .bg-red-500\/10  { background-color: hsl(0 84% 60% / 0.1); }
+.dark body.admin-shell-mounted .bg-red-400\/20  { background-color: hsl(0 94% 77% / 0.2); }
+.dark body.admin-shell-mounted .bg-red-500\/20  { background-color: hsl(0 84% 60% / 0.2); }
+.dark body.admin-shell-mounted .border-red-400\/20  { border-color: hsl(0 94% 77% / 0.2); }
+.dark body.admin-shell-mounted .border-red-400\/30  { border-color: hsl(0 94% 77% / 0.3); }
+.dark body.admin-shell-mounted .border-red-400\/50  { border-color: hsl(0 94% 77% / 0.5); }
+.dark body.admin-shell-mounted .border-red-500\/20  { border-color: hsl(0 84% 60% / 0.2); }
+.dark body.admin-shell-mounted .border-red-500\/30  { border-color: hsl(0 84% 60% / 0.3); }
+.dark body.admin-shell-mounted .text-red-300  { color: hsl(0 94% 82%); }
+.dark body.admin-shell-mounted .text-red-400  { color: hsl(0 91% 71%); }
+.dark body.admin-shell-mounted .text-red-500  { color: hsl(0 84% 60%); }
+
+/* Amber / warning */
+body.admin-shell-mounted .bg-amber-400\/10,
+body.admin-shell-mounted .bg-amber-500\/10  { background-color: hsl(48 96% 89%); }
+body.admin-shell-mounted .bg-amber-400\/20,
+body.admin-shell-mounted .bg-amber-500\/20  { background-color: hsl(45 96% 80%); }
+body.admin-shell-mounted .border-amber-300\/30,
+body.admin-shell-mounted .border-amber-400\/30,
+body.admin-shell-mounted .border-amber-400\/40,
+body.admin-shell-mounted .border-amber-500\/30  { border-color: hsl(38 92% 60%); }
+body.admin-shell-mounted .text-amber-50,
+body.admin-shell-mounted .text-amber-100,
+body.admin-shell-mounted .text-amber-200,
+body.admin-shell-mounted .text-amber-300,
+body.admin-shell-mounted .text-amber-400  { color: hsl(32 95% 35%); }
+body.admin-shell-mounted .text-amber-500,
+body.admin-shell-mounted .text-amber-600  { color: hsl(32 95% 32%); }
+.dark body.admin-shell-mounted .bg-amber-400\/10  { background-color: hsl(43 96% 56% / 0.1); }
+.dark body.admin-shell-mounted .bg-amber-500\/10  { background-color: hsl(38 92% 50% / 0.1); }
+.dark body.admin-shell-mounted .bg-amber-400\/20  { background-color: hsl(43 96% 56% / 0.2); }
+.dark body.admin-shell-mounted .bg-amber-500\/20  { background-color: hsl(38 92% 50% / 0.2); }
+.dark body.admin-shell-mounted .border-amber-300\/30  { border-color: hsl(48 96% 77% / 0.3); }
+.dark body.admin-shell-mounted .border-amber-400\/30  { border-color: hsl(43 96% 56% / 0.3); }
+.dark body.admin-shell-mounted .border-amber-400\/40  { border-color: hsl(43 96% 56% / 0.4); }
+.dark body.admin-shell-mounted .border-amber-500\/30  { border-color: hsl(38 92% 50% / 0.3); }
+.dark body.admin-shell-mounted .text-amber-50  { color: hsl(48 100% 96%); }
+.dark body.admin-shell-mounted .text-amber-100  { color: hsl(48 96% 89%); }
+.dark body.admin-shell-mounted .text-amber-200  { color: hsl(48 96% 77%); }
+.dark body.admin-shell-mounted .text-amber-300  { color: hsl(46 97% 65%); }
+.dark body.admin-shell-mounted .text-amber-400  { color: hsl(43 96% 56%); }
+.dark body.admin-shell-mounted .text-amber-500  { color: hsl(38 92% 50%); }
+.dark body.admin-shell-mounted .text-amber-600  { color: hsl(32 95% 44%); }
+
+/* Yellow */
+body.admin-shell-mounted .text-yellow-300,
+body.admin-shell-mounted .text-yellow-400  { color: hsl(35 95% 35%); }
+body.admin-shell-mounted .text-yellow-500,
+body.admin-shell-mounted .text-yellow-600  { color: hsl(35 95% 32%); }
+.dark body.admin-shell-mounted .text-yellow-300  { color: hsl(50 98% 64%); }
+.dark body.admin-shell-mounted .text-yellow-400  { color: hsl(48 96% 53%); }
+.dark body.admin-shell-mounted .text-yellow-500  { color: hsl(45 93% 47%); }
+.dark body.admin-shell-mounted .text-yellow-600  { color: hsl(41 96% 40%); }
+
+/* Blue / info */
+body.admin-shell-mounted .bg-blue-400\/10,
+body.admin-shell-mounted .bg-blue-500\/10  { background-color: hsl(214 95% 93%); }
+body.admin-shell-mounted .bg-blue-400\/20,
+body.admin-shell-mounted .bg-blue-500\/20  { background-color: hsl(214 95% 86%); }
+body.admin-shell-mounted .border-blue-400\/20,
+body.admin-shell-mounted .border-blue-400\/30,
+body.admin-shell-mounted .border-blue-500\/20,
+body.admin-shell-mounted .border-blue-500\/30  { border-color: hsl(214 84% 65%); }
+body.admin-shell-mounted .text-blue-300,
+body.admin-shell-mounted .text-blue-400  { color: hsl(214 84% 35%); }
+body.admin-shell-mounted .text-blue-500,
+body.admin-shell-mounted .text-blue-600  { color: hsl(214 84% 30%); }
+.dark body.admin-shell-mounted .bg-blue-400\/10  { background-color: hsl(213 94% 68% / 0.1); }
+.dark body.admin-shell-mounted .bg-blue-500\/10  { background-color: hsl(217 91% 60% / 0.1); }
+.dark body.admin-shell-mounted .bg-blue-400\/20  { background-color: hsl(213 94% 68% / 0.2); }
+.dark body.admin-shell-mounted .bg-blue-500\/20  { background-color: hsl(217 91% 60% / 0.2); }
+.dark body.admin-shell-mounted .border-blue-400\/20  { border-color: hsl(213 94% 68% / 0.2); }
+.dark body.admin-shell-mounted .border-blue-400\/30  { border-color: hsl(213 94% 68% / 0.3); }
+.dark body.admin-shell-mounted .border-blue-500\/20  { border-color: hsl(217 91% 60% / 0.2); }
+.dark body.admin-shell-mounted .border-blue-500\/30  { border-color: hsl(217 91% 60% / 0.3); }
+.dark body.admin-shell-mounted .text-blue-300  { color: hsl(212 96% 78%); }
+.dark body.admin-shell-mounted .text-blue-400  { color: hsl(213 94% 68%); }
+.dark body.admin-shell-mounted .text-blue-500  { color: hsl(217 91% 60%); }
+.dark body.admin-shell-mounted .text-blue-600  { color: hsl(221 83% 53%); }
+
+/* Purple / violet / indigo */
+body.admin-shell-mounted .bg-purple-400\/10,
+body.admin-shell-mounted .bg-purple-500\/10,
+body.admin-shell-mounted .bg-violet-400\/10,
+body.admin-shell-mounted .bg-violet-500\/10  { background-color: hsl(270 95% 93%); }
+body.admin-shell-mounted .bg-purple-500\/20,
+body.admin-shell-mounted .bg-violet-500\/20  { background-color: hsl(270 95% 86%); }
+body.admin-shell-mounted .border-purple-400\/20,
+body.admin-shell-mounted .border-purple-500\/30,
+body.admin-shell-mounted .border-violet-400\/30,
+body.admin-shell-mounted .border-violet-500\/30  { border-color: hsl(270 70% 65%); }
+body.admin-shell-mounted .text-purple-50,
+body.admin-shell-mounted .text-purple-100,
+body.admin-shell-mounted .text-purple-200,
+body.admin-shell-mounted .text-purple-300,
+body.admin-shell-mounted .text-purple-400  { color: hsl(270 70% 38%); }
+body.admin-shell-mounted .text-purple-500,
+body.admin-shell-mounted .text-purple-600  { color: hsl(270 70% 32%); }
+body.admin-shell-mounted .text-violet-200,
+body.admin-shell-mounted .text-violet-300,
+body.admin-shell-mounted .text-violet-400  { color: hsl(258 70% 38%); }
+.dark body.admin-shell-mounted .bg-purple-400\/10  { background-color: hsl(270 95% 75% / 0.1); }
+.dark body.admin-shell-mounted .bg-purple-500\/10  { background-color: hsl(271 91% 65% / 0.1); }
+.dark body.admin-shell-mounted .bg-violet-400\/10  { background-color: hsl(252 95% 75% / 0.1); }
+.dark body.admin-shell-mounted .bg-violet-500\/10  { background-color: hsl(258 90% 66% / 0.1); }
+.dark body.admin-shell-mounted .bg-purple-500\/20  { background-color: hsl(271 91% 65% / 0.2); }
+.dark body.admin-shell-mounted .bg-violet-500\/20  { background-color: hsl(258 90% 66% / 0.2); }
+.dark body.admin-shell-mounted .border-purple-400\/20  { border-color: hsl(270 95% 75% / 0.2); }
+.dark body.admin-shell-mounted .border-purple-500\/30  { border-color: hsl(271 91% 65% / 0.3); }
+.dark body.admin-shell-mounted .border-violet-400\/30  { border-color: hsl(252 95% 75% / 0.3); }
+.dark body.admin-shell-mounted .border-violet-500\/30  { border-color: hsl(258 90% 66% / 0.3); }
+.dark body.admin-shell-mounted .text-purple-50  { color: hsl(270 100% 98%); }
+.dark body.admin-shell-mounted .text-purple-100  { color: hsl(269 100% 95%); }
+.dark body.admin-shell-mounted .text-purple-200  { color: hsl(269 100% 92%); }
+.dark body.admin-shell-mounted .text-purple-300  { color: hsl(269 97% 85%); }
+.dark body.admin-shell-mounted .text-purple-400  { color: hsl(270 95% 75%); }
+.dark body.admin-shell-mounted .text-purple-500  { color: hsl(271 91% 65%); }
+.dark body.admin-shell-mounted .text-purple-600  { color: hsl(271 81% 56%); }
+.dark body.admin-shell-mounted .text-violet-200  { color: hsl(251 91% 95%); }
+.dark body.admin-shell-mounted .text-violet-300  { color: hsl(252 95% 85%); }
+.dark body.admin-shell-mounted .text-violet-400  { color: hsl(252 95% 75%); }
+
+/* Sky */
+body.admin-shell-mounted .bg-sky-400\/5,
+body.admin-shell-mounted .bg-sky-400\/10  { background-color: hsl(204 94% 94%); }
+body.admin-shell-mounted .bg-sky-400\/15,
+body.admin-shell-mounted .bg-sky-500\/10  { background-color: hsl(204 94% 88%); }
+body.admin-shell-mounted .bg-sky-500\/15,
+body.admin-shell-mounted .bg-sky-500\/20  { background-color: hsl(204 94% 82%); }
+body.admin-shell-mounted .border-sky-400\/20,
+body.admin-shell-mounted .border-sky-400\/30,
+body.admin-shell-mounted .border-sky-500\/20,
+body.admin-shell-mounted .border-sky-500\/30  { border-color: hsl(199 89% 60%); }
+body.admin-shell-mounted .text-sky-50,
+body.admin-shell-mounted .text-sky-100,
+body.admin-shell-mounted .text-sky-200,
+body.admin-shell-mounted .text-sky-300,
+body.admin-shell-mounted .text-sky-300\/80,
+body.admin-shell-mounted .text-sky-300\/60,
+body.admin-shell-mounted .text-sky-400  { color: hsl(201 96% 27%); }
+body.admin-shell-mounted .text-sky-400\/90,
+body.admin-shell-mounted .text-sky-500,
+body.admin-shell-mounted .text-sky-600,
+body.admin-shell-mounted .text-sky-600\/60  { color: hsl(201 96% 27%); }
+.dark body.admin-shell-mounted .bg-sky-400\/5   { background-color: hsl(198 93% 60% / 0.05); }
+.dark body.admin-shell-mounted .bg-sky-400\/10  { background-color: hsl(198 93% 60% / 0.1); }
+.dark body.admin-shell-mounted .bg-sky-400\/15  { background-color: hsl(198 93% 60% / 0.15); }
+.dark body.admin-shell-mounted .bg-sky-500\/10  { background-color: hsl(199 89% 48% / 0.1); }
+.dark body.admin-shell-mounted .bg-sky-500\/15  { background-color: hsl(199 89% 48% / 0.15); }
+.dark body.admin-shell-mounted .bg-sky-500\/20  { background-color: hsl(199 89% 48% / 0.2); }
+.dark body.admin-shell-mounted .border-sky-400\/20  { border-color: hsl(198 93% 60% / 0.2); }
+.dark body.admin-shell-mounted .border-sky-400\/30  { border-color: hsl(198 93% 60% / 0.3); }
+.dark body.admin-shell-mounted .border-sky-500\/20  { border-color: hsl(199 89% 48% / 0.2); }
+.dark body.admin-shell-mounted .border-sky-500\/30  { border-color: hsl(199 89% 48% / 0.3); }
+.dark body.admin-shell-mounted .text-sky-50  { color: hsl(204 100% 97%); }
+.dark body.admin-shell-mounted .text-sky-100  { color: hsl(204 94% 94%); }
+.dark body.admin-shell-mounted .text-sky-200  { color: hsl(201 94% 86%); }
+.dark body.admin-shell-mounted .text-sky-300  { color: hsl(202 94% 75%); }
+.dark body.admin-shell-mounted .text-sky-300\/80  { color: hsl(202 94% 75% / 0.8); }
+.dark body.admin-shell-mounted .text-sky-300\/60  { color: hsl(202 94% 75% / 0.6); }
+.dark body.admin-shell-mounted .text-sky-400  { color: hsl(198 93% 60%); }
+.dark body.admin-shell-mounted .text-sky-400\/90  { color: hsl(198 93% 60% / 0.9); }
+.dark body.admin-shell-mounted .text-sky-500  { color: hsl(199 89% 48%); }
+.dark body.admin-shell-mounted .text-sky-600  { color: hsl(200 98% 39%); }
+.dark body.admin-shell-mounted .text-sky-600\/60  { color: hsl(200 98% 39% / 0.6); }
+
+/* Teal */
+body.admin-shell-mounted .text-teal-400  { color: hsl(173 80% 30%); }
+.dark body.admin-shell-mounted .text-teal-400  { color: hsl(172 66% 50%); }
+
+/* Indigo */
+body.admin-shell-mounted .bg-indigo-400\/10,
+body.admin-shell-mounted .bg-indigo-500\/10  { background-color: hsl(226 100% 94%); }
+body.admin-shell-mounted .border-indigo-400\/20,
+body.admin-shell-mounted .border-indigo-500\/30  { border-color: hsl(231 84% 65%); }
+body.admin-shell-mounted .text-indigo-50,
+body.admin-shell-mounted .text-indigo-100,
+body.admin-shell-mounted .text-indigo-200,
+body.admin-shell-mounted .text-indigo-300,
+body.admin-shell-mounted .text-indigo-400  { color: hsl(234 89% 38%); }
+.dark body.admin-shell-mounted .bg-indigo-400\/10  { background-color: hsl(234 89% 74% / 0.1); }
+.dark body.admin-shell-mounted .bg-indigo-500\/10  { background-color: hsl(239 84% 67% / 0.1); }
+.dark body.admin-shell-mounted .border-indigo-400\/20  { border-color: hsl(234 89% 74% / 0.2); }
+.dark body.admin-shell-mounted .border-indigo-500\/30  { border-color: hsl(239 84% 67% / 0.3); }
+.dark body.admin-shell-mounted .text-indigo-50  { color: hsl(225 100% 97%); }
+.dark body.admin-shell-mounted .text-indigo-100  { color: hsl(226 100% 94%); }
+.dark body.admin-shell-mounted .text-indigo-200  { color: hsl(228 96% 89%); }
+.dark body.admin-shell-mounted .text-indigo-300  { color: hsl(229 100% 85%); }
+.dark body.admin-shell-mounted .text-indigo-400  { color: hsl(234 89% 74%); }
+
+/* ─ KPI metric cards — guaranteed light-mode treatment ─────────────────
+ * The pre-existing :global(.metric-card) rule above sets a light background
+ * via hsl(var(--card)), but its :global() prefix is unreliable in this
+ * non-Svelte CSS file. Belt-and-suspenders: a scoped rule that always
+ * applies inside the admin shell in light mode.
+ * ──────────────────────────────────────────────────────────────────── */
+body.admin-shell-mounted .metric-card,
+body.admin-shell-mounted .metric-card-emerald,
+body.admin-shell-mounted .metric-card-purple,
+body.admin-shell-mounted .metric-card-red {
+  background: hsl(var(--admin-surface));
+  border: 2px solid hsl(var(--admin-border-base) / 0.18);
+  box-shadow: 0 4px 16px -8px hsl(214 84% 45% / 0.12);
+  color: hsl(var(--admin-text));
+}
+body.admin-shell-mounted .metric-card-emerald { border-color: hsl(160 84% 39% / 0.22); }
+body.admin-shell-mounted .metric-card-purple  { border-color: hsl(270 70% 50% / 0.22); }
+body.admin-shell-mounted .metric-card-red     { border-color: hsl(0 84% 60% / 0.22); }
+
+body.admin-shell-mounted .metric-card:hover,
+body.admin-shell-mounted .metric-card-emerald:hover,
+body.admin-shell-mounted .metric-card-purple:hover,
+body.admin-shell-mounted .metric-card-red:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px hsl(214 84% 45% / 0.18);
+}
+
+/* ─ Gradient stops (metric cards etc.) ─────────────────────────────── */
+body.admin-shell-mounted .from-slate-900         { --tw-gradient-from: hsl(var(--admin-surface)) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--admin-surface) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+body.admin-shell-mounted .to-slate-900           { --tw-gradient-to: hsl(var(--admin-surface)) var(--tw-gradient-to-position); }
+body.admin-shell-mounted .via-slate-900          { --tw-gradient-stops: var(--tw-gradient-from), hsl(var(--admin-surface)) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+body.admin-shell-mounted .from-slate-950         { --tw-gradient-from: hsl(var(--admin-bg)) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--admin-bg) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+body.admin-shell-mounted .to-slate-950           { --tw-gradient-to: hsl(var(--admin-bg)) var(--tw-gradient-to-position); }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/*
+ * Admin shell scroll handoff.
+ * The app-wide `app.css` pins `html { height: 100% }` and
+ * `body { height: 100%; display: flex; overflow: hidden auto }` for FOUC
+ * protection. That makes long admin pages unscrollable because body is
+ * height-locked to the viewport. While the admin shell is mounted, the
+ * layout adds `body.admin-shell-mounted` which:
+ *   - keeps html viewport-sized so it remains the scrolling container,
+ *   - releases body height so it grows to fit the shell,
+ *   - drops body's flex/overflow constraints so the shell controls layout.
+ */
+html:has(body.admin-shell-mounted) {
+  height: 100vh;
+  height: 100svh;
+}
+body.admin-shell-mounted {
+  height: auto !important;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: block !important;
+  overflow: visible !important;
+}
+

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "type": "invalid_request_error",
+    "code": "{{code}}",
+    "message": "{{message}}"
+  }
+}

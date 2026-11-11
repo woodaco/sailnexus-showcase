@@ -1,0 +1,13 @@
+{
+  "id": "{{id}}",
+  "object": "billing_portal.session",
+  "configuration": "bpc_sim_default",
+  "created": {{created}},
+  "customer": "{{customer}}",
+  "flow": null,
+  "livemode": false,
+  "locale": null,
+  "on_behalf_of": null,
+  "return_url": "{{return_url}}",
+  "url": "{{url}}"
+}

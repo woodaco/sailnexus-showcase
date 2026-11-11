@@ -1,0 +1,216 @@
+/* Light Mode Colors - Ocean-tinted palette with real visual depth */
+:root {
+  /* Background: noticeable cool blue-gray — NOT white */
+  --background: 214 25% 90%;
+  --foreground: 215 28% 14%;
+
+  /* Cards: white with enough contrast against the tinted background */
+  --card: 210 20% 98%;
+  --card-foreground: 215 28% 14%;
+
+  /* Popovers: clean white for clarity */
+  --popover: 210 20% 98%;
+  --popover-foreground: 215 28% 14%;
+
+  --primary: 214 84% 45%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 187 85% 43%;
+  --secondary-foreground: 215 28% 14%;
+
+  /* Muted: visible blue-gray — clearly distinct from card */
+  --muted: 214 20% 85%;
+  --muted-foreground: 215 16% 38%;
+
+  --accent: 24 95% 53%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Border: clearly visible with ocean tint */
+  --border: 214 22% 76%;
+  --input: 214 22% 76%;
+  --ring: 214 84% 45%;
+
+  /* Sidebar: distinct panel with cool tint */
+  --sidebar: 214 22% 93%;
+  --sidebar-foreground: 215 28% 14%;
+  --sidebar-primary: 214 84% 45%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 187 85% 43%;
+  --sidebar-accent-foreground: 215 28% 14%;
+  --sidebar-border: 214 20% 78%;
+  --sidebar-ring: 214 84% 45%;
+
+  /* Chart colors - Keep existing if they are used by shadcn components */
+  --chart-1: 214 84% 45%;
+  --chart-2: 187 85% 43%;
+  --chart-3: 142 71% 45%;
+  --chart-4: 24 95% 53%;
+  --chart-5: 239 74% 66%;
+
+  /* Custom color palette variables */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+  
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  
+  --color-ocean-50: #eff8ff;
+  --color-ocean-100: #dbeafe;
+  --color-ocean-200: #bfdbfe;
+  --color-ocean-300: #93c5fd;
+  --color-ocean-400: #60a5fa;
+  --color-ocean-500: #3b82f6;
+  --color-ocean-600: #2563eb;
+  --color-ocean-700: #1d4ed8;
+  --color-ocean-800: #1e40af;
+  --color-ocean-900: #1e3a8a;
+  --color-ocean-950: #172554;
+  
+  --color-aqua-50: #ecfeff;
+  --color-aqua-100: #cffafe;
+  --color-aqua-200: #a5f3fc;
+  --color-aqua-300: #67e8f9;
+  --color-aqua-400: #22d3ee;
+  --color-aqua-500: #06b6d4;
+  --color-aqua-600: #0891b2;
+  --color-aqua-700: #0e7490;
+  --color-aqua-800: #155e75;
+  --color-aqua-900: #164e63;
+  --color-aqua-950: #083344;
+  
+  --color-sunset-50: #f0f9ff;
+  --color-sunset-100: #e0f2fe;
+  --color-sunset-200: #bae6fd;
+  --color-sunset-300: #7dd3fc;
+  --color-sunset-400: #38bdf8;
+  --color-sunset-500: #0ea5e9;
+  --color-sunset-600: #0284c7;
+  --color-sunset-700: #0369a1;
+  --color-sunset-800: #075985;
+  --color-sunset-900: #0c4a6e;
+  --color-sunset-950: #082f49;
+
+  /* Semantic Status Colors - Light Mode */
+  --status-success: 142 71% 45%;
+  --status-warning: 38 92% 50%;
+  --status-error: 0 84% 60%;
+  --status-info: 214 84% 45%;
+
+  /* Deal Score Colors - Light Mode */
+  --deal-excellent: 142 71% 45%;
+  --deal-good: 214 84% 45%;
+  --deal-fair: 38 92% 50%;
+  --deal-poor: 0 84% 60%;
+
+  /* Price Tier Colors - Light Mode */
+  --price-affordable: 142 71% 45%;
+  --price-moderate: 214 84% 45%;
+  --price-expensive: 38 92% 50%;
+  --price-luxury: 0 72% 51%;
+
+  /* Map Marker Colors */
+  --marker-affordable: #10b981;
+  --marker-moderate: #3b82f6;
+  --marker-expensive: #f59e0b;
+  --marker-luxury: #ef4444;
+
+  --radius: 0.625rem;
+}
+
+.dark {
+  /* Dark Mode Colors - Using HSL values */
+  --background: 0 0% 9%;
+  --foreground: 0 0% 90%;
+
+  --card: 0 0% 15%;
+  --card-foreground: 0 0% 90%;
+
+  --popover: 0 0% 15%;
+  --popover-foreground: 0 0% 90%;
+
+  --primary: 214 84% 58%;
+  --primary-foreground: 0 0% 9%;
+
+  --secondary: 187 85% 66%;
+  --secondary-foreground: 0 0% 9%;
+
+  --muted: 0 0% 25%;
+  --muted-foreground: 0 0% 64%;
+
+  --accent: 20 91% 62%;
+  --accent-foreground: 0 0% 9%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 90%;
+
+  --border: 0 0% 25%;
+  --input: 0 0% 25%;
+  --ring: 214 84% 58%;
+
+  /* Sidebar specific colors */
+  --sidebar: 0 0% 15%;
+  --sidebar-foreground: 0 0% 90%;
+  --sidebar-primary: 214 84% 58%;
+  --sidebar-primary-foreground: 0 0% 9%;
+  --sidebar-accent: 187 85% 66%;
+  --sidebar-accent-foreground: 0 0% 9%;
+  --sidebar-border: 0 0% 25%;
+  --sidebar-ring: 214 84% 58%;
+
+  /* Chart colors - Keep existing if they are used by shadcn components */
+  --chart-1: 214 84% 58%;
+  --chart-2: 187 85% 66%;
+  --chart-3: 142 71% 65%;
+  --chart-4: 20 91% 62%;
+  --chart-5: 239 74% 73%;
+
+  /* Semantic Status Colors - Dark Mode (brighter for visibility) */
+  --status-success: 142 71% 55%;
+  --status-warning: 38 92% 60%;
+  --status-error: 0 84% 65%;
+  --status-info: 214 84% 58%;
+
+  /* Deal Score Colors - Dark Mode */
+  --deal-excellent: 142 71% 55%;
+  --deal-good: 214 84% 58%;
+  --deal-fair: 38 92% 60%;
+  --deal-poor: 0 84% 65%;
+
+  /* Price Tier Colors - Dark Mode */
+  --price-affordable: 142 71% 55%;
+  --price-moderate: 214 84% 58%;
+  --price-expensive: 38 92% 60%;
+  --price-luxury: 0 72% 58%;
+
+  /* Map Marker Colors - Same in both modes for consistency */
+  --marker-affordable: #34d399;
+  --marker-moderate: #60a5fa;
+  --marker-expensive: #fbbf24;
+  --marker-luxury: #f87171;
+}

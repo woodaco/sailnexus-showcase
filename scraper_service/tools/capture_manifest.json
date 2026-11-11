@@ -1,0 +1,5307 @@
+{
+  "last_updated": "2026-04-06",
+  "description": "Registry of curated individual listing URLs with known ground truth data for extraction testing. Each listing has been manually verified. Run capture_fixture.py --manifest tools/capture_manifest.json to download HTML fixtures.",
+  "sites": {
+    "yachtworld": {
+      "domain": "yachtworld.com",
+      "listings": [
+        {
+          "url": "https://www.yachtworld.com/yacht/1979-fast-passage-39-10081808/",
+          "name": "1979-fast-passage-39",
+          "type": "listing",
+          "notes": "1979 Fast Passage 39 cutter, Nanaimo BC, Kelly Yacht Sales",
+          "ground_truth": {
+            "year": 1979,
+            "make": "Fast Passage",
+            "model": "39",
+            "price": 54346,
+            "price_currency": "USD",
+            "location": "Nanaimo, British Columbia, Canada",
+            "boat_type": "Cutter",
+            "length_ft": 39,
+            "loa_ft": 41,
+            "beam_ft": 12,
+            "draft_ft": 5.5,
+            "hull_material": "Fiberglass",
+            "engine_make": "Beta",
+            "engine_model": "Beta 50",
+            "engine_hp": 50,
+            "engine_hours": 215,
+            "seller_name": "Kelly Yacht Sales"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1996-amel-super-maramu-53-9744317/",
+          "name": "1996-amel-super-maramu-53",
+          "type": "listing",
+          "notes": "1996 Amel Super Maramu 53, Westbrook CT, McMichael Yacht Brokers",
+          "ground_truth": {
+            "year": 1996,
+            "make": "Amel",
+            "model": "Super Maramu 53",
+            "price": 299000,
+            "price_currency": "USD",
+            "location": "Westbrook, Connecticut, United States",
+            "boat_type": "Cruiser",
+            "length_ft": 53,
+            "loa_ft": 52.42,
+            "beam_ft": 15.08,
+            "hull_material": "Fiberglass",
+            "seller_name": "McMichael Yacht Brokers"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2021-leonardo-yachts-eagle-38-10030796/",
+          "name": "2021-leonardo-yachts-eagle-38",
+          "type": "listing",
+          "notes": "2021 Leonardo Yachts Eagle 38, Beach Haven NJ, Leonardo Yachts",
+          "ground_truth": {
+            "year": 2021,
+            "make": "Leonardo Yachts",
+            "model": "Eagle 38",
+            "price": 285000,
+            "price_currency": "USD",
+            "location": "Beach Haven, New Jersey, United States",
+            "boat_type": "Daysailer",
+            "length_ft": 38,
+            "loa_ft": 38.5,
+            "beam_ft": 8.5,
+            "draft_ft": 4.08,
+            "hull_material": "Fiberglass",
+            "engine_make": "Volvo Penta",
+            "engine_model": "D2",
+            "engine_hp": 20,
+            "keel_type": "Bulb Keel",
+            "seller_name": "Leonardo Yachts"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1986-oceanic-46-10066421/",
+          "name": "1986-oceanic-46",
+          "type": "listing",
+          "notes": "1986 Oceanic 46 Cutter for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Oceanic",
+            "model": "46 Cutter",
+            "price": 69900,
+            "price_currency": "USD",
+            "seller_name": "Engel Volkers Yachting Americas"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2000-hallberg--rassy-46-10097662/",
+          "name": "2000-hallberg--rassy-46",
+          "type": "listing",
+          "notes": "2000 Hallberg-Rassy 46 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2000,
+            "make": "Hallberg-Rassy",
+            "model": "46 Cruiser",
+            "price": 333000,
+            "price_currency": "USD",
+            "seller_name": "Adventure Yacht Sales"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1998-shannon-43-10135530/",
+          "name": "1998-shannon-43",
+          "type": "listing",
+          "notes": "1998 Shannon 43 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1998,
+            "make": "Shannon",
+            "model": "43 Cruiser",
+            "price": 220000,
+            "price_currency": "USD",
+            "seller_name": "The Brokerage"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1991-cabo-rico-38-10005341/",
+          "name": "1991-cabo-rico-38",
+          "type": "listing",
+          "notes": "1991 Cabo Rico 38 Cutter for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1991,
+            "make": "Cabo",
+            "model": "Rico 38 Cutter",
+            "price": 89000,
+            "price_currency": "USD",
+            "seller_name": "Seattle Yachts - Alameda"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1989-hinckley-souwester-51-10137955/",
+          "name": "1989-hinckley-souwester-51",
+          "type": "listing",
+          "notes": "1989 Hinckley Sou'wester 51 Sloop for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1989,
+            "make": "Hinckley",
+            "model": "Sou'wester 51 Sloop",
+            "price": 515000,
+            "price_currency": "USD",
+            "seller_name": "Hinckley Yacht Brokerage"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1979-alberg-22-10138418/",
+          "name": "1979-alberg-22",
+          "type": "listing",
+          "notes": "1979 Alberg 22 Racer/Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1979,
+            "make": "Alberg",
+            "model": "22 Racer/Cruiser",
+            "price": 7900,
+            "price_currency": "USD",
+            "seller_name": "McCotters Marina"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1999-catalina-320-3792115/",
+          "name": "1999-catalina-320",
+          "type": "listing",
+          "notes": "1999 Catalina 320 Sloop for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1999,
+            "make": "Catalina",
+            "model": "320 Sloop",
+            "price": 59000,
+            "price_currency": "USD",
+            "seller_name": "Shore Point Marina & Yacht Sales, Inc."
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1983-bluewater-vagabond-47-9814206/",
+          "name": "1983-bluewater-vagabond-47",
+          "type": "listing",
+          "notes": "1983 Bluewater Vagabond 47 Centre Cockpit for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Bluewater",
+            "model": "Vagabond 47 Centre Cockpit",
+            "price": 42000,
+            "price_currency": "USD",
+            "seller_name": "Yachtfinders Windseakers"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2000-taswell-44-all-season-10026100/",
+          "name": "2000-taswell-44-all-season",
+          "type": "listing",
+          "notes": "2000 Taswell 44 All Season Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2000,
+            "make": "Taswell",
+            "model": "44 All Season Cruiser",
+            "price": 279000,
+            "price_currency": "USD",
+            "seller_name": "Engel Volkers Yachting Americas"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1998-oyster-485-deck-saloon-10055372/",
+          "name": "1998-oyster-485-deck-saloon",
+          "type": "listing",
+          "notes": "1998 Oyster 485 Deck Saloon Centre Cockpit for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1998,
+            "make": "Oyster",
+            "model": "485 Deck Saloon Centre Cockpit",
+            "price": 329000,
+            "price_currency": "USD",
+            "seller_name": "Engel Volkers Yachting Americas"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1995-moody-38-9992878/",
+          "name": "1995-moody-38",
+          "type": "listing",
+          "notes": "1995 Moody 38 Centre Cockpit for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1995,
+            "make": "Moody",
+            "model": "38 Centre Cockpit",
+            "price": 79900,
+            "price_currency": "USD",
+            "seller_name": "Engel Volkers Yachting Americas"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1989-hans-christian-43t-9743232/",
+          "name": "1989-hans-christian-43t",
+          "type": "listing",
+          "notes": "1989 Hans Christian 43T Cutter for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1989,
+            "make": "Hans",
+            "model": "Christian 43T Cutter",
+            "price": 150000,
+            "price_currency": "USD",
+            "seller_name": "At Ease Yacht Sales"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1967-columbia-constellation-10085034/",
+          "name": "1967-columbia-constellation",
+          "type": "listing",
+          "notes": "1967 Columbia Constellation Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1967,
+            "make": "Columbia",
+            "model": "Constellation Cruiser",
+            "price": 29500,
+            "price_currency": "USD",
+            "seller_name": "Lawson Yachts LLC"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2013-beneteau-oceanis-50-9996003/",
+          "name": "2013-beneteau-oceanis-50",
+          "type": "listing",
+          "notes": "2013 Beneteau Oceanis 50 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2013,
+            "make": "Beneteau",
+            "model": "Oceanis 50 Cruiser",
+            "price": 299000,
+            "price_currency": "USD",
+            "seller_name": "W S Yacht Brokers - Portland"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2008-island-packet-465-9965093/",
+          "name": "2008-island-packet-465",
+          "type": "listing",
+          "notes": "2008 Island Packet 465 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2008,
+            "make": "Island",
+            "model": "Packet 465 Cruiser",
+            "price": 399000,
+            "price_currency": "USD",
+            "seller_name": "W S Yacht Brokers - Portland"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1987-morgan-classic-41-center-cockpit-10135197/",
+          "name": "1987-morgan-classic-41-center-cockpit",
+          "type": "listing",
+          "notes": "1987 Morgan Classic 41 Center Cockpit Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1987,
+            "make": "Morgan",
+            "model": "Classic 41 Center Cockpit Cruiser",
+            "price": 65000,
+            "price_currency": "USD",
+            "seller_name": "NW Yachtnet - Olympia"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1996-blue-water-60-ketch-10101475/",
+          "name": "1996-blue-water-60-ketch",
+          "type": "listing",
+          "notes": "1996 Blue Water 60 Ketch Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1996,
+            "make": "Blue",
+            "model": "Water 60 Ketch Cruiser",
+            "price": 98900,
+            "price_currency": "USD",
+            "seller_name": "Rick Obey Yacht Sales"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1988-amel-sharki-10107588/",
+          "name": "1988-amel-sharki",
+          "type": "listing",
+          "notes": "1988 Amel Sharki Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1988,
+            "make": "Amel",
+            "model": "Sharki Cruiser",
+            "price": 179900,
+            "price_currency": "USD",
+            "seller_name": "At Ease Yacht Sales"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1992-tartan-3500-10080242/",
+          "name": "1992-tartan-3500",
+          "type": "listing",
+          "notes": "1992 Tartan 3500 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1992,
+            "make": "Tartan",
+            "model": "3500 Cruiser",
+            "price": 88000,
+            "price_currency": "USD",
+            "seller_name": "The Brokerage"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2026-bali-4-2-10026650/",
+          "name": "2026-bali-4-2",
+          "type": "listing",
+          "notes": "2026 Bali 4.2 Catamaran for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2026,
+            "make": "Bali",
+            "model": "4.2 Catamaran",
+            "price": 516769,
+            "price_currency": "USD",
+            "seller_name": "Catamaran Gurus"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2015-hylas-70-10124798/",
+          "name": "2015-hylas-70",
+          "type": "listing",
+          "notes": "2015 Hylas 70 Unspecified for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2015,
+            "make": "Hylas",
+            "model": "70 Unspecified",
+            "price": 899000,
+            "price_currency": "USD",
+            "seller_name": "Denison Yachting"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1987-hans-christian-cristina-40-9971058/",
+          "name": "1987-hans-christian-cristina-40",
+          "type": "listing",
+          "notes": "1987 Hans Christian Cristina 40 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1987,
+            "make": "Hans",
+            "model": "Christian Cristina 40 Cruiser",
+            "price": 79500,
+            "price_currency": "USD",
+            "seller_name": "Barker's Island Marina"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2025-dragonfly-40-9685015/",
+          "name": "2025-dragonfly-40",
+          "type": "listing",
+          "notes": "2025 Dragonfly 40 Multi-Hull for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2025,
+            "make": "Dragonfly",
+            "model": "40 Multi-Hull",
+            "price": 695000,
+            "price_currency": "USD",
+            "seller_name": "Dragonfly Trimarans Canada | Fareast Boats Canada"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1976-westsail-ketch-9298220/",
+          "name": "1976-westsail-ketch",
+          "type": "listing",
+          "notes": "1976 Westsail Ketch Ketch for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1976,
+            "make": "Westsail",
+            "model": "Ketch Ketch",
+            "price": 110000,
+            "price_currency": "USD",
+            "seller_name": "Winter Island Yacht Yard Inc"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2002-wildcat-mkiii-9741108/",
+          "name": "2002-wildcat-mkiii",
+          "type": "listing",
+          "notes": "2002 Wildcat MKIII Catamaran for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2002,
+            "make": "Wildcat",
+            "model": "MKIII Catamaran",
+            "price": 88000,
+            "price_currency": "USD",
+            "seller_name": "Engel Volkers Yachting Americas"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2024-sunreef-80-9824565/",
+          "name": "2024-sunreef-80",
+          "type": "listing",
+          "notes": "2024 Sunreef 80 Catamaran for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2024,
+            "make": "Sunreef",
+            "model": "80 Catamaran",
+            "price": 11451800,
+            "price_currency": "USD",
+            "seller_name": "S6 Multihulls"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1990-contessa-32-10084842/",
+          "name": "1990-contessa-32",
+          "type": "listing",
+          "notes": "1990 Contessa 32 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1990,
+            "make": "Contessa",
+            "model": "32 Cruiser",
+            "price": 59000,
+            "price_currency": "USD",
+            "seller_name": "Rubicon Yachts"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2001-nautor-swan-44mkii-9646831/",
+          "name": "2001-nautor-swan-44mkii",
+          "type": "listing",
+          "notes": "2001 Nautor Swan 44MKII Racer/Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2001,
+            "make": "Nautor",
+            "model": "Swan 44MKII Racer/Cruiser",
+            "price": 269000,
+            "price_currency": "USD",
+            "seller_name": "Yeoman Yachts, LLC"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1976-tayana-37-9885670/",
+          "name": "1976-tayana-37",
+          "type": "listing",
+          "notes": "1976 Tayana 37 Cutter for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1976,
+            "make": "Tayana",
+            "model": "37 Cutter",
+            "price": 29000,
+            "price_currency": "USD",
+            "seller_name": "McCotters Marina"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1982-morgan-383-morgan-9971153/",
+          "name": "1982-morgan-383-morgan",
+          "type": "listing",
+          "notes": "1982 Morgan 383 Morgan Sloop for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1982,
+            "make": "Morgan",
+            "model": "383 Morgan Sloop",
+            "price": 33000,
+            "price_currency": "USD",
+            "seller_name": "Yachts360"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1986-endeavour-42-cc-9799457/",
+          "name": "1986-endeavour-42-cc",
+          "type": "listing",
+          "notes": "1986 Endeavour 42 CC Centre Cockpit for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Endeavour",
+            "model": "42 CC Centre Cockpit",
+            "price": 49000,
+            "price_currency": "USD",
+            "seller_name": "Engel Volkers Yachting Americas"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2005-lagoon-440-9913507/",
+          "name": "2005-lagoon-440",
+          "type": "listing",
+          "notes": "2005 Lagoon 440 Catamaran for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2005,
+            "make": "Lagoon",
+            "model": "440 Catamaran",
+            "price": 230000,
+            "price_currency": "USD",
+            "seller_name": "The Multihull Company"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1994-hinckley-souwester-42-9718019/",
+          "name": "1994-hinckley-souwester-42",
+          "type": "listing",
+          "notes": "1994 Hinckley Sou'wester 42 Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1994,
+            "make": "Hinckley",
+            "model": "Sou'wester 42 Cruiser",
+            "price": 295000,
+            "price_currency": "USD",
+            "seller_name": "Hinckley Yacht Brokerage"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1975-westsail-staysail-ketch-10046382/",
+          "name": "1975-westsail-staysail-ketch",
+          "type": "listing",
+          "notes": "1975 Westsail Staysail Ketch Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1975,
+            "make": "Westsail",
+            "model": "Staysail Ketch Cruiser",
+            "price": 49900,
+            "price_currency": "USD",
+            "seller_name": "The Brokerage"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2018-amel-55-9746062/",
+          "name": "2018-amel-55",
+          "type": "listing",
+          "notes": "2018 Amel 55 Ketch for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2018,
+            "make": "Amel",
+            "model": "55 Ketch",
+            "price": 979000,
+            "price_currency": "USD",
+            "seller_name": "Swiftsure Yachts"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1988-cabo-rico-38xl-9752571/",
+          "name": "1988-cabo-rico-38xl",
+          "type": "listing",
+          "notes": "1988 Cabo Rico 38XL Cutter for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1988,
+            "make": "Cabo",
+            "model": "Rico 38XL Cutter",
+            "price": 88500,
+            "price_currency": "USD",
+            "seller_name": "Lyman-Morse Yacht Brokerage"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2023-beneteau-oceanis-30-1-10071979/",
+          "name": "2023-beneteau-oceanis-30-1",
+          "type": "listing",
+          "notes": "2023 Beneteau Oceanis 30.1 Racer/Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2023,
+            "make": "Beneteau",
+            "model": "Oceanis 30.1 Racer/Cruiser",
+            "price": 189950,
+            "price_currency": "USD",
+            "seller_name": "Signature Yachts, Inc"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1984-spindrift-cutter-9779050/",
+          "name": "1984-spindrift-cutter",
+          "type": "listing",
+          "notes": "1984 Spindrift Cutter Cutter for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1984,
+            "make": "Spindrift",
+            "model": "Cutter Cutter",
+            "price": 115000,
+            "price_currency": "USD",
+            "seller_name": "W S Yacht Brokers - Portland"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/1980-nauticat-pilothouse-10009272/",
+          "name": "1980-nauticat-pilothouse",
+          "type": "listing",
+          "notes": "1980 Nauticat Pilothouse Motorsailer for sale - YachtWorld",
+          "ground_truth": {
+            "year": 1980,
+            "make": "Nauticat",
+            "model": "Pilothouse Motorsailer",
+            "price": 149000,
+            "price_currency": "USD",
+            "seller_name": "NW Yachtnet"
+          }
+        },
+        {
+          "url": "https://www.yachtworld.com/yacht/2008-hanse-470e-9958087/",
+          "name": "2008-hanse-470e",
+          "type": "listing",
+          "notes": "2008 Hanse 470e Racer/Cruiser for sale - YachtWorld",
+          "ground_truth": {
+            "year": 2008,
+            "make": "Hanse",
+            "model": "470e Racer/Cruiser",
+            "price": 190000,
+            "price_currency": "USD",
+            "seller_name": "McMichael Yacht Brokers LTD."
+          }
+        }
+      ]
+    },
+    "boattrader": {
+      "domain": "boattrader.com",
+      "listings": [
+        {
+          "url": "https://www.boattrader.com/boat/2000-catalina-42-mkii-8709895/",
+          "name": "2000-catalina-42-mkii",
+          "type": "listing",
+          "notes": "2000 Catalina 42 MkII, Boynton Beach FL, McNally Yacht Sales",
+          "ground_truth": {
+            "year": 2000,
+            "make": "Catalina",
+            "model": "42 MkII",
+            "price": 110000,
+            "price_currency": "USD",
+            "location": "Boynton Beach, Florida, United States",
+            "boat_type": "Sloop",
+            "length_ft": 42,
+            "beam_ft": 13.83,
+            "draft_ft": 5,
+            "engine_make": "Yanmar",
+            "engine_model": "4JH3E",
+            "engine_hp": 56,
+            "fuel_type": "Diesel",
+            "engine_drive": "Inboard",
+            "cabins": 2,
+            "heads": 2,
+            "seller_name": "McNally Yacht Sales"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1996-valiant-39-9726810/",
+          "name": "1996-valiant-39",
+          "type": "listing",
+          "notes": "1996 Valiant 39, Sausalito CA, Rubicon Yachts",
+          "ground_truth": {
+            "year": 1996,
+            "make": "Valiant",
+            "model": "39",
+            "price": 155000,
+            "price_currency": "USD",
+            "location": "Sausalito, California, United States",
+            "boat_type": "Cruisers",
+            "length_ft": 39,
+            "loa_ft": 39.33,
+            "beam_ft": 11.5,
+            "draft_ft": 5.83,
+            "engine_make": "Westerbeke",
+            "engine_model": "Diesel 358",
+            "engine_hp": 35,
+            "engine_hours": 681,
+            "fuel_type": "Diesel",
+            "cabins": 4,
+            "heads": 1,
+            "seller_name": "Rubicon Yachts"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1994-beneteau-oceanis-400-9996265/",
+          "name": "1994-beneteau-oceanis-400",
+          "type": "listing",
+          "notes": "1994 Beneteau Oceanis 400, Miami FL, Private Seller",
+          "ground_truth": {
+            "year": 1994,
+            "make": "Beneteau",
+            "model": "Oceanis 400",
+            "price": 45000,
+            "price_currency": "USD",
+            "location": "Miami, Florida, United States",
+            "boat_type": "Cruisers",
+            "length_ft": 40,
+            "beam_ft": 13,
+            "engine_make": "Universal",
+            "engine_model": "50",
+            "engine_hp": 50,
+            "engine_hours": 997,
+            "fuel_type": "Diesel",
+            "engine_drive": "Inboard",
+            "seller_name": "Private Seller"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1978-cascade-high-side-9887059/",
+          "name": "1978-cascade-high-side",
+          "type": "listing",
+          "notes": "1978 Cascade High, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 1978,
+            "make": "Cascade",
+            "model": "High Side",
+            "price": 129800,
+            "price_currency": "USD",
+            "location": "Portland, United States",
+            "hull_material": "Steel with a welded construction",
+            "fuel_type": "Diesel"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1984-spindrift-cutter-9779050/",
+          "name": "1984-spindrift-cutter",
+          "type": "listing",
+          "notes": "1984 Spindrift Cutter, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 1984,
+            "make": "Spindrift",
+            "model": "Cutter",
+            "price": 115000,
+            "price_currency": "USD",
+            "location": "Portland, United States",
+            "hull_material": "Steel with a welded construction",
+            "fuel_type": "Diesel"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1985-custom-60-10027495/",
+          "name": "1985-custom-60",
+          "type": "listing",
+          "notes": "1985 Custom 60, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 1985,
+            "make": "Custom",
+            "model": "60",
+            "price": 190000,
+            "price_currency": "USD",
+            "location": "West Palm Beach, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1998-maine-cat-catamaran-10058474/",
+          "name": "1998-maine-cat-catamaran",
+          "type": "listing",
+          "notes": "1998 Maine Cat, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 1998,
+            "make": "Maine",
+            "model": "Cat Catamaran",
+            "price": 89900,
+            "price_currency": "USD",
+            "location": "Stuart, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1998-shuttleworth-ocean-cheetah-37-9471118/",
+          "name": "1998-shuttleworth-ocean-cheetah-37",
+          "type": "listing",
+          "notes": "1998 Shuttleworth Ocean, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 1998,
+            "make": "Shuttleworth",
+            "model": "Ocean Cheetah 37",
+            "price": 95000,
+            "price_currency": "USD",
+            "location": "Deltaville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1999-st-francis-44-mkii-10054807/",
+          "name": "1999-st-francis-44-mkii",
+          "type": "listing",
+          "notes": "1999 St Francis, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 1999,
+            "make": "St.",
+            "model": "Francis 44 MKII",
+            "price": 175000,
+            "price_currency": "USD",
+            "location": "St Augustine, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2001-seawind-1000xl-10079214/",
+          "name": "2001-seawind-1000xl",
+          "type": "listing",
+          "notes": "2001 Seawind 1000xl, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2001,
+            "make": "Seawind",
+            "model": "1000xl",
+            "price": 49000,
+            "price_currency": "USD",
+            "location": "Summerland key, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2004-soubise-plaisance-freydis-46-10089562/",
+          "name": "2004-soubise-plaisance-freydis-46",
+          "type": "listing",
+          "notes": "2004 Soubise Plaisance, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2004,
+            "make": "Soubise",
+            "model": "Plaisance freydis 46",
+            "price": 350000,
+            "price_currency": "USD",
+            "location": "Trappe, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2004-lagoon-380-9838667/",
+          "name": "2004-lagoon-380",
+          "type": "listing",
+          "notes": "2004 Lagoon 380, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2004,
+            "make": "Lagoon",
+            "model": "380",
+            "price": 186000,
+            "price_currency": "USD",
+            "location": "Curtis Bay, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2004-voyage-yachts-maxim-380-9950886/",
+          "name": "2004-voyage-yachts-maxim-380",
+          "type": "listing",
+          "notes": "2004 Voyage Yachts, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2004,
+            "make": "Voyage",
+            "model": "Yachts Maxim 380",
+            "price": 165000,
+            "price_currency": "USD",
+            "location": "Key Largo, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2005-gemini-105mc-10104780/",
+          "name": "2005-gemini-105mc",
+          "type": "listing",
+          "notes": "2005 Gemini 105mc, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2005,
+            "make": "Gemini",
+            "model": "105Mc",
+            "price": 83500,
+            "price_currency": "USD",
+            "location": "Saint James, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2005-lagoon-440-9913507/",
+          "name": "2005-lagoon-440",
+          "type": "listing",
+          "notes": "2005 Lagoon 440, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2005,
+            "make": "Lagoon",
+            "model": "440",
+            "price": 230000,
+            "price_currency": "USD",
+            "location": "Charleston, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2008-island-packet-465-9965093/",
+          "name": "2008-island-packet-465",
+          "type": "listing",
+          "notes": "2008 Island Packet, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2008,
+            "make": "Island",
+            "model": "Packet 465",
+            "price": 399000,
+            "price_currency": "USD",
+            "location": "Portland, United States",
+            "hull_material": "Steel with a welded construction",
+            "fuel_type": "Diesel"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2008-gemini-105mc-9927449/",
+          "name": "2008-gemini-105mc",
+          "type": "listing",
+          "notes": "2008 Gemini 105mc, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2008,
+            "make": "Gemini",
+            "model": "105Mc",
+            "price": 110000,
+            "price_currency": "USD",
+            "location": "Branford, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2012-fountaine-pajot-lipari-41-10031685/",
+          "name": "2012-fountaine-pajot-lipari-41",
+          "type": "listing",
+          "notes": "2012 Fountaine Pajot, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2012,
+            "make": "Fountaine",
+            "model": "Pajot Lipari 41",
+            "price": 295000,
+            "price_currency": "USD",
+            "location": "St Augustine, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2014-leopard-58-10029408/",
+          "name": "2014-leopard-58",
+          "type": "listing",
+          "notes": "2014 Leopard 58, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2014,
+            "make": "Leopard",
+            "model": "58",
+            "price": 599000,
+            "price_currency": "USD",
+            "location": "Charlotte Amalie, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2018-fountaine-pajot-helia-44-evolution-10132944/",
+          "name": "2018-fountaine-pajot-helia-44-evolution",
+          "type": "listing",
+          "notes": "2018 Fountaine Pajot, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2018,
+            "make": "Fountaine",
+            "model": "Pajot Helia 44 Evolution",
+            "price": 498000,
+            "price_currency": "USD",
+            "location": "Annapolis, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2019-leopard-50-9966955/",
+          "name": "2019-leopard-50",
+          "type": "listing",
+          "notes": "2019 Leopard 50, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2019,
+            "make": "Leopard",
+            "model": "50",
+            "price": 849000,
+            "price_currency": "USD",
+            "location": "Fort Lauderdale, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2020-seawind-1260-9658011/",
+          "name": "2020-seawind-1260",
+          "type": "listing",
+          "notes": "2020 Seawind 1260, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2020,
+            "make": "Seawind",
+            "model": "1260",
+            "price": 475000,
+            "price_currency": "USD",
+            "location": "Saint Augustine, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2020-bali-4-1-9858319/",
+          "name": "2020-bali-4-1",
+          "type": "listing",
+          "notes": "2020 Bali 4, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2020,
+            "make": "Bali",
+            "model": "4.1",
+            "price": 475000,
+            "price_currency": "USD",
+            "location": "Savannah, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2027-catamaran-cruisers-island-hopper-10135746/",
+          "name": "2027-catamaran-cruisers-island-hopper",
+          "type": "listing",
+          "notes": "2027 Catamaran Cruisers, BoatTrader catamaran",
+          "ground_truth": {
+            "year": 2027,
+            "make": "Catamaran",
+            "model": "Cruisers Island Hopper",
+            "price": 495000,
+            "price_currency": "USD",
+            "location": "Newport, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1971-formosa-41-9926884/",
+          "name": "1971-formosa-41",
+          "type": "listing",
+          "notes": "1971 Formosa 41, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1971,
+            "make": "Formosa",
+            "model": "41",
+            "price": 79000,
+            "price_currency": "USD",
+            "location": "Emeryville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1976-formosa-formosa-51-10065355/",
+          "name": "1976-formosa-formosa-51",
+          "type": "listing",
+          "notes": "1976 Formosa Formosa, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1976,
+            "make": "Formosa",
+            "model": "FORMOSA 51",
+            "price": 169000,
+            "price_currency": "USD",
+            "location": "Marina del Rey, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1979-bristol-channel-cutter-channel-cutter-10119176/",
+          "name": "1979-bristol-channel-cutter-channel-cutter",
+          "type": "listing",
+          "notes": "1979 Bristol Channel, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1979,
+            "make": "Bristol",
+            "model": "Channel Cutter Channel Cutter",
+            "price": 19000,
+            "price_currency": "USD",
+            "location": "Mobile, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1982-nauticat-38-9792800/",
+          "name": "1982-nauticat-38",
+          "type": "listing",
+          "notes": "1982 Nauticat 38, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1982,
+            "make": "Nauticat",
+            "model": "38",
+            "price": 79900,
+            "price_currency": "USD",
+            "location": "Astoria, United States",
+            "hull_material": "Steel with a welded construction",
+            "fuel_type": "Diesel"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-tayana-55-9426912/",
+          "name": "1983-tayana-55",
+          "type": "listing",
+          "notes": "1983 Tayana 55, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Tayana",
+            "model": "55",
+            "price": 99000,
+            "price_currency": "USD",
+            "location": "Emeryville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-thackwray-custom-pilothouse-motorsailer-10102778/",
+          "name": "1983-thackwray-custom-pilothouse-motorsailer",
+          "type": "listing",
+          "notes": "1983 Thackwray Custom, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Thackwray",
+            "model": "Custom Pilothouse Motorsailer",
+            "price": 649000,
+            "price_currency": "USD",
+            "location": "Wrangell, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-pacific-seacraft-crealock-37-9504153/",
+          "name": "1983-pacific-seacraft-crealock-37",
+          "type": "listing",
+          "notes": "1983 Pacific Seacraft, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Pacific",
+            "model": "Seacraft Crealock 37",
+            "price": 50000,
+            "price_currency": "USD",
+            "location": "Annapolis, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1985-pacific-seacraft-dana-24-10064580/",
+          "name": "1985-pacific-seacraft-dana-24",
+          "type": "listing",
+          "notes": "1985 Pacific Seacraft, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1985,
+            "make": "Pacific",
+            "model": "Seacraft Dana 24",
+            "price": 25000,
+            "price_currency": "USD",
+            "location": "Homestead, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1989-tayana-55-10096115/",
+          "name": "1989-tayana-55",
+          "type": "listing",
+          "notes": "1989 Tayana 55, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1989,
+            "make": "Tayana",
+            "model": "55",
+            "price": 189900,
+            "price_currency": "USD",
+            "location": "Deltaville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1989-island-packet-38-9952246/",
+          "name": "1989-island-packet-38",
+          "type": "listing",
+          "notes": "1989 Island Packet, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1989,
+            "make": "Island",
+            "model": "Packet 38",
+            "price": 79900,
+            "price_currency": "USD",
+            "location": "Solomons, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1990-island-packet-35-10046389/",
+          "name": "1990-island-packet-35",
+          "type": "listing",
+          "notes": "1990 Island Packet, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1990,
+            "make": "Island",
+            "model": "Packet 35",
+            "price": 55000,
+            "price_currency": "USD",
+            "location": "Highland Beach, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1996-blue-water-60-ketch-10101475/",
+          "name": "1996-blue-water-60-ketch",
+          "type": "listing",
+          "notes": "1996 Blue Water, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 1996,
+            "make": "Blue",
+            "model": "Water 60 Ketch",
+            "price": 98900,
+            "price_currency": "USD",
+            "location": "Fort Lauderdale, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2003-jeanneau-sun-odyssey-45-2-10137516/",
+          "name": "2003-jeanneau-sun-odyssey-45-2",
+          "type": "listing",
+          "notes": "2003 Jeanneau Sun, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 2003,
+            "make": "Jeanneau",
+            "model": "Sun Odyssey 45.2",
+            "price": 169000,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2024-beneteau-oceanis-51-1-8605055/",
+          "name": "2024-beneteau-oceanis-51-1",
+          "type": "listing",
+          "notes": "2024 Beneteau Oceanis, BoatTrader cruiser",
+          "ground_truth": {
+            "year": 2024,
+            "make": "Beneteau",
+            "model": "Oceanis 51.1",
+            "price": 530000,
+            "price_currency": "USD",
+            "location": "Fort Lauderdale, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1977-alajuela-a38-10033043/",
+          "name": "1977-alajuela-a38",
+          "type": "listing",
+          "notes": "1977 Alajuela A38, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1977,
+            "make": "Alajuela",
+            "model": "A38",
+            "price": 34000,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1978-robert-perry-47-10065644/",
+          "name": "1978-robert-perry-47",
+          "type": "listing",
+          "notes": "1978 Robert Perry, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1978,
+            "make": "Robert",
+            "model": "Perry 47",
+            "price": 99000,
+            "price_currency": "USD",
+            "location": "Long Beach, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1981-passport-42-10083478/",
+          "name": "1981-passport-42",
+          "type": "listing",
+          "notes": "1981 Passport 42, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1981,
+            "make": "Passport",
+            "model": "42",
+            "price": 67700,
+            "price_currency": "USD",
+            "location": "Marathon, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1981-southern-cross-southern-cross-39-8489777/",
+          "name": "1981-southern-cross-southern-cross-39",
+          "type": "listing",
+          "notes": "1981 Southern Cross, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1981,
+            "make": "Southern",
+            "model": "Cross Southern Cross 39'",
+            "price": 89900,
+            "price_currency": "USD",
+            "location": "Marblehead, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1982-cape-dory-30-cape-dory-9452046/",
+          "name": "1982-cape-dory-30-cape-dory",
+          "type": "listing",
+          "notes": "1982 Cape Dory, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1982,
+            "make": "Cape",
+            "model": "Dory 30 Cape Dory",
+            "price": 14900,
+            "price_currency": "USD",
+            "location": "GROTON, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-camper-nicholsons-cutter-rig-9990885/",
+          "name": "1983-camper-nicholsons-cutter-rig",
+          "type": "listing",
+          "notes": "1983 Camper Nicholsons, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Camper",
+            "model": "& Nicholsons Cutter Rig",
+            "price": 379000,
+            "price_currency": "USD",
+            "location": "Falmouth, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-custom-ted-brewer-design-off-shore-10111345/",
+          "name": "1983-custom-ted-brewer-design-off-shore",
+          "type": "listing",
+          "notes": "1983 Custom Ted, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Custom",
+            "model": "Ted Brewer Design off shore",
+            "price": 24000,
+            "price_currency": "USD",
+            "location": "Shelton, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1984-tayana-37-10084590/",
+          "name": "1984-tayana-37",
+          "type": "listing",
+          "notes": "1984 Tayana 37, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1984,
+            "make": "Tayana",
+            "model": "37",
+            "price": 49900,
+            "price_currency": "USD",
+            "location": "Palm Coast, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1987-hans-christian-41-molokai-9700194/",
+          "name": "1987-hans-christian-41-molokai",
+          "type": "listing",
+          "notes": "1987 Hans Christian, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1987,
+            "make": "Hans",
+            "model": "Christian 41 molokai",
+            "price": 65000,
+            "price_currency": "USD",
+            "location": "Seattle, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1987-island-packet-31-9560549/",
+          "name": "1987-island-packet-31",
+          "type": "listing",
+          "notes": "1987 Island Packet, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1987,
+            "make": "Island",
+            "model": "Packet 31",
+            "price": 24500,
+            "price_currency": "USD",
+            "location": "Boston, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1989-pacific-seacraft-34-9997576/",
+          "name": "1989-pacific-seacraft-34",
+          "type": "listing",
+          "notes": "1989 Pacific Seacraft, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1989,
+            "make": "Pacific",
+            "model": "Seacraft 34",
+            "price": 64900,
+            "price_currency": "USD",
+            "location": "St Petersburg, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1991-custom-horacio-carabelli-schooner-9848223/",
+          "name": "1991-custom-horacio-carabelli-schooner",
+          "type": "listing",
+          "notes": "1991 Custom Horacio, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1991,
+            "make": "Custom",
+            "model": "Horacio Carabelli Schooner",
+            "price": 290000,
+            "price_currency": "USD",
+            "location": "Fort Lauderdale, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1993-cambria-44-9214944/",
+          "name": "1993-cambria-44",
+          "type": "listing",
+          "notes": "1993 Cambria 44, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1993,
+            "make": "Cambria",
+            "model": "44",
+            "price": 60000,
+            "price_currency": "USD",
+            "location": "Greenport, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1994-island-packet-32-10092437/",
+          "name": "1994-island-packet-32",
+          "type": "listing",
+          "notes": "1994 Island Packet, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1994,
+            "make": "Island",
+            "model": "Packet 32",
+            "price": 69000,
+            "price_currency": "USD",
+            "location": "Punta Gorda, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1997-pacific-seacraft-40-9556832/",
+          "name": "1997-pacific-seacraft-40",
+          "type": "listing",
+          "notes": "1997 Pacific Seacraft, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1997,
+            "make": "Pacific",
+            "model": "Seacraft 40",
+            "price": 195000,
+            "price_currency": "USD",
+            "location": "Scituate, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1998-able-apogee-50-10066265/",
+          "name": "1998-able-apogee-50",
+          "type": "listing",
+          "notes": "1998 Able Apogee, BoatTrader cutter",
+          "ground_truth": {
+            "year": 1998,
+            "make": "Able",
+            "model": "Apogee 50",
+            "price": 360000,
+            "price_currency": "USD",
+            "location": "Jamestown, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2001-beneteau-oceanis-393-9602656/",
+          "name": "2001-beneteau-oceanis-393",
+          "type": "listing",
+          "notes": "2001 Beneteau Oceanis, BoatTrader cutter",
+          "ground_truth": {
+            "year": 2001,
+            "make": "Beneteau",
+            "model": "Oceanis 393",
+            "price": 94500,
+            "price_currency": "USD",
+            "location": "Deltaville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2004-cabo-rico-42-9969176/",
+          "name": "2004-cabo-rico-42",
+          "type": "listing",
+          "notes": "2004 Cabo Rico, BoatTrader cutter",
+          "ground_truth": {
+            "year": 2004,
+            "make": "Cabo",
+            "model": "Rico 42",
+            "price": 307000,
+            "price_currency": "USD",
+            "location": "Seattle, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2015-rustler-37-8622395/",
+          "name": "2015-rustler-37",
+          "type": "listing",
+          "notes": "2015 Rustler 37, BoatTrader cutter",
+          "ground_truth": {
+            "year": 2015,
+            "make": "Rustler",
+            "model": "37",
+            "price": 399000,
+            "price_currency": "USD",
+            "location": "Seattle, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2020-hylas-57-10008850/",
+          "name": "2020-hylas-57",
+          "type": "listing",
+          "notes": "2020 Hylas 57, BoatTrader cutter",
+          "ground_truth": {
+            "year": 2020,
+            "make": "Hylas",
+            "model": "57",
+            "price": 1800000,
+            "price_currency": "USD",
+            "location": "Sausalito, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1966-allied-seawind-ketch-9600727/",
+          "name": "1966-allied-seawind-ketch",
+          "type": "listing",
+          "notes": "1966 Allied Seawind, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1966,
+            "make": "Allied",
+            "model": "Seawind Ketch",
+            "price": 5000,
+            "price_currency": "USD",
+            "location": "Sodus Point, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1974-camper-nicholsons-center-cockpit-10114918/",
+          "name": "1974-camper-nicholsons-center-cockpit",
+          "type": "listing",
+          "notes": "1974 Camper Nicholsons, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1974,
+            "make": "Camper",
+            "model": "& Nicholsons Center Cockpit",
+            "price": 69500,
+            "price_currency": "USD",
+            "location": "Savannah, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1975-allied-mistress-10055286/",
+          "name": "1975-allied-mistress",
+          "type": "listing",
+          "notes": "1975 Allied Mistress, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1975,
+            "make": "Allied",
+            "model": "Mistress",
+            "price": 30000,
+            "price_currency": "USD",
+            "location": "St. Thomas, USVI, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1976-cheoy-lee-clipper-42-9814377/",
+          "name": "1976-cheoy-lee-clipper-42",
+          "type": "listing",
+          "notes": "1976 Cheoy Lee, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1976,
+            "make": "Cheoy",
+            "model": "Lee Clipper 42",
+            "price": 39000,
+            "price_currency": "USD",
+            "location": "Green Cove Springs, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1976-westsail-ketch-9298220/",
+          "name": "1976-westsail-ketch",
+          "type": "listing",
+          "notes": "1976 Westsail Ketch, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1976,
+            "make": "Westsail",
+            "model": "Ketch",
+            "price": 110000,
+            "price_currency": "USD",
+            "location": "Salem, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1977-morgan-ketch-9823974/",
+          "name": "1977-morgan-ketch",
+          "type": "listing",
+          "notes": "1977 Morgan Ketch, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1977,
+            "make": "Morgan",
+            "model": "Ketch",
+            "price": 28000,
+            "price_currency": "USD",
+            "location": "Mineola, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1977-morgan-415-oi-10120651/",
+          "name": "1977-morgan-415-oi",
+          "type": "listing",
+          "notes": "1977 Morgan 415, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1977,
+            "make": "Morgan",
+            "model": "415 OI",
+            "price": 32000,
+            "price_currency": "USD",
+            "location": "Port Washington, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1980-whitby-aux-sailing-ketch-9613546/",
+          "name": "1980-whitby-aux-sailing-ketch",
+          "type": "listing",
+          "notes": "1980 Whitby Aux, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1980,
+            "make": "Whitby",
+            "model": "Aux Sailing Ketch",
+            "price": 25000,
+            "price_currency": "USD",
+            "location": "Hancock, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1980-mao-ta-skye-51-10106002/",
+          "name": "1980-mao-ta-skye-51",
+          "type": "listing",
+          "notes": "1980 Mao Ta, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1980,
+            "make": "Mao",
+            "model": "Ta Skye 51",
+            "price": 69000,
+            "price_currency": "USD",
+            "location": "Santa Cruz, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1980-mao-ta-skye-10078185/",
+          "name": "1980-mao-ta-skye",
+          "type": "listing",
+          "notes": "1980 Mao Ta, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1980,
+            "make": "Mao",
+            "model": "Ta skye",
+            "price": 54750,
+            "price_currency": "USD",
+            "location": "Anacortes, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1981-islander-freeport-ketch-9677546/",
+          "name": "1981-islander-freeport-ketch",
+          "type": "listing",
+          "notes": "1981 Islander Freeport, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1981,
+            "make": "Islander",
+            "model": "Freeport Ketch",
+            "price": 68500,
+            "price_currency": "USD",
+            "location": "Lewisville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1982-irwin-52-10074070/",
+          "name": "1982-irwin-52",
+          "type": "listing",
+          "notes": "1982 Irwin 52, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1982,
+            "make": "Irwin",
+            "model": "52",
+            "price": 129500,
+            "price_currency": "USD",
+            "location": "Lighthouse Point, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1982-irwin-46-9781230/",
+          "name": "1982-irwin-46",
+          "type": "listing",
+          "notes": "1982 Irwin 46, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1982,
+            "make": "Irwin",
+            "model": "46",
+            "price": 59500,
+            "price_currency": "USD",
+            "location": "Lewisville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1982-ta-shing-mason-63-10107963/",
+          "name": "1982-ta-shing-mason-63",
+          "type": "listing",
+          "notes": "1982 Ta Shing, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1982,
+            "make": "Ta",
+            "model": "Shing Mason 63",
+            "price": 198500,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-bluewater-vagabond-47-9814206/",
+          "name": "1983-bluewater-vagabond-47",
+          "type": "listing",
+          "notes": "1983 Bluewater Vagabond, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Bluewater",
+            "model": "Vagabond 47",
+            "price": 42000,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-nauticat-nauticat-43-9971715/",
+          "name": "1983-nauticat-nauticat-43",
+          "type": "listing",
+          "notes": "1983 Nauticat Nauticat, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Nauticat",
+            "model": "Nauticat 43",
+            "price": 178500,
+            "price_currency": "USD",
+            "location": "Seattle, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1985-nauticat-44-10101334/",
+          "name": "1985-nauticat-44",
+          "type": "listing",
+          "notes": "1985 Nauticat 44, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1985,
+            "make": "Nauticat",
+            "model": "44",
+            "price": 149500,
+            "price_currency": "USD",
+            "location": "Anacortes, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1985-bayfield-40-10000710/",
+          "name": "1985-bayfield-40",
+          "type": "listing",
+          "notes": "1985 Bayfield 40, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1985,
+            "make": "Bayfield",
+            "model": "40",
+            "price": 65000,
+            "price_currency": "USD",
+            "location": "Mamaroneck, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-stephens-deck-saloon-9424839/",
+          "name": "1986-stephens-deck-saloon",
+          "type": "listing",
+          "notes": "1986 Stephens Deck, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Stephens",
+            "model": "Deck Saloon",
+            "price": 325000,
+            "price_currency": "USD",
+            "location": "Portsmouth, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-amel-mango-10100052/",
+          "name": "1986-amel-mango",
+          "type": "listing",
+          "notes": "1986 Amel Mango, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Amel",
+            "model": "Mango",
+            "price": 199000,
+            "price_currency": "USD",
+            "location": "St Augustine, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-sabre-34-9983494/",
+          "name": "1986-sabre-34",
+          "type": "listing",
+          "notes": "1986 Sabre 34, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Sabre",
+            "model": "34",
+            "price": 13900,
+            "price_currency": "USD",
+            "location": "South Amboy, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-cherubini-44-8914322/",
+          "name": "1986-cherubini-44",
+          "type": "listing",
+          "notes": "1986 Cherubini 44, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Cherubini",
+            "model": "44",
+            "price": 285000,
+            "price_currency": "USD",
+            "location": "Punta Gorda, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1995-new-england-boatworks-custom-8596539/",
+          "name": "1995-new-england-boatworks-custom",
+          "type": "listing",
+          "notes": "1995 New England, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1995,
+            "make": "New",
+            "model": "England Boatworks custom",
+            "price": 695000,
+            "price_currency": "USD",
+            "location": "Castine, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1999-bruce-roberts-ketch-10111108/",
+          "name": "1999-bruce-roberts-ketch",
+          "type": "listing",
+          "notes": "1999 Bruce Roberts, BoatTrader ketch",
+          "ground_truth": {
+            "year": 1999,
+            "make": "Bruce",
+            "model": "Roberts Ketch",
+            "price": 72500,
+            "price_currency": "USD",
+            "location": "Oakland, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2018-amel-55-9746062/",
+          "name": "2018-amel-55",
+          "type": "listing",
+          "notes": "2018 Amel 55, BoatTrader ketch",
+          "ground_truth": {
+            "year": 2018,
+            "make": "Amel",
+            "model": "55",
+            "price": 979000,
+            "price_currency": "USD",
+            "location": "Anacortes, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1959-sparkman-stephens-custom-46-10091462/",
+          "name": "1959-sparkman-stephens-custom-46",
+          "type": "listing",
+          "notes": "1959 Sparkman Stephens, BoatTrader racer",
+          "ground_truth": {
+            "year": 1959,
+            "make": "Sparkman",
+            "model": "& Stephens Custom 46",
+            "price": 174900,
+            "price_currency": "USD",
+            "location": "Mattapoisett, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1979-c-c-29-9858154/",
+          "name": "1979-c-c-29",
+          "type": "listing",
+          "notes": "1979 C C, BoatTrader racer",
+          "ground_truth": {
+            "year": 1979,
+            "make": "C&C",
+            "model": "29",
+            "price": 13900,
+            "price_currency": "USD",
+            "location": "Arcadia, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1980-santa-cruz-50-9995086/",
+          "name": "1980-santa-cruz-50",
+          "type": "listing",
+          "notes": "1980 Santa Cruz, BoatTrader racer",
+          "ground_truth": {
+            "year": 1980,
+            "make": "Santa",
+            "model": "Cruz 50",
+            "price": 225000,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1980-kanter-staysail-cutter-9761333/",
+          "name": "1980-kanter-staysail-cutter",
+          "type": "listing",
+          "notes": "1980 Kanter Staysail, BoatTrader racer",
+          "ground_truth": {
+            "year": 1980,
+            "make": "Kanter",
+            "model": "Staysail Cutter",
+            "price": 109000,
+            "price_currency": "USD",
+            "location": "Portland, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-shannon-38-9922050/",
+          "name": "1983-shannon-38",
+          "type": "listing",
+          "notes": "1983 Shannon 38, BoatTrader racer",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Shannon",
+            "model": "38",
+            "price": 86000,
+            "price_currency": "USD",
+            "location": "Muskegon, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-hunter-34-9598018/",
+          "name": "1983-hunter-34",
+          "type": "listing",
+          "notes": "1983 Hunter 34, BoatTrader racer",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Hunter",
+            "model": "34",
+            "price": 12800,
+            "price_currency": "USD",
+            "location": "Gilford, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1984-clearwater-cutter-9751503/",
+          "name": "1984-clearwater-cutter",
+          "type": "listing",
+          "notes": "1984 Clearwater Cutter, BoatTrader racer",
+          "ground_truth": {
+            "year": 1984,
+            "make": "Clearwater",
+            "model": "CUTTER",
+            "price": 53500,
+            "price_currency": "USD",
+            "location": "Portland, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1984-j-boats-j-35-9822368/",
+          "name": "1984-j-boats-j-35",
+          "type": "listing",
+          "notes": "1984 J Boats, BoatTrader racer",
+          "ground_truth": {
+            "year": 1984,
+            "make": "J",
+            "model": "Boats J/35",
+            "price": 24500,
+            "price_currency": "USD",
+            "location": "Salisbury, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1985-mirage-yachts-35-9753696/",
+          "name": "1985-mirage-yachts-35",
+          "type": "listing",
+          "notes": "1985 Mirage Yachts, BoatTrader racer",
+          "ground_truth": {
+            "year": 1985,
+            "make": "Mirage",
+            "model": "Yachts 35",
+            "price": 25500,
+            "price_currency": "USD",
+            "location": "East Greenwich, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1985-farr-50-9656888/",
+          "name": "1985-farr-50",
+          "type": "listing",
+          "notes": "1985 Farr 50, BoatTrader racer",
+          "ground_truth": {
+            "year": 1985,
+            "make": "Farr",
+            "model": "50",
+            "price": 84900,
+            "price_currency": "USD",
+            "location": "Seattle, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-santa-cruz-santa-cruz-70-9918914/",
+          "name": "1986-santa-cruz-santa-cruz-70",
+          "type": "listing",
+          "notes": "1986 Santa Cruz, BoatTrader racer",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Santa",
+            "model": "Cruz Santa Cruz 70",
+            "price": 319000,
+            "price_currency": "USD",
+            "location": "Long Beach, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-catalina-14-2-9884187/",
+          "name": "1986-catalina-14-2",
+          "type": "listing",
+          "notes": "1986 Catalina 14, BoatTrader racer",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Catalina",
+            "model": "14.2",
+            "price": 4000,
+            "price_currency": "USD",
+            "location": "Gilford, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1988-beneteau-first-class-12-9453959/",
+          "name": "1988-beneteau-first-class-12",
+          "type": "listing",
+          "notes": "1988 Beneteau First, BoatTrader racer",
+          "ground_truth": {
+            "year": 1988,
+            "make": "Beneteau",
+            "model": "First Class 12",
+            "price": 33000,
+            "price_currency": "USD",
+            "location": "Emeryville, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1991-j-boats-j-22-9540724/",
+          "name": "1991-j-boats-j-22",
+          "type": "listing",
+          "notes": "1991 J Boats, BoatTrader racer",
+          "ground_truth": {
+            "year": 1991,
+            "make": "J",
+            "model": "Boats J/22",
+            "price": 3900,
+            "price_currency": "USD",
+            "location": "Gilford, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1991-beneteau-first-310-10038900/",
+          "name": "1991-beneteau-first-310",
+          "type": "listing",
+          "notes": "1991 Beneteau First, BoatTrader racer",
+          "ground_truth": {
+            "year": 1991,
+            "make": "Beneteau",
+            "model": "First 310",
+            "price": 29900,
+            "price_currency": "USD",
+            "location": "Clinton, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1993-green-marine-dubois-50-9377383/",
+          "name": "1993-green-marine-dubois-50",
+          "type": "listing",
+          "notes": "1993 Green Marine, BoatTrader racer",
+          "ground_truth": {
+            "year": 1993,
+            "make": "Green",
+            "model": "Marine Dubois 50",
+            "price": 59500,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1996-farr-30-9480104/",
+          "name": "1996-farr-30",
+          "type": "listing",
+          "notes": "1996 Farr 30, BoatTrader racer",
+          "ground_truth": {
+            "year": 1996,
+            "make": "Farr",
+            "model": "30",
+            "price": 35000,
+            "price_currency": "USD",
+            "location": "Newport, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1997-henderson-30-10061025/",
+          "name": "1997-henderson-30",
+          "type": "listing",
+          "notes": "1997 Henderson 30, BoatTrader racer",
+          "ground_truth": {
+            "year": 1997,
+            "make": "Henderson",
+            "model": "30",
+            "price": 20000,
+            "price_currency": "USD",
+            "location": "Kailua Kona, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1997-gorbon-custom-66-10139192/",
+          "name": "1997-gorbon-custom-66",
+          "type": "listing",
+          "notes": "1997 Gorbon Custom, BoatTrader racer",
+          "ground_truth": {
+            "year": 1997,
+            "make": "Gorbon",
+            "model": "Custom 66",
+            "price": 475000,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1998-tartan-3500-9878616/",
+          "name": "1998-tartan-3500",
+          "type": "listing",
+          "notes": "1998 Tartan 3500, BoatTrader racer",
+          "ground_truth": {
+            "year": 1998,
+            "make": "Tartan",
+            "model": "3500",
+            "price": 89000,
+            "price_currency": "USD",
+            "location": "Rock Hall, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2002-tartan-3700-10044054/",
+          "name": "2002-tartan-3700",
+          "type": "listing",
+          "notes": "2002 Tartan 3700, BoatTrader racer",
+          "ground_truth": {
+            "year": 2002,
+            "make": "Tartan",
+            "model": "3700",
+            "price": 169500,
+            "price_currency": "USD",
+            "location": "San Diego, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2007-chuck-burns-custom-49-schooner-9999260/",
+          "name": "2007-chuck-burns-custom-49-schooner",
+          "type": "listing",
+          "notes": "2007 Chuck Burns, BoatTrader racer",
+          "ground_truth": {
+            "year": 2007,
+            "make": "Chuck",
+            "model": "Burns Custom 49' Schooner",
+            "price": 164000,
+            "price_currency": "USD",
+            "location": "Richmond, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2011-dufour-40e-performance-9859770/",
+          "name": "2011-dufour-40e-performance",
+          "type": "listing",
+          "notes": "2011 Dufour 40e, BoatTrader racer",
+          "ground_truth": {
+            "year": 2011,
+            "make": "Dufour",
+            "model": "40E Performance",
+            "price": 129000,
+            "price_currency": "USD",
+            "location": "Mamaroneck, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2012-alerion-express-28-9957623/",
+          "name": "2012-alerion-express-28",
+          "type": "listing",
+          "notes": "2012 Alerion Express, BoatTrader racer",
+          "ground_truth": {
+            "year": 2012,
+            "make": "Alerion",
+            "model": "Express 28",
+            "price": 110000,
+            "price_currency": "USD",
+            "location": "Wilmette, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2015-wraceboats-gp26-10013819/",
+          "name": "2015-wraceboats-gp26",
+          "type": "listing",
+          "notes": "2015 Wraceboats Gp26, BoatTrader racer",
+          "ground_truth": {
+            "year": 2015,
+            "make": "Wraceboats",
+            "model": "GP26",
+            "price": 40000,
+            "price_currency": "USD",
+            "location": "Annapolis, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2022-saffier-33-life-9969831/",
+          "name": "2022-saffier-33-life",
+          "type": "listing",
+          "notes": "2022 Saffier 33, BoatTrader racer",
+          "ground_truth": {
+            "year": 2022,
+            "make": "Saffier",
+            "model": "33 Life",
+            "price": 329000,
+            "price_currency": "USD",
+            "location": "Annapolis, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2022-excess-11-10081321/",
+          "name": "2022-excess-11",
+          "type": "listing",
+          "notes": "2022 Excess 11, BoatTrader racer",
+          "ground_truth": {
+            "year": 2022,
+            "make": "Excess",
+            "model": "11",
+            "price": 485000,
+            "price_currency": "USD",
+            "location": "Kemah, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1969-allied-greenwich-24-9988519/",
+          "name": "1969-allied-greenwich-24",
+          "type": "listing",
+          "notes": "1969 Allied Greenwich, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1969,
+            "make": "Allied",
+            "model": "Greenwich 24",
+            "price": 3700,
+            "price_currency": "USD",
+            "location": "Harborside, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1981-c-c-landfall-35-10047667/",
+          "name": "1981-c-c-landfall-35",
+          "type": "listing",
+          "notes": "1981 C C, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1981,
+            "make": "C&C",
+            "model": "Landfall 35",
+            "price": 29900,
+            "price_currency": "USD",
+            "location": "Palmetto, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1982-catalina-22-9909054/",
+          "name": "1982-catalina-22",
+          "type": "listing",
+          "notes": "1982 Catalina 22, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1982,
+            "make": "Catalina",
+            "model": "22",
+            "price": 4200,
+            "price_currency": "USD",
+            "location": "Huntington, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-tayana-52-aft-cockpit-9557106/",
+          "name": "1983-tayana-52-aft-cockpit",
+          "type": "listing",
+          "notes": "1983 Tayana 52, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1983,
+            "make": "Tayana",
+            "model": "52 Aft Cockpit",
+            "price": 138000,
+            "price_currency": "USD",
+            "location": "Richmond, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1983-o-day-39-9681367/",
+          "name": "1983-o-day-39",
+          "type": "listing",
+          "notes": "1983 O Day, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1983,
+            "make": "O'Day",
+            "model": "39",
+            "price": 29000,
+            "price_currency": "USD",
+            "location": "Dennis, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1984-ohlson-38-9776141/",
+          "name": "1984-ohlson-38",
+          "type": "listing",
+          "notes": "1984 Ohlson 38, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1984,
+            "make": "Ohlson",
+            "model": "38",
+            "price": 85000,
+            "price_currency": "USD",
+            "location": "Seattle, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1985-mason-33-10100053/",
+          "name": "1985-mason-33",
+          "type": "listing",
+          "notes": "1985 Mason 33, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1985,
+            "make": "Mason",
+            "model": "33",
+            "price": 45000,
+            "price_currency": "USD",
+            "location": "Alameda, United States",
+            "fuel_type": "Diesel"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-catalina-36-9819496/",
+          "name": "1986-catalina-36",
+          "type": "listing",
+          "notes": "1986 Catalina 36, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Catalina",
+            "model": "36",
+            "price": 11000,
+            "price_currency": "USD",
+            "location": "St. Thomas, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1986-krogen-38-9090083/",
+          "name": "1986-krogen-38",
+          "type": "listing",
+          "notes": "1986 Krogen 38, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1986,
+            "make": "Krogen",
+            "model": "38",
+            "price": 60000,
+            "price_currency": "USD",
+            "location": "Racine, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1987-morgan-43-cc-10112483/",
+          "name": "1987-morgan-43-cc",
+          "type": "listing",
+          "notes": "1987 Morgan 43, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1987,
+            "make": "Morgan",
+            "model": "43 CC",
+            "price": 64500,
+            "price_currency": "USD",
+            "location": "Punta Gorda, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1989-fortuna-37-9971282/",
+          "name": "1989-fortuna-37",
+          "type": "listing",
+          "notes": "1989 Fortuna 37, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1989,
+            "make": "Fortuna",
+            "model": "37",
+            "price": 47500,
+            "price_currency": "USD",
+            "location": "Oakland, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1991-beneteau-oceanis-50-10024191/",
+          "name": "1991-beneteau-oceanis-50",
+          "type": "listing",
+          "notes": "1991 Beneteau Oceanis, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1991,
+            "make": "Beneteau",
+            "model": "Oceanis 50",
+            "price": 89500,
+            "price_currency": "USD",
+            "location": "Key Largo, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/1998-beneteau-oceanis-50-10066057/",
+          "name": "1998-beneteau-oceanis-50",
+          "type": "listing",
+          "notes": "1998 Beneteau Oceanis, BoatTrader sloop",
+          "ground_truth": {
+            "year": 1998,
+            "make": "Beneteau",
+            "model": "Oceanis 50",
+            "price": 149000,
+            "price_currency": "USD",
+            "location": "Lantana, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2001-tartan-3700-10071253/",
+          "name": "2001-tartan-3700",
+          "type": "listing",
+          "notes": "2001 Tartan 3700, BoatTrader sloop",
+          "ground_truth": {
+            "year": 2001,
+            "make": "Tartan",
+            "model": "3700",
+            "price": 149000,
+            "price_currency": "USD",
+            "location": "Fort Lauderdale, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2006-hunter-38-9659645/",
+          "name": "2006-hunter-38",
+          "type": "listing",
+          "notes": "2006 Hunter 38, BoatTrader sloop",
+          "ground_truth": {
+            "year": 2006,
+            "make": "Hunter",
+            "model": "38",
+            "price": 45000,
+            "price_currency": "USD",
+            "location": "Highland Beach, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2007-jeanneau-sun-odyssey-42-ds-10114634/",
+          "name": "2007-jeanneau-sun-odyssey-42-ds",
+          "type": "listing",
+          "notes": "2007 Jeanneau Sun, BoatTrader sloop",
+          "ground_truth": {
+            "year": 2007,
+            "make": "Jeanneau",
+            "model": "Sun Odyssey 42 DS",
+            "price": 138000,
+            "price_currency": "USD",
+            "location": "Riviera Beach, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2009-macgregor-26m-9870746/",
+          "name": "2009-macgregor-26m",
+          "type": "listing",
+          "notes": "2009 Macgregor 26m, BoatTrader sloop",
+          "ground_truth": {
+            "year": 2009,
+            "make": "MacGregor",
+            "model": "26M",
+            "price": 18900,
+            "price_currency": "USD",
+            "location": "Camano Island, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2015-salona-35-10030173/",
+          "name": "2015-salona-35",
+          "type": "listing",
+          "notes": "2015 Salona 35, BoatTrader sloop",
+          "ground_truth": {
+            "year": 2015,
+            "make": "Salona",
+            "model": "35",
+            "price": 124000,
+            "price_currency": "USD",
+            "location": "Stuart, United States"
+          }
+        },
+        {
+          "url": "https://www.boattrader.com/boat/2026-dufour-37-9627133/",
+          "name": "2026-dufour-37",
+          "type": "listing",
+          "notes": "2026 Dufour 37, BoatTrader sloop",
+          "ground_truth": {
+            "year": 2026,
+            "make": "Dufour",
+            "model": "37",
+            "price": 380914,
+            "price_currency": "USD",
+            "location": "Newburyport, United States"
+          }
+        }
+      ]
+    },
+    "sailboatlistings": {
+      "domain": "sailboatlistings.com",
+      "listings": [
+        {
+          "url": "https://www.sailboatlistings.com/view/104726",
+          "name": "1994-hunter-fisher",
+          "type": "listing",
+          "notes": "1994 Hunter Fisher 26ft, El Paso TX, private seller",
+          "ground_truth": {
+            "year": 1994,
+            "make": "Hunter",
+            "model": "Fisher",
+            "price": 11400,
+            "price_currency": "USD",
+            "location": "El Paso, Texas",
+            "length_ft": 26,
+            "hull_material": "Fiberglass",
+            "hull_type": "Monohull",
+            "boat_type": "Daysailer",
+            "cabins": 1,
+            "num_photos": 12,
+            "seller_type": "private"
+          }
+        },
+        {
+          "url": "https://www.sailboatlistings.com/view/104720",
+          "name": "1981-s2-7-9",
+          "type": "listing",
+          "notes": "1981 S2 7.9, West Babylon NY, private seller",
+          "ground_truth": {
+            "year": 1981,
+            "make": "S2",
+            "model": "7.9",
+            "price": 3000,
+            "price_currency": "USD",
+            "location": "West Babylon, New York",
+            "length_ft": 25.9,
+            "beam_ft": 8.9,
+            "hull_material": "Fiberglass",
+            "hull_type": "Monohull",
+            "boat_type": "Racer-Cruiser",
+            "rigging_type": "Fractional Sloop",
+            "cabins": 1,
+            "condition": "Good",
+            "num_photos": 4,
+            "seller_type": "private"
+          }
+        },
+        {
+          "url": "https://www.sailboatlistings.com/view/104718",
+          "name": "2015-precision-p165",
+          "type": "listing",
+          "notes": "2015 Precision P165 16ft, Dayton MN, private seller",
+          "ground_truth": {
+            "year": 2015,
+            "make": "Precision",
+            "model": "P165",
+            "price": 9900,
+            "price_currency": "USD",
+            "location": "Dayton, Minnesota",
+            "length_ft": 16,
+            "beam_ft": 7.17,
+            "draft_ft": 1.75,
+            "hull_material": "Fiberglass",
+            "hull_type": "Monohull",
+            "boat_type": "Cruiser",
+            "condition": "Excellent",
+            "num_photos": 12,
+            "seller_type": "private"
+          }
+        },
+        {
+          "url": "https://www.sailboatlistings.com/view/104699",
+          "name": "1980-pacific-boats-inc-olson-30",
+          "type": "listing",
+          "notes": "1980 Pacific Boats Inc Olson 30 sailboat for sale in New York",
+          "ground_truth": {
+            "year": 1980,
+            "make": "Pacific",
+            "model": "Boats Inc Olson 30",
+            "price": 10000,
+            "price_currency": "USD",
+            "location": "New York",
+            "condition": ". Small Doyle #1 (for phrf rea"
+          }
+        }
+      ]
+    },
+    "sailboatdata": {
+      "domain": "sailboatdata.com",
+      "listings": [
+        {
+          "url": "https://sailboatdata.com/sailboat/catalina-42",
+          "name": "catalina-42",
+          "type": "specs",
+          "notes": "Catalina 42 specifications - matches BoatTrader Catalina 42 MkII listing",
+          "ground_truth": {
+            "boat_name": "CATALINA 42",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 41.86,
+            "lwl_ft": 36.0,
+            "beam_ft": 13.83,
+            "displacement_lbs": 20500,
+            "ballast_lbs": 8300,
+            "max_draft_ft": 6.0,
+            "sail_area_sqft": 797.0,
+            "construction": "FG",
+            "first_built": 1989,
+            "last_built": 1995,
+            "num_built": 477,
+            "builder": "Catalina Yachts (USA)",
+            "designer": "Nelson/Marek / Catalina",
+            "engine_make": "Yanmar",
+            "engine_model": "4JHE",
+            "engine_type": "Diesel",
+            "engine_hp": 46,
+            "fuel_gals": 39,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/valiant-40-101-199",
+          "name": "valiant-40",
+          "type": "specs",
+          "notes": "Valiant 40 (101-199) specifications - matches BoatTrader Valiant 39 listing",
+          "ground_truth": {
+            "boat_name": "VALIANT 40 (101-199)",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 39.92,
+            "lwl_ft": 34.0,
+            "beam_ft": 12.33,
+            "displacement_lbs": 23520,
+            "ballast_lbs": 8400,
+            "max_draft_ft": 6.0,
+            "sail_area_sqft": 810.0,
+            "construction": "FG",
+            "ballast_type": "Lead",
+            "first_built": 1975,
+            "last_built": 1978,
+            "num_built": 99,
+            "builder": "Uniflite/Valiant Yachts (USA)",
+            "designer": "Bob Perry",
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/oceanis-400-beneteau/",
+          "name": "oceanis-400-beneteau",
+          "type": "specs",
+          "notes": "Beneteau Oceanis 400 specifications - matches BoatTrader Beneteau Oceanis 400 listing",
+          "ground_truth": {
+            "boat_name": "OCEANIS 400 (BENETEAU)",
+            "hull_type": "Fin w/bulb & spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 40.0,
+            "lwl_ft": 35.42,
+            "beam_ft": 12.83,
+            "displacement_lbs": 19183,
+            "ballast_lbs": 5292,
+            "max_draft_ft": 5.42,
+            "sail_area_sqft": 652.0,
+            "construction": "FG",
+            "first_built": 1991,
+            "last_built": 1997,
+            "num_built": 430,
+            "builder": "Beneteau",
+            "designer": "Group Finot",
+            "engine_make": "Yanmar",
+            "engine_model": "4JH2E",
+            "engine_type": "Diesel",
+            "engine_hp": 44,
+            "fuel_gals": 40,
+            "water_gals": 140,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/s2-79/",
+          "name": "s2-79",
+          "type": "specs",
+          "notes": "S2 7.9 specifications - matches SailboatListings S2 7.9 listing",
+          "ground_truth": {
+            "boat_name": "S2 7.9",
+            "hull_type": "Lifting Keel",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 25.92,
+            "lwl_ft": 21.67,
+            "beam_ft": 9.0,
+            "displacement_lbs": 4250,
+            "ballast_lbs": 1675,
+            "max_draft_ft": 5.0,
+            "min_draft_ft": 1.12,
+            "sail_area_sqft": 329.0,
+            "construction": "FG",
+            "first_built": 1981,
+            "num_built": 545,
+            "builder": "S2 Yachts",
+            "designer": "Graham & Schlageter",
+            "water_gals": 6,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/fast-passage-39/",
+          "name": "fast-passage-39",
+          "type": "specs",
+          "notes": "Fast Passage 39 specifications - matches YachtWorld Fast Passage 39 listing",
+          "ground_truth": {
+            "boat_name": "FAST PASSAGE 39",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 39.5,
+            "lwl_ft": 33.5,
+            "beam_ft": 11.83,
+            "displacement_lbs": 21000,
+            "ballast_lbs": 7500,
+            "max_draft_ft": 5.5,
+            "sail_area_sqft": 799.0,
+            "construction": "FG w/Airex core",
+            "first_built": 1976,
+            "last_built": 1985,
+            "num_built": 40,
+            "builder": "Philbrooks Shipyard (CAN) /Tollycraft",
+            "designer": "William Garden",
+            "engine_make": "Perkins",
+            "engine_model": "4-108",
+            "fuel_gals": 53,
+            "water_gals": 100,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/super-maramu-amel/",
+          "name": "super-maramu-amel",
+          "type": "specs",
+          "notes": "Amel Super Maramu specifications - matches YachtWorld Amel Super Maramu 53 listing",
+          "ground_truth": {
+            "boat_name": "SUPER MARAMU (AMEL)",
+            "hull_type": "Wing Keel",
+            "rigging_type": "Masthead Ketch",
+            "loa_ft": 52.49,
+            "lwl_ft": 41.34,
+            "beam_ft": 15.09,
+            "displacement_lbs": 35274,
+            "ballast_lbs": 12125,
+            "ballast_type": "Iron",
+            "max_draft_ft": 6.73,
+            "sail_area_sqft": 1302.0,
+            "construction": "FG",
+            "first_built": 1989,
+            "last_built": 1998,
+            "num_built": 237,
+            "builder": "Amel (FRA)",
+            "designer": "Henry Amel & J. Carteau",
+            "engine_make": "Perkins",
+            "engine_model": "MT80",
+            "engine_type": "Diesel",
+            "engine_hp": 80,
+            "fuel_gals": 158,
+            "water_gals": 264,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/precision-165/",
+          "name": "precision-165",
+          "type": "specs",
+          "notes": "Precision 165 specifications - matches SailboatListings Precision P165 listing",
+          "ground_truth": {
+            "boat_name": "PRECISION 165",
+            "hull_type": "Fin w/transom hung rudder",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 16.42,
+            "lwl_ft": 15.25,
+            "beam_ft": 7.16,
+            "displacement_lbs": 750,
+            "ballast_lbs": 250,
+            "ballast_type": "Lead",
+            "max_draft_ft": 1.75,
+            "sail_area_sqft": 159.0,
+            "construction": "FG",
+            "first_built": 1995,
+            "last_built": 2019,
+            "builder": "Precision Boat Works (USA)",
+            "designer": "Jim Taylor",
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/hallberg-rassy-42-enderlein/",
+          "name": "hallberg-rassy-42-enderlein",
+          "type": "specs",
+          "notes": "Hallberg Rassy 42 Enderlein specifications",
+          "ground_truth": {
+            "boat_name": "HALLBERG-RASSY 42 (ENDERLEIN)",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Ketch",
+            "loa_ft": 42.42,
+            "lwl_ft": 34.45,
+            "beam_ft": 12.4,
+            "displacement_lbs": 25353.0,
+            "ballast_lbs": 9920.0,
+            "ballast_type": "Steel",
+            "max_draft_ft": 6.73,
+            "construction": "GRP",
+            "sail_area_sqft": 850.35,
+            "first_built": 1980,
+            "last_built": 1991,
+            "num_built": 252,
+            "builder": "Hallberg-Rassy",
+            "designer": "Olle Enderlein",
+            "engine_make": "Volvo Penta",
+            "engine_model": "MD 31A",
+            "engine_type": "Diesel",
+            "engine_hp": 62,
+            "fuel_gals": 104.0,
+            "water_gals": 192.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/hallberg-rassy-36/",
+          "name": "hallberg-rassy-36",
+          "type": "specs",
+          "notes": "Hallberg Rassy 36 specifications",
+          "ground_truth": {
+            "boat_name": "HALLBERG-RASSY 36",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 35.66,
+            "lwl_ft": 28.61,
+            "beam_ft": 11.65,
+            "displacement_lbs": 16534.0,
+            "ballast_lbs": 7496.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.14,
+            "construction": "FG",
+            "sail_area_sqft": 677.0,
+            "first_built": 1989,
+            "last_built": 2003,
+            "num_built": 602,
+            "builder": "Hallberg-Rassy",
+            "designer": "German Frers",
+            "engine_make": "Volvo Penta",
+            "engine_model": "MD22",
+            "engine_type": "Diesel",
+            "engine_hp": 57,
+            "fuel_gals": 90.0,
+            "water_gals": 108.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/hallberg-rassy-46/",
+          "name": "hallberg-rassy-46",
+          "type": "specs",
+          "notes": "Hallberg Rassy 46 specifications",
+          "ground_truth": {
+            "boat_name": "HALLBERG-RASSY 46",
+            "hull_type": "Fin w/rudder on partial skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 48.5,
+            "lwl_ft": 39.04,
+            "beam_ft": 14.27,
+            "displacement_lbs": 36376.0,
+            "ballast_lbs": 14550.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.17,
+            "construction": "FG",
+            "sail_area_sqft": 1076.39,
+            "first_built": 1995,
+            "last_built": 2005,
+            "num_built": 134,
+            "builder": "Hallberg-Rassy",
+            "designer": "German Frers",
+            "engine_make": "Volvo Penta",
+            "engine_model": "TAMD 31S",
+            "engine_type": "Diesel",
+            "engine_hp": 100,
+            "fuel_gals": 174.0,
+            "water_gals": 243.0,
+            "num_boat_images": 1,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/hallberg-rassy-352/",
+          "name": "hallberg-rassy-352",
+          "type": "specs",
+          "notes": "Hallberg Rassy 352 specifications",
+          "ground_truth": {
+            "boat_name": "HALLBERG-RASSY 352",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 34.75,
+            "lwl_ft": 28.58,
+            "beam_ft": 11.08,
+            "displacement_lbs": 14770.0,
+            "ballast_lbs": 6614.0,
+            "ballast_type": "Incapsulated steel",
+            "max_draft_ft": 5.5,
+            "construction": "FG",
+            "sail_area_sqft": 600.0,
+            "first_built": 1978,
+            "last_built": 1991,
+            "num_built": 802,
+            "builder": "Hallberg-Rassy",
+            "designer": "Olle Enderlein",
+            "engine_make": "Volvo Penta",
+            "engine_model": "MD 2003 Turbo",
+            "engine_type": "Diesel",
+            "engine_hp": 43,
+            "fuel_gals": 63.0,
+            "water_gals": 79.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/hallberg-rassy-40/",
+          "name": "hallberg-rassy-40",
+          "type": "specs",
+          "notes": "Hallberg Rassy 40 specifications",
+          "ground_truth": {
+            "boat_name": "HALLBERG-RASSY 40",
+            "hull_type": "Fin w/rudder on partial skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 40.68,
+            "lwl_ft": 34.78,
+            "beam_ft": 12.53,
+            "displacement_lbs": 22046.0,
+            "ballast_lbs": 9039.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.53,
+            "construction": "GRP",
+            "sail_area_sqft": 869.72,
+            "first_built": 2002,
+            "last_built": 2015,
+            "num_built": 162,
+            "builder": "Hallberg-Rassy",
+            "designer": "German Frers",
+            "engine_make": "Volvo Penta",
+            "engine_model": "D2-55",
+            "engine_type": "Diesel",
+            "engine_hp": 55,
+            "fuel_gals": 118.0,
+            "water_gals": 122.0,
+            "num_boat_images": 0,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/morris-42/",
+          "name": "morris-42",
+          "type": "specs",
+          "notes": "Morris 42 specifications",
+          "ground_truth": {
+            "boat_name": "MORRIS 42",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 42.0,
+            "lwl_ft": 33.5,
+            "beam_ft": 12.52,
+            "displacement_lbs": 19400.0,
+            "ballast_lbs": 8815.0,
+            "max_draft_ft": 6.5,
+            "construction": "FG",
+            "sail_area_sqft": 758.0,
+            "first_built": 1997,
+            "builder": "Morris Yachts",
+            "designer": "C. W. (Chuck) Paine",
+            "fuel_gals": 50.0,
+            "water_gals": 130.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/oyster-485/",
+          "name": "oyster-485",
+          "type": "specs",
+          "notes": "Oyster 485 specifications",
+          "ground_truth": {
+            "boat_name": "OYSTER 485",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 48.5,
+            "lwl_ft": 37.5,
+            "beam_ft": 14.0,
+            "displacement_lbs": 37550.0,
+            "ballast_lbs": 13000.0,
+            "max_draft_ft": 7.0,
+            "construction": "FG",
+            "sail_area_sqft": 960.0,
+            "first_built": 1992,
+            "last_built": 2002,
+            "num_built": 36,
+            "builder": "Oyster Marine",
+            "designer": "Kim Holman",
+            "engine_make": "Perkins",
+            "engine_model": "M90",
+            "engine_type": "Diesel",
+            "engine_hp": 82,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/oyster-56/",
+          "name": "oyster-56",
+          "type": "specs",
+          "notes": "Oyster 56 specifications",
+          "ground_truth": {
+            "boat_name": "OYSTER 56",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 57.33,
+            "lwl_ft": 47.5,
+            "beam_ft": 16.17,
+            "displacement_lbs": 57320.0,
+            "ballast_lbs": 17460.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 7.83,
+            "construction": "FG",
+            "sail_area_sqft": 1418.0,
+            "first_built": 1996,
+            "builder": "Landamores Yacht Builders (UK)",
+            "designer": "Rob Humphreys",
+            "engine_make": "Yanmar",
+            "engine_model": "4LE-TE",
+            "engine_type": "Diesel",
+            "engine_hp": 110,
+            "fuel_gals": 190.0,
+            "water_gals": 170.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/oyster-46/",
+          "name": "oyster-46",
+          "type": "specs",
+          "notes": "Oyster 46 specifications",
+          "ground_truth": {
+            "boat_name": "OYSTER 46",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Staysail Ketch",
+            "loa_ft": 46.0,
+            "lwl_ft": 39.58,
+            "beam_ft": 14.0,
+            "displacement_lbs": 31980.0,
+            "ballast_lbs": 12897.0,
+            "max_draft_ft": 6.5,
+            "construction": "FG",
+            "sail_area_sqft": 980.0,
+            "first_built": 1982,
+            "last_built": 1990,
+            "num_built": 25,
+            "builder": "Landamores Yacht Builders (UK)",
+            "designer": "Kim Holman",
+            "engine_make": "Perkins",
+            "engine_model": "M90",
+            "engine_type": "Diesel",
+            "engine_hp": 81,
+            "fuel_gals": 120.0,
+            "water_gals": 144.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/oyster-53-holman-pye/",
+          "name": "oyster-53-holman-pye",
+          "type": "specs",
+          "notes": "Oyster 53 Holman Pye specifications",
+          "ground_truth": {
+            "boat_name": "OYSTER 53 (HOLMAN &amp; PYE)",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 53.0,
+            "lwl_ft": 44.67,
+            "beam_ft": 15.75,
+            "displacement_lbs": 40800.0,
+            "ballast_lbs": 16500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 7.0,
+            "construction": "FG",
+            "sail_area_sqft": 1236.0,
+            "first_built": 1985,
+            "builder": "Oyster Marine",
+            "designer": "Holman &amp; Pye",
+            "engine_make": "Perkins",
+            "engine_type": "Diesel",
+            "engine_hp": 76,
+            "fuel_gals": 180.0,
+            "water_gals": 420.0,
+            "num_boat_images": 1,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-48-2-frers/",
+          "name": "swan-48-2-frers",
+          "type": "specs",
+          "notes": "Swan 48 2 Frers specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 48-2 (FRERS)",
+            "hull_type": "Fin Keel w/bulb",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 49.51,
+            "lwl_ft": 41.01,
+            "beam_ft": 14.17,
+            "displacement_lbs": 31500.0,
+            "ballast_lbs": 12100.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 7.81,
+            "construction": "FG",
+            "sail_area_sqft": 1142.0,
+            "first_built": 1995,
+            "last_built": 2002,
+            "num_built": 57,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "German Frers",
+            "engine_make": "Volvo Penta",
+            "engine_type": "Diesel",
+            "engine_hp": 53,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-43-holland/",
+          "name": "swan-43-holland",
+          "type": "specs",
+          "notes": "Swan 43 Holland specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 43 (HOLLAND)",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 42.83,
+            "lwl_ft": 34.12,
+            "beam_ft": 13.12,
+            "displacement_lbs": 24432.0,
+            "ballast_lbs": 9040.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.2,
+            "construction": "FG",
+            "sail_area_sqft": 880.0,
+            "first_built": 1985,
+            "last_built": 1990,
+            "num_built": 28,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "Ron Holland",
+            "engine_make": "Volvo Penta",
+            "engine_type": "Diesel",
+            "engine_hp": 45,
+            "fuel_gals": 70.0,
+            "water_gals": 85.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-651/",
+          "name": "swan-651",
+          "type": "specs",
+          "notes": "Swan 651 specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 651",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 65.68,
+            "lwl_ft": 55.08,
+            "beam_ft": 17.5,
+            "displacement_lbs": 75500.0,
+            "ballast_lbs": 31700.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 11.5,
+            "construction": "FG",
+            "sail_area_sqft": 2088.0,
+            "first_built": 1982,
+            "last_built": 1991,
+            "num_built": 19,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "German Frers",
+            "engine_make": "Perkins",
+            "engine_type": "Diesel",
+            "engine_hp": 120,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-36/",
+          "name": "swan-36",
+          "type": "specs",
+          "notes": "Swan 36 specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 36",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 35.73,
+            "lwl_ft": 25.92,
+            "beam_ft": 9.68,
+            "displacement_lbs": 14300.0,
+            "ballast_lbs": 7936.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.07,
+            "construction": "FG",
+            "sail_area_sqft": 546.0,
+            "first_built": 1967,
+            "last_built": 1970,
+            "num_built": 80,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "Olle Enderlein",
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-46/",
+          "name": "swan-46",
+          "type": "specs",
+          "notes": "Swan 46 specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 46",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 47.08,
+            "lwl_ft": 37.83,
+            "beam_ft": 14.42,
+            "displacement_lbs": 31300.0,
+            "ballast_lbs": 11400.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 8.2,
+            "construction": "FG",
+            "sail_area_sqft": 978.0,
+            "first_built": 1983,
+            "last_built": 1997,
+            "num_built": 109,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "German Frers",
+            "engine_make": "Perkins",
+            "engine_type": "Diesel",
+            "engine_hp": 50,
+            "fuel_gals": 99.0,
+            "water_gals": 127.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-51/",
+          "name": "swan-51",
+          "type": "specs",
+          "notes": "Swan 51 specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 51",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 51.25,
+            "lwl_ft": 42.33,
+            "beam_ft": 14.67,
+            "displacement_lbs": 39600.0,
+            "ballast_lbs": 16500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 8.9,
+            "construction": "FG",
+            "sail_area_sqft": 1291.0,
+            "first_built": 1980,
+            "last_built": 1985,
+            "num_built": 36,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "German Frers",
+            "engine_make": "Perkins",
+            "engine_type": "Diesel",
+            "engine_hp": 73,
+            "fuel_gals": 69.0,
+            "water_gals": 184.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-47-2-ss-cb-nyyc-48/",
+          "name": "swan-47-2-ss-cb-nyyc-48",
+          "type": "specs",
+          "notes": "Swan 47 2 Ss Cb Nyyc 48 specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 47-2 S&amp;S CB (NYYC 48)",
+            "hull_type": "Keel/Cbrd.",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 47.83,
+            "lwl_ft": 36.24,
+            "beam_ft": 13.76,
+            "displacement_lbs": 34400.0,
+            "ballast_lbs": 17500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 8.0,
+            "min_draft_ft": 5.83,
+            "construction": "FG",
+            "sail_area_sqft": 1059.0,
+            "first_built": 1976,
+            "last_built": 1984,
+            "num_built": 10,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "Sparkman &amp; Stephens",
+            "engine_make": "Volvo Penta",
+            "engine_model": "MD21A",
+            "engine_type": "Diesel",
+            "engine_hp": 61,
+            "fuel_gals": 96.0,
+            "water_gals": 130.0,
+            "num_boat_images": 0,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-38-ss/",
+          "name": "swan-38-ss",
+          "type": "specs",
+          "notes": "Swan 38 Ss specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 38 S&amp;S",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 38.25,
+            "lwl_ft": 28.71,
+            "beam_ft": 11.55,
+            "displacement_lbs": 18300.0,
+            "ballast_lbs": 7100.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.3,
+            "construction": "FG",
+            "sail_area_sqft": 686.0,
+            "first_built": 1974,
+            "last_built": 1979,
+            "num_built": 116,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "Sparkman &amp; Stephens",
+            "engine_make": "Bukh",
+            "engine_model": "DV 20 ME",
+            "engine_type": "Diesel",
+            "engine_hp": 20,
+            "water_gals": 53.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/swan-65-frers/",
+          "name": "swan-65-frers",
+          "type": "specs",
+          "notes": "Swan 65 Frers specifications",
+          "ground_truth": {
+            "boat_name": "SWAN 65 (FRERS)",
+            "hull_type": "Fin w/bulb &amp; dual rudders",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 65.98,
+            "lwl_ft": 60.3,
+            "beam_ft": 18.44,
+            "displacement_lbs": 60075.97,
+            "ballast_lbs": 14484.37,
+            "max_draft_ft": 11.48,
+            "construction": "GRP",
+            "sail_area_sqft": 2585.49,
+            "first_built": 2018,
+            "builder": "Nautor (Swan sailboats)",
+            "designer": "German Frers",
+            "engine_make": "Volvo",
+            "engine_model": "D3-150",
+            "engine_type": "Diesel",
+            "engine_hp": 150,
+            "fuel_gals": 317.0,
+            "water_gals": 264.0,
+            "num_boat_images": 2,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/x-482/",
+          "name": "x-482",
+          "type": "specs",
+          "notes": "X 482 specifications",
+          "ground_truth": {
+            "boat_name": "X-482",
+            "hull_type": "Fin w/bulb &amp; spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 48.0,
+            "lwl_ft": 41.0,
+            "beam_ft": 14.08,
+            "displacement_lbs": 26455.0,
+            "ballast_lbs": 11023.0,
+            "max_draft_ft": 8.17,
+            "construction": "FG",
+            "sail_area_sqft": 1150.0,
+            "first_built": 1996,
+            "last_built": 2004,
+            "num_built": 156,
+            "builder": "X-Yachts",
+            "designer": "Niels Jeppesen",
+            "engine_make": "Yanmar",
+            "engine_model": "4JH2",
+            "engine_type": "Diesel",
+            "engine_hp": 75,
+            "fuel_gals": 66.0,
+            "water_gals": 119.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/x-35/",
+          "name": "x-35",
+          "type": "specs",
+          "notes": "X 35 specifications",
+          "ground_truth": {
+            "boat_name": "X-35",
+            "hull_type": "Fin w/bulb &amp; spade rudder",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 34.81,
+            "lwl_ft": 29.92,
+            "beam_ft": 10.73,
+            "displacement_lbs": 9480.0,
+            "ballast_lbs": 3748.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 7.05,
+            "construction": "FG",
+            "sail_area_sqft": 702.0,
+            "first_built": 2005,
+            "builder": "X-Yachts",
+            "designer": "Niels Jeppesen",
+            "engine_type": "Diesel",
+            "engine_hp": 20,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/x-55/",
+          "name": "x-55",
+          "type": "specs",
+          "notes": "X 55 specifications",
+          "ground_truth": {
+            "boat_name": "X-55",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 55.0,
+            "lwl_ft": 47.44,
+            "beam_ft": 15.0,
+            "displacement_lbs": 36378.0,
+            "ballast_lbs": 13228.0,
+            "max_draft_ft": 10.5,
+            "construction": "FG",
+            "sail_area_sqft": 1800.0,
+            "first_built": 2005,
+            "last_built": 2012,
+            "num_built": 34,
+            "builder": "X-Yachts",
+            "designer": "Niels Jeppesen",
+            "engine_make": "Yanmar",
+            "engine_type": "Diesel",
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/x-412/",
+          "name": "x-412",
+          "type": "specs",
+          "notes": "X 412 specifications",
+          "ground_truth": {
+            "boat_name": "X-412",
+            "hull_type": "Fin w/bulb &amp; spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 42.33,
+            "lwl_ft": 34.25,
+            "beam_ft": 12.83,
+            "displacement_lbs": 16280.0,
+            "ballast_lbs": 7700.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.83,
+            "construction": "FG",
+            "sail_area_sqft": 831.0,
+            "first_built": 1990,
+            "last_built": 2003,
+            "num_built": 252,
+            "builder": "X-Yachts",
+            "designer": "Niels Jeppesen",
+            "engine_make": "Volvo",
+            "engine_type": "Diesel",
+            "fuel_gals": 34.0,
+            "water_gals": 57.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/island-packet-38/",
+          "name": "island-packet-38",
+          "type": "specs",
+          "notes": "Island Packet 38 specifications",
+          "ground_truth": {
+            "boat_name": "ISLAND PACKET 38",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 38.0,
+            "lwl_ft": 33.0,
+            "beam_ft": 12.67,
+            "displacement_lbs": 21500.0,
+            "ballast_lbs": 10000.0,
+            "max_draft_ft": 5.0,
+            "construction": "FG",
+            "sail_area_sqft": 870.0,
+            "first_built": 1986,
+            "last_built": 1993,
+            "num_built": 188,
+            "builder": "Island Packet Yachts",
+            "designer": "Robert K. Johnson",
+            "engine_type": "Diesel",
+            "engine_hp": 44,
+            "fuel_gals": 57.0,
+            "water_gals": 187.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/island-packet-40/",
+          "name": "island-packet-40",
+          "type": "specs",
+          "notes": "Island Packet 40 specifications",
+          "ground_truth": {
+            "boat_name": "ISLAND PACKET 40",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 40.0,
+            "lwl_ft": 34.0,
+            "beam_ft": 12.92,
+            "displacement_lbs": 22800.0,
+            "ballast_lbs": 10000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 4.67,
+            "construction": "FG",
+            "sail_area_sqft": 907.0,
+            "first_built": 1994,
+            "last_built": 2000,
+            "num_built": 139,
+            "builder": "Island Packet Yachts",
+            "designer": "Robert K. Johnson",
+            "engine_make": "Yanmar",
+            "engine_model": "4JH3BE",
+            "engine_type": "Diesel",
+            "engine_hp": 56,
+            "fuel_gals": 90.0,
+            "water_gals": 170.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/island-packet-420/",
+          "name": "island-packet-420",
+          "type": "specs",
+          "notes": "Island Packet 420 specifications",
+          "ground_truth": {
+            "boat_name": "ISLAND PACKET 420",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 44.58,
+            "lwl_ft": 37.33,
+            "beam_ft": 14.25,
+            "displacement_lbs": 30000.0,
+            "ballast_lbs": 12000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.0,
+            "construction": "FG",
+            "sail_area_sqft": 924.0,
+            "first_built": 1999,
+            "builder": "Island Packet Yachts",
+            "designer": "Robert K. Johnson",
+            "engine_make": "Yanmar",
+            "engine_type": "Diesel",
+            "engine_hp": 75,
+            "fuel_gals": 160.0,
+            "water_gals": 250.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/island-packet-31/",
+          "name": "island-packet-31",
+          "type": "specs",
+          "notes": "Island Packet 31 specifications",
+          "ground_truth": {
+            "boat_name": "ISLAND PACKET 31",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 31.0,
+            "lwl_ft": 27.75,
+            "beam_ft": 11.6,
+            "displacement_lbs": 11000.0,
+            "ballast_lbs": 4500.0,
+            "max_draft_ft": 4.0,
+            "construction": "FG",
+            "sail_area_sqft": 530.0,
+            "first_built": 1983,
+            "last_built": 1989,
+            "num_built": 262,
+            "builder": "Island Packet Yachts",
+            "designer": "Robert K. Johnson",
+            "engine_type": "Diesel",
+            "engine_hp": 27,
+            "fuel_gals": 25.0,
+            "water_gals": 70.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/island-packet-35/",
+          "name": "island-packet-35",
+          "type": "specs",
+          "notes": "Island Packet 35 specifications",
+          "ground_truth": {
+            "boat_name": "ISLAND PACKET 35",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 35.33,
+            "lwl_ft": 30.0,
+            "beam_ft": 12.0,
+            "displacement_lbs": 17500.0,
+            "ballast_lbs": 8000.0,
+            "max_draft_ft": 4.5,
+            "construction": "FG",
+            "sail_area_sqft": 640.0,
+            "first_built": 1988,
+            "last_built": 1994,
+            "num_built": 178,
+            "builder": "Island Packet Yachts",
+            "designer": "Robert K. Johnson",
+            "engine_make": "Yanmar",
+            "engine_type": "Diesel",
+            "engine_hp": 35,
+            "fuel_gals": 48.0,
+            "water_gals": 90.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/pacific-seacraft-37/",
+          "name": "pacific-seacraft-37",
+          "type": "specs",
+          "notes": "Pacific Seacraft 37 specifications",
+          "ground_truth": {
+            "boat_name": "PACIFIC SEACRAFT 37",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 36.92,
+            "lwl_ft": 27.75,
+            "beam_ft": 10.83,
+            "displacement_lbs": 16000.0,
+            "ballast_lbs": 6200.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.5,
+            "construction": "FG",
+            "sail_area_sqft": 618.0,
+            "first_built": 1980,
+            "builder": "Pacific Seacraft",
+            "designer": "William Crealock",
+            "engine_make": "Yanmar",
+            "engine_model": "4JH2E",
+            "engine_type": "Diesel",
+            "engine_hp": 51,
+            "fuel_gals": 40.0,
+            "water_gals": 95.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/pacific-seacraft-44/",
+          "name": "pacific-seacraft-44",
+          "type": "specs",
+          "notes": "Pacific Seacraft 44 specifications",
+          "ground_truth": {
+            "boat_name": "PACIFIC SEACRAFT 44",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 44.08,
+            "lwl_ft": 33.54,
+            "beam_ft": 12.67,
+            "displacement_lbs": 27500.0,
+            "ballast_lbs": 11000.0,
+            "max_draft_ft": 6.25,
+            "construction": "FG",
+            "sail_area_sqft": 971.0,
+            "first_built": 1990,
+            "builder": "Pacific Seacraft",
+            "designer": "William Crealock",
+            "engine_make": "Yanmar",
+            "engine_model": "4JH2E",
+            "engine_type": "Diesel",
+            "engine_hp": 50,
+            "fuel_gals": 70.0,
+            "water_gals": 105.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/pacific-seacraft-31/",
+          "name": "pacific-seacraft-31",
+          "type": "specs",
+          "notes": "Pacific Seacraft 31 specifications",
+          "ground_truth": {
+            "boat_name": "PACIFIC SEACRAFT 31",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 31.83,
+            "lwl_ft": 24.16,
+            "beam_ft": 9.83,
+            "displacement_lbs": 11000.0,
+            "ballast_lbs": 4700.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 4.92,
+            "construction": "FG",
+            "sail_area_sqft": 487.0,
+            "first_built": 1987,
+            "num_built": 100,
+            "builder": "Pacific Seacraft",
+            "designer": "William Crealock",
+            "engine_make": "Yanmar",
+            "engine_model": "3GM30F",
+            "engine_type": "Diesel",
+            "fuel_gals": 30.0,
+            "water_gals": 65.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/tartan-37-hood/",
+          "name": "tartan-37-hood",
+          "type": "specs",
+          "notes": "Tartan 37 Hood specifications",
+          "ground_truth": {
+            "boat_name": "TARTAN 37 (HOOD)",
+            "hull_type": "Fin Keel",
+            "rigging_type": "Masthead Yawl",
+            "loa_ft": 37.0,
+            "lwl_ft": 25.5,
+            "beam_ft": 10.5,
+            "displacement_lbs": 14600.0,
+            "ballast_lbs": 4200.0,
+            "max_draft_ft": 5.08,
+            "construction": "FG",
+            "sail_area_sqft": 654.0,
+            "first_built": 1965,
+            "builder": "Tartan Marine",
+            "designer": "Ted Hood",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "water_gals": 95.0,
+            "num_boat_images": 0,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/tartan-4000/",
+          "name": "tartan-4000",
+          "type": "specs",
+          "notes": "Tartan 4000 specifications",
+          "ground_truth": {
+            "boat_name": "TARTAN 4000",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 40.67,
+            "lwl_ft": 36.42,
+            "beam_ft": 12.0,
+            "displacement_lbs": 18854.0,
+            "ballast_lbs": 5500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.25,
+            "construction": "FG",
+            "sail_area_sqft": 890.0,
+            "first_built": 2010,
+            "builder": "Tartan Marine",
+            "designer": "Tim Jackett",
+            "engine_hp": 55,
+            "fuel_gals": 75.0,
+            "water_gals": 120.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/tartan-44/",
+          "name": "tartan-44",
+          "type": "specs",
+          "notes": "Tartan 44 specifications",
+          "ground_truth": {
+            "boat_name": "TARTAN 44",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 43.11,
+            "lwl_ft": 32.67,
+            "beam_ft": 12.3,
+            "displacement_lbs": 18800.0,
+            "max_draft_ft": 6.8,
+            "construction": "FG",
+            "sail_area_sqft": 778.0,
+            "first_built": 1974,
+            "num_built": 7,
+            "builder": "Tartan Marine",
+            "designer": "Sparkman &amp; Stephens",
+            "num_boat_images": 0,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/tartan-41/",
+          "name": "tartan-41",
+          "type": "specs",
+          "notes": "Tartan 41 specifications",
+          "ground_truth": {
+            "boat_name": "TARTAN 41",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 40.63,
+            "lwl_ft": 32.67,
+            "beam_ft": 12.25,
+            "displacement_lbs": 17850.0,
+            "ballast_lbs": 9200.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.8,
+            "construction": "FG",
+            "sail_area_sqft": 725.0,
+            "first_built": 1972,
+            "last_built": 1976,
+            "num_built": 80,
+            "builder": "Tartan Marine",
+            "designer": "Sparkman &amp; Stephens",
+            "engine_make": "Westerbeke",
+            "engine_model": "Pilot 20",
+            "engine_type": "Diesel",
+            "engine_hp": 20,
+            "water_gals": 60.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/westsail-32/",
+          "name": "westsail-32",
+          "type": "specs",
+          "notes": "Westsail 32 specifications",
+          "ground_truth": {
+            "boat_name": "WESTSAIL 32",
+            "hull_type": "Long keel w/trans. hung rudder",
+            "rigging_type": "Cutter",
+            "loa_ft": 32.0,
+            "lwl_ft": 27.5,
+            "beam_ft": 11.0,
+            "displacement_lbs": 19500.0,
+            "ballast_lbs": 7000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.0,
+            "construction": "FG",
+            "sail_area_sqft": 753.0,
+            "first_built": 1971,
+            "last_built": 1981,
+            "num_built": 834,
+            "builder": "Westsail Corporation (USA)",
+            "designer": "Colin Archer",
+            "engine_make": "Volvo or Perkins",
+            "engine_type": "Diesel",
+            "engine_hp": 36,
+            "fuel_gals": 42.0,
+            "water_gals": 80.0,
+            "num_boat_images": 2,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/shannon-38/",
+          "name": "shannon-38",
+          "type": "specs",
+          "notes": "Shannon 38 specifications",
+          "ground_truth": {
+            "boat_name": "SHANNON 38",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 37.75,
+            "lwl_ft": 30.83,
+            "beam_ft": 11.5,
+            "displacement_lbs": 18500.0,
+            "ballast_lbs": 6500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.0,
+            "construction": "FG",
+            "sail_area_sqft": 703.0,
+            "first_built": 1975,
+            "last_built": 1988,
+            "num_built": 100,
+            "builder": "Shannon Yachts",
+            "designer": "George H. Stadel Jr.",
+            "engine_make": "Westerbeke",
+            "engine_type": "Diesel",
+            "engine_hp": 40,
+            "fuel_gals": 70.0,
+            "water_gals": 120.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/tayana-37/",
+          "name": "tayana-37",
+          "type": "specs",
+          "notes": "Tayana 37 specifications",
+          "ground_truth": {
+            "boat_name": "TAYANA 37",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 36.67,
+            "lwl_ft": 31.0,
+            "beam_ft": 11.5,
+            "displacement_lbs": 22500.0,
+            "ballast_lbs": 8000.0,
+            "max_draft_ft": 5.67,
+            "construction": "FG",
+            "sail_area_sqft": 861.0,
+            "first_built": 1976,
+            "num_built": 588,
+            "builder": "Ta Yang Yacht Building Co. Ltd.",
+            "designer": "Robert Perry",
+            "engine_type": "Diesel",
+            "engine_hp": 40,
+            "fuel_gals": 90.0,
+            "water_gals": 100.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/norseman-447/",
+          "name": "norseman-447",
+          "type": "specs",
+          "notes": "Norseman 447 specifications",
+          "ground_truth": {
+            "boat_name": "NORSEMAN 447",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 44.58,
+            "lwl_ft": 37.5,
+            "beam_ft": 13.0,
+            "displacement_lbs": 28000.0,
+            "ballast_lbs": 12000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.33,
+            "construction": "FG",
+            "sail_area_sqft": 937.0,
+            "first_built": 1980,
+            "last_built": 1986,
+            "num_built": 55,
+            "builder": "Ta Shing Yacht Building Ltd.",
+            "designer": "Robert Perry",
+            "engine_type": "Diesel",
+            "engine_hp": 61,
+            "fuel_gals": 100.0,
+            "water_gals": 120.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/baba-40/",
+          "name": "baba-40",
+          "type": "specs",
+          "notes": "Baba 40 specifications",
+          "ground_truth": {
+            "boat_name": "BABA 40",
+            "hull_type": "Long Keel",
+            "rigging_type": "Cutter",
+            "loa_ft": 39.83,
+            "lwl_ft": 34.5,
+            "beam_ft": 12.83,
+            "displacement_lbs": 29000.0,
+            "ballast_lbs": 12000.0,
+            "max_draft_ft": 6.0,
+            "construction": "FG",
+            "sail_area_sqft": 864.0,
+            "first_built": 1980,
+            "last_built": 1982,
+            "num_built": 115,
+            "builder": "Ta Shing Yacht Building Ltd.",
+            "designer": "Robert Perry",
+            "engine_make": "Volvo",
+            "engine_model": "MD21A",
+            "engine_type": "Diesel",
+            "engine_hp": 45,
+            "fuel_gals": 100.0,
+            "water_gals": 150.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/pearson-424-cutter/",
+          "name": "pearson-424-cutter",
+          "type": "specs",
+          "notes": "Pearson 424 Cutter specifications",
+          "ground_truth": {
+            "boat_name": "PEARSON 424 CUTTER",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 42.33,
+            "lwl_ft": 33.67,
+            "beam_ft": 13.0,
+            "displacement_lbs": 22000.0,
+            "ballast_lbs": 7600.0,
+            "ballast_type": "Lead (internal)",
+            "max_draft_ft": 5.25,
+            "construction": "FG",
+            "sail_area_sqft": 728.0,
+            "first_built": 1978,
+            "last_built": 1984,
+            "num_built": 225,
+            "builder": "Pearson Yachts",
+            "designer": "William Shaw",
+            "engine_make": "Westerbeke",
+            "engine_model": "60",
+            "engine_type": "Diesel",
+            "engine_hp": 54,
+            "fuel_gals": 80.0,
+            "water_gals": 170.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/tartan-34-c/",
+          "name": "tartan-34-c",
+          "type": "specs",
+          "notes": "Tartan 34 C specifications",
+          "ground_truth": {
+            "boat_name": "TARTAN 34 C",
+            "hull_type": "Keel/Cbrd.",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 34.42,
+            "lwl_ft": 25.0,
+            "beam_ft": 10.17,
+            "displacement_lbs": 11200.0,
+            "ballast_lbs": 5000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 8.33,
+            "min_draft_ft": 3.92,
+            "construction": "FG",
+            "sail_area_sqft": 527.0,
+            "first_built": 1968,
+            "last_built": 1978,
+            "num_built": 525,
+            "builder": "Tartan Marine",
+            "designer": "Sparkman &amp; Stephens",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "engine_hp": 30,
+            "fuel_gals": 26.0,
+            "water_gals": 36.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/lagoon-380/",
+          "name": "lagoon-380",
+          "type": "specs",
+          "notes": "Lagoon 380 specifications",
+          "ground_truth": {
+            "boat_name": "LAGOON 380",
+            "hull_type": "Catamaran Twin Keel",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 37.89,
+            "lwl_ft": 36.08,
+            "beam_ft": 21.42,
+            "displacement_lbs": 16005.0,
+            "max_draft_ft": 3.77,
+            "construction": "FG",
+            "sail_area_sqft": 829.0,
+            "first_built": 2000,
+            "num_built": 760,
+            "builder": "CNB (ITA)",
+            "designer": "Van Peteghem/Lauriot-Prevost",
+            "engine_make": "Yanmar or Volvo",
+            "fuel_gals": 53.0,
+            "water_gals": 79.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/leopard-40-2005-2009/",
+          "name": "leopard-40-2005-2009",
+          "type": "specs",
+          "notes": "Leopard 40 2005 2009 specifications",
+          "ground_truth": {
+            "boat_name": "LEOPARD 40 (2005-2009)",
+            "hull_type": "Catamaran Twin Keel",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 39.27,
+            "lwl_ft": 37.5,
+            "beam_ft": 20.11,
+            "displacement_lbs": 16821.0,
+            "max_draft_ft": 3.87,
+            "construction": "FG",
+            "sail_area_sqft": 1033.34,
+            "first_built": 2005,
+            "last_built": 2009,
+            "builder": "Robertson &amp; Caine",
+            "designer": "Morrelli &amp; Melvin",
+            "engine_make": "Volvo",
+            "engine_type": "Diesel",
+            "engine_hp": 19,
+            "fuel_gals": 92.0,
+            "water_gals": 206.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/gemini-105mc/",
+          "name": "gemini-105mc",
+          "type": "specs",
+          "notes": "Gemini 105Mc specifications",
+          "ground_truth": {
+            "boat_name": "GEMINI 105MC",
+            "hull_type": "Catamaran Twin Cbrd.",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 33.5,
+            "lwl_ft": 31.75,
+            "beam_ft": 14.0,
+            "displacement_lbs": 8000.0,
+            "max_draft_ft": 5.5,
+            "min_draft_ft": 1.5,
+            "construction": "FG",
+            "sail_area_sqft": 690.0,
+            "first_built": 2003,
+            "last_built": 2011,
+            "builder": "Performance Cruising",
+            "designer": "Tony Smith",
+            "engine_make": "Westerbeke",
+            "engine_type": "Diesel",
+            "engine_hp": 27,
+            "fuel_gals": 36.0,
+            "water_gals": 60.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/lagoon-42/",
+          "name": "lagoon-42",
+          "type": "specs",
+          "notes": "Lagoon 42 specifications",
+          "ground_truth": {
+            "boat_name": "LAGOON 42",
+            "hull_type": "Catamaran Twin Keel",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 42.5,
+            "lwl_ft": 38.75,
+            "beam_ft": 22.67,
+            "displacement_lbs": 16550.0,
+            "max_draft_ft": 4.42,
+            "construction": "FG",
+            "sail_area_sqft": 1119.0,
+            "first_built": 1990,
+            "last_built": 1994,
+            "num_built": 51,
+            "builder": "CNB (ITA)",
+            "designer": "Van Peteghem/Lauriot-Prevost",
+            "engine_make": "Yanmar or Perkins",
+            "engine_hp": 54,
+            "fuel_gals": 80.0,
+            "water_gals": 160.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/lagoon-450/",
+          "name": "lagoon-450",
+          "type": "specs",
+          "notes": "Lagoon 450 specifications",
+          "ground_truth": {
+            "boat_name": "LAGOON 450",
+            "hull_type": "Catamaran Twin Keel",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 45.8,
+            "beam_ft": 25.82,
+            "displacement_lbs": 32981.0,
+            "max_draft_ft": 4.27,
+            "construction": "FG",
+            "sail_area_sqft": 1398.0,
+            "first_built": 2014,
+            "builder": "Lagoon Catamaran",
+            "designer": "Van Peteghem/Lauriot-Prevost",
+            "engine_make": "Yanmar",
+            "engine_model": "4JH45",
+            "engine_type": "Diesel",
+            "engine_hp": 2,
+            "fuel_gals": 275.0,
+            "water_gals": 92.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/leopard-45/",
+          "name": "leopard-45",
+          "type": "specs",
+          "notes": "Leopard 45 specifications",
+          "ground_truth": {
+            "boat_name": "LEOPARD 45",
+            "hull_type": "Catamaran Twin Keel",
+            "rigging_type": "Frac. Sloop (Rotating Spar)",
+            "loa_ft": 45.0,
+            "lwl_ft": 42.92,
+            "beam_ft": 24.17,
+            "displacement_lbs": 32849.0,
+            "max_draft_ft": 4.92,
+            "construction": "FG",
+            "sail_area_sqft": 1184.0,
+            "first_built": 2016,
+            "last_built": 2024,
+            "num_built": 368,
+            "builder": "Robertson &amp; Caine",
+            "designer": "Simonis Voogd Design",
+            "engine_make": "Yanmar",
+            "engine_hp": 45,
+            "fuel_gals": 185.0,
+            "water_gals": 206.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/leopard-46-moorings-4600/",
+          "name": "leopard-46-moorings-4600",
+          "type": "specs",
+          "notes": "Leopard 46 Moorings 4600 specifications",
+          "ground_truth": {
+            "boat_name": "LEOPARD 46 (MOORINGS 4600)",
+            "hull_type": "Catamaran Twin Keel",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 46.32,
+            "lwl_ft": 44.59,
+            "beam_ft": 24.84,
+            "displacement_lbs": 24206.0,
+            "max_draft_ft": 4.43,
+            "construction": "FG",
+            "sail_area_sqft": 1592.0,
+            "first_built": 2006,
+            "last_built": 2012,
+            "builder": "Robertson &amp; Caine",
+            "designer": "Morrelli &amp; Melvin",
+            "engine_make": "Volvo",
+            "engine_hp": 55,
+            "fuel_gals": 188.0,
+            "water_gals": 206.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/corsair-31f-31/",
+          "name": "corsair-31f-31",
+          "type": "specs",
+          "notes": "Corsair 31F 31 specifications",
+          "ground_truth": {
+            "boat_name": "CORSAIR 31/F-31",
+            "hull_type": "Trimaran Dbrd.",
+            "rigging_type": "Frac. Sloop (Rotating Spar)",
+            "loa_ft": 30.83,
+            "lwl_ft": 30.0,
+            "beam_ft": 22.42,
+            "displacement_lbs": 4600.0,
+            "max_draft_ft": 5.5,
+            "min_draft_ft": 1.33,
+            "construction": "FG",
+            "sail_area_sqft": 645.0,
+            "first_built": 1991,
+            "last_built": 2012,
+            "num_built": 303,
+            "builder": "Corsair Marine",
+            "designer": "Ian Farrier",
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/corsair-24-mkii/",
+          "name": "corsair-24-mkii",
+          "type": "specs",
+          "notes": "Corsair 24 Mkii specifications",
+          "ground_truth": {
+            "boat_name": "CORSAIR 24 MKII",
+            "hull_type": "Trimaran Dbrd.",
+            "rigging_type": "Frac. Sloop (Rotating Spar)",
+            "loa_ft": 24.0,
+            "lwl_ft": 23.58,
+            "beam_ft": 17.92,
+            "displacement_lbs": 1690.0,
+            "max_draft_ft": 5.0,
+            "min_draft_ft": 1.0,
+            "construction": "FG",
+            "sail_area_sqft": 364.0,
+            "first_built": 1996,
+            "last_built": 2003,
+            "num_built": 200,
+            "builder": "Corsair Marine",
+            "designer": "Ian Farrier",
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/neel-51/",
+          "name": "neel-51",
+          "type": "specs",
+          "notes": "Neel 51 specifications",
+          "ground_truth": {
+            "boat_name": "NEEL 51",
+            "hull_type": "Trimaran Cbrd.",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 51.18,
+            "lwl_ft": 50.0,
+            "beam_ft": 29.18,
+            "displacement_lbs": 30864.0,
+            "max_draft_ft": 4.92,
+            "construction": "FG",
+            "sail_area_sqft": 1371.0,
+            "first_built": 2017,
+            "builder": "Neel Trimarans",
+            "designer": "Joubert-Nivelt",
+            "engine_make": "Volvo",
+            "engine_type": "Diesel",
+            "engine_hp": 75,
+            "fuel_gals": 160.0,
+            "water_gals": 160.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/neel-45/",
+          "name": "neel-45",
+          "type": "specs",
+          "notes": "Neel 45 specifications",
+          "ground_truth": {
+            "boat_name": "NEEL 45",
+            "hull_type": "Trimaran Dbrd.",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 44.0,
+            "lwl_ft": 44.0,
+            "beam_ft": 28.0,
+            "displacement_lbs": 18739.0,
+            "max_draft_ft": 4.0,
+            "construction": "FG/Closed-cell foam and honeycomb PVC sandwich",
+            "sail_area_sqft": 1050.0,
+            "first_built": 2013,
+            "last_built": 2020,
+            "builder": "Neel Trimarans",
+            "designer": "Joubert-Nivelt",
+            "engine_make": "Volvo",
+            "engine_hp": 55,
+            "fuel_gals": 80.0,
+            "water_gals": 160.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/farr-395/",
+          "name": "farr-395",
+          "type": "specs",
+          "notes": "Farr 395 specifications",
+          "ground_truth": {
+            "boat_name": "FARR 395",
+            "hull_type": "Fin w/bulb &amp; spade rudder",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 39.4,
+            "lwl_ft": 34.12,
+            "beam_ft": 12.16,
+            "displacement_lbs": 12500.0,
+            "ballast_lbs": 4580.0,
+            "max_draft_ft": 7.81,
+            "construction": "Composite",
+            "sail_area_sqft": 826.0,
+            "first_built": 2000,
+            "last_built": 2003,
+            "builder": "Carroll Marine",
+            "designer": "Bruce Farr",
+            "engine_make": "Volvo Diesel w/saildrive",
+            "engine_model": "MD2040",
+            "engine_type": "Diesel",
+            "fuel_gals": 38.0,
+            "water_gals": 40.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/valiant-42/",
+          "name": "valiant-42",
+          "type": "specs",
+          "notes": "Valiant 42 specifications",
+          "ground_truth": {
+            "boat_name": "VALIANT 42",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Cutter",
+            "loa_ft": 42.0,
+            "lwl_ft": 34.5,
+            "beam_ft": 12.75,
+            "displacement_lbs": 24600.0,
+            "ballast_lbs": 9500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.0,
+            "construction": "FG",
+            "sail_area_sqft": 849.0,
+            "first_built": 1992,
+            "last_built": 2010,
+            "builder": "Valiant Yachts (USA)",
+            "designer": "Robert Perry",
+            "engine_make": "Westerbeke or Volvo",
+            "engine_type": "Diesel",
+            "fuel_gals": 100.0,
+            "water_gals": 120.0,
+            "num_boat_images": 2,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/saga-43/",
+          "name": "saga-43",
+          "type": "specs",
+          "notes": "Saga 43 specifications",
+          "ground_truth": {
+            "boat_name": "SAGA 43",
+            "hull_type": "Fin w/bulb &amp; spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 43.25,
+            "lwl_ft": 38.92,
+            "beam_ft": 12.0,
+            "displacement_lbs": 19842.0,
+            "ballast_lbs": 7800.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.25,
+            "construction": "FG balsa core hull &amp; deck",
+            "sail_area_sqft": 952.0,
+            "first_built": 1996,
+            "num_built": 55,
+            "builder": "Saga Marine",
+            "designer": "Robert Perry",
+            "engine_make": "Yanmar",
+            "engine_model": "4JH2E",
+            "engine_type": "Diesel",
+            "engine_hp": 54,
+            "fuel_gals": 75.0,
+            "water_gals": 130.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/norseman-400-grant/",
+          "name": "norseman-400-grant",
+          "type": "specs",
+          "notes": "Norseman 400 Grant specifications",
+          "ground_truth": {
+            "boat_name": "NORSEMAN 400 (GRANT)",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 40.0,
+            "lwl_ft": 35.83,
+            "beam_ft": 13.33,
+            "displacement_lbs": 19000.0,
+            "ballast_lbs": 7600.0,
+            "max_draft_ft": 5.33,
+            "construction": "FG",
+            "sail_area_sqft": 766.0,
+            "first_built": 1980,
+            "builder": "Norseman Yachts Inc.",
+            "designer": "Gary Grant",
+            "engine_make": "Westerbeke",
+            "engine_type": "Diesel",
+            "engine_hp": 46,
+            "fuel_gals": 70.0,
+            "water_gals": 120.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/cal-40/",
+          "name": "cal-40",
+          "type": "specs",
+          "notes": "Cal 40 specifications",
+          "ground_truth": {
+            "boat_name": "CAL 40",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 39.33,
+            "lwl_ft": 30.33,
+            "beam_ft": 11.0,
+            "displacement_lbs": 15000.0,
+            "ballast_lbs": 6000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.58,
+            "construction": "FG",
+            "sail_area_sqft": 700.0,
+            "first_built": 1963,
+            "last_built": 1971,
+            "num_built": 108,
+            "builder": "Jensen Marine/Cal Boats",
+            "designer": "C. William Lapworth",
+            "engine_make": "Perkins",
+            "engine_model": "4108",
+            "engine_type": "Diesel",
+            "engine_hp": 50,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/cal-34/",
+          "name": "cal-34",
+          "type": "specs",
+          "notes": "Cal 34 specifications",
+          "ground_truth": {
+            "boat_name": "CAL 34",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 33.24,
+            "lwl_ft": 26.0,
+            "beam_ft": 10.0,
+            "displacement_lbs": 9500.0,
+            "ballast_lbs": 3750.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.0,
+            "construction": "FG",
+            "sail_area_sqft": 503.0,
+            "first_built": 1968,
+            "last_built": 1975,
+            "num_built": 347,
+            "builder": "Jensen Marine/Cal Boats",
+            "designer": "C. William Lapworth",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "engine_hp": 30,
+            "fuel_gals": 25.0,
+            "water_gals": 23.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/cal-25/",
+          "name": "cal-25",
+          "type": "specs",
+          "notes": "Cal 25 specifications",
+          "ground_truth": {
+            "boat_name": "CAL 25",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 25.0,
+            "lwl_ft": 20.0,
+            "beam_ft": 8.0,
+            "displacement_lbs": 4000.0,
+            "ballast_lbs": 1700.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 4.0,
+            "construction": "Fiberglass",
+            "sail_area_sqft": 286.0,
+            "first_built": 1965,
+            "last_built": 1976,
+            "num_built": 1848,
+            "builder": "Bangor Punta Corp.",
+            "designer": "C. William Lapworth",
+            "engine_make": "OB",
+            "num_boat_images": 1,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/catalina-22/",
+          "name": "catalina-22",
+          "type": "specs",
+          "notes": "Catalina 22 specifications",
+          "ground_truth": {
+            "boat_name": "CATALINA 22",
+            "hull_type": "Swing Keel",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 23.83,
+            "lwl_ft": 19.33,
+            "beam_ft": 7.67,
+            "displacement_lbs": 2250.0,
+            "ballast_lbs": 550.0,
+            "max_draft_ft": 5.0,
+            "min_draft_ft": 2.0,
+            "construction": "FG",
+            "sail_area_sqft": 212.0,
+            "first_built": 1969,
+            "num_built": 15000,
+            "builder": "Catalina Yachts",
+            "designer": "Frank W. Butler",
+            "engine_type": "Outboard",
+            "engine_hp": 5,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/catalina-27/",
+          "name": "catalina-27",
+          "type": "specs",
+          "notes": "Catalina 27 specifications",
+          "ground_truth": {
+            "boat_name": "CATALINA 27",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 26.83,
+            "lwl_ft": 21.75,
+            "beam_ft": 8.83,
+            "displacement_lbs": 6850.0,
+            "ballast_lbs": 2700.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 4.0,
+            "construction": "FG",
+            "sail_area_sqft": 342.0,
+            "first_built": 1971,
+            "last_built": 1991,
+            "num_built": 6662,
+            "builder": "Catalina Yachts",
+            "designer": "Frank W. Butler",
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/catalina-30/",
+          "name": "catalina-30",
+          "type": "specs",
+          "notes": "Catalina 30 specifications",
+          "ground_truth": {
+            "boat_name": "CATALINA 30",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 29.92,
+            "lwl_ft": 25.0,
+            "beam_ft": 10.83,
+            "displacement_lbs": 10200.0,
+            "ballast_lbs": 4200.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.25,
+            "construction": "FG",
+            "sail_area_sqft": 446.0,
+            "first_built": 1976,
+            "last_built": 2008,
+            "num_built": 6430,
+            "builder": "Catalina Yachts",
+            "designer": "Frank W. Butler",
+            "engine_make": "Var.",
+            "fuel_gals": 21.0,
+            "water_gals": 43.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/catalina-36/",
+          "name": "catalina-36",
+          "type": "specs",
+          "notes": "Catalina 36 specifications",
+          "ground_truth": {
+            "boat_name": "CATALINA 36",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 36.33,
+            "lwl_ft": 30.25,
+            "beam_ft": 11.92,
+            "displacement_lbs": 13500.0,
+            "ballast_lbs": 6000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.83,
+            "construction": "FG",
+            "sail_area_sqft": 545.0,
+            "first_built": 1982,
+            "num_built": 1766,
+            "builder": "Catalina Yachts",
+            "designer": "Frank W. Butler",
+            "fuel_gals": 25.0,
+            "water_gals": 72.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/catalina-400/",
+          "name": "catalina-400",
+          "type": "specs",
+          "notes": "Catalina 400 specifications",
+          "ground_truth": {
+            "boat_name": "CATALINA 400",
+            "hull_type": "Fin w/bulb &amp; spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 40.5,
+            "lwl_ft": 34.83,
+            "beam_ft": 13.5,
+            "displacement_lbs": 18000.0,
+            "ballast_lbs": 7200.0,
+            "max_draft_ft": 6.75,
+            "construction": "FG",
+            "sail_area_sqft": 808.0,
+            "first_built": 1994,
+            "builder": "Catalina Yachts",
+            "designer": "Gerry Douglas",
+            "engine_type": "Diesel",
+            "engine_hp": 42,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "-photo.jpg",
+              "-drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/catalina-34/",
+          "name": "catalina-34",
+          "type": "specs",
+          "notes": "Catalina 34 specifications",
+          "ground_truth": {
+            "boat_name": "CATALINA 34",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 34.5,
+            "lwl_ft": 29.83,
+            "beam_ft": 11.75,
+            "displacement_lbs": 11950.0,
+            "ballast_lbs": 5000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.58,
+            "construction": "FG",
+            "sail_area_sqft": 523.0,
+            "first_built": 1985,
+            "num_built": 1438,
+            "builder": "Catalina Yachts",
+            "designer": "Frank W. Butler",
+            "engine_make": "Universal",
+            "engine_type": "Diesel",
+            "engine_hp": 21,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "-photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/pearson-30/",
+          "name": "pearson-30",
+          "type": "specs",
+          "notes": "Pearson 30 specifications",
+          "ground_truth": {
+            "boat_name": "PEARSON 30",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 29.79,
+            "lwl_ft": 25.0,
+            "beam_ft": 9.5,
+            "displacement_lbs": 8320.0,
+            "ballast_lbs": 3560.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.0,
+            "construction": "FG w/balsa cored deck",
+            "sail_area_sqft": 445.0,
+            "first_built": 1971,
+            "last_built": 1981,
+            "num_built": 1000,
+            "builder": "Pearson Yachts",
+            "designer": "William Shaw",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "fuel_gals": 20.0,
+            "water_gals": 22.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/pearson-323/",
+          "name": "pearson-323",
+          "type": "specs",
+          "notes": "Pearson 323 specifications",
+          "ground_truth": {
+            "boat_name": "PEARSON 323",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 32.25,
+            "lwl_ft": 27.5,
+            "beam_ft": 10.0,
+            "displacement_lbs": 12800.0,
+            "ballast_lbs": 4500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 4.5,
+            "construction": "FG",
+            "sail_area_sqft": 477.0,
+            "first_built": 1976,
+            "last_built": 1983,
+            "builder": "Pearson Yachts",
+            "designer": "William Shaw",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "engine_hp": 30,
+            "fuel_gals": 30.0,
+            "water_gals": 70.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/pearson-36/",
+          "name": "pearson-36",
+          "type": "specs",
+          "notes": "Pearson 36 specifications",
+          "ground_truth": {
+            "boat_name": "PEARSON 36",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 36.56,
+            "lwl_ft": 29.16,
+            "beam_ft": 11.08,
+            "displacement_lbs": 13500.0,
+            "ballast_lbs": 6100.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.0,
+            "construction": "FG w/balsa cored deck",
+            "sail_area_sqft": 601.0,
+            "first_built": 1972,
+            "last_built": 1976,
+            "num_built": 103,
+            "builder": "Pearson Yachts",
+            "designer": "William Shaw",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "engine_hp": 30,
+            "fuel_gals": 20.0,
+            "water_gals": 60.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/ericson-35-1/",
+          "name": "ericson-35-1",
+          "type": "specs",
+          "notes": "Ericson 35 1 specifications",
+          "ground_truth": {
+            "boat_name": "ERICSON 35-1",
+            "hull_type": "Long Keel",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 34.75,
+            "lwl_ft": 24.08,
+            "beam_ft": 9.67,
+            "displacement_lbs": 12000.0,
+            "ballast_lbs": 5300.0,
+            "max_draft_ft": 5.08,
+            "construction": "FG",
+            "sail_area_sqft": 544.0,
+            "first_built": 1967,
+            "last_built": 1969,
+            "num_built": 45,
+            "builder": "Ericson Yachts (USA)",
+            "designer": "Bruce King",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "engine_hp": 30,
+            "fuel_gals": 26.0,
+            "water_gals": 33.0,
+            "num_boat_images": 1,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/ericson-28/",
+          "name": "ericson-28",
+          "type": "specs",
+          "notes": "Ericson 28 specifications",
+          "ground_truth": {
+            "boat_name": "ERICSON 28+",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Fractional Sloop",
+            "loa_ft": 28.5,
+            "lwl_ft": 24.17,
+            "beam_ft": 10.5,
+            "displacement_lbs": 7500.0,
+            "ballast_lbs": 3000.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.0,
+            "construction": "FG",
+            "sail_area_sqft": 422.0,
+            "first_built": 1980,
+            "last_built": 1984,
+            "num_built": 90,
+            "builder": "Ericson Yachts (USA)",
+            "designer": "Bruce King",
+            "engine_type": "Diesel",
+            "engine_hp": 11,
+            "fuel_gals": 25.0,
+            "water_gals": 25.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/ericson-38/",
+          "name": "ericson-38",
+          "type": "specs",
+          "notes": "Ericson 38 specifications",
+          "ground_truth": {
+            "boat_name": "ERICSON 38",
+            "hull_type": "Fin w/spade rudder",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 37.67,
+            "lwl_ft": 30.5,
+            "beam_ft": 12.0,
+            "displacement_lbs": 14000.0,
+            "ballast_lbs": 5500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 4.93,
+            "construction": "FG",
+            "sail_area_sqft": 709.0,
+            "first_built": 1979,
+            "last_built": 1987,
+            "num_built": 126,
+            "builder": "Ericson Yachts (USA)",
+            "designer": "Bruce King",
+            "engine_make": "Universal",
+            "engine_type": "Diesel",
+            "engine_hp": 32,
+            "fuel_gals": 60.0,
+            "water_gals": 70.0,
+            "num_boat_images": 1,
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/islander-36/",
+          "name": "islander-36",
+          "type": "specs",
+          "notes": "Islander 36 specifications",
+          "ground_truth": {
+            "boat_name": "ISLANDER 36",
+            "hull_type": "Fin with rudder on skeg",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 36.08,
+            "lwl_ft": 28.25,
+            "beam_ft": 11.17,
+            "displacement_lbs": 13450.0,
+            "ballast_lbs": 5450.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 6.0,
+            "construction": "FG",
+            "sail_area_sqft": 576.0,
+            "first_built": 1971,
+            "last_built": 1986,
+            "num_built": 770,
+            "builder": "Islander / Tradewind Yachts",
+            "designer": "Alan Gurney",
+            "engine_make": "Pathfinder",
+            "engine_model": "50",
+            "engine_type": "Diesel",
+            "engine_hp": 42,
+            "fuel_gals": 32.0,
+            "water_gals": 54.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/islander-32/",
+          "name": "islander-32",
+          "type": "specs",
+          "notes": "Islander 32 specifications",
+          "ground_truth": {
+            "boat_name": "ISLANDER 32",
+            "hull_type": "Fin Keel",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 32.5,
+            "lwl_ft": 24.83,
+            "beam_ft": 10.0,
+            "displacement_lbs": 9700.0,
+            "ballast_lbs": 4600.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 4.5,
+            "construction": "FG",
+            "sail_area_sqft": 454.0,
+            "first_built": 1963,
+            "last_built": 1967,
+            "builder": "Islander / Tradewind Yachts",
+            "designer": "Joseph McGlasson",
+            "engine_make": "Atomic 4",
+            "engine_type": "Gas",
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg",
+              "_drawing.jpg"
+            ],
+            "max_images": 3
+          }
+        },
+        {
+          "url": "https://sailboatdata.com/sailboat/bristol-40/",
+          "name": "bristol-40",
+          "type": "specs",
+          "notes": "Bristol 40 specifications",
+          "ground_truth": {
+            "boat_name": "BRISTOL 40",
+            "hull_type": "Modified Full Keel",
+            "rigging_type": "Masthead Sloop",
+            "loa_ft": 40.16,
+            "lwl_ft": 27.54,
+            "beam_ft": 10.75,
+            "displacement_lbs": 17580.0,
+            "ballast_lbs": 6500.0,
+            "ballast_type": "Lead",
+            "max_draft_ft": 5.37,
+            "construction": "FG",
+            "sail_area_sqft": 694.0,
+            "first_built": 1970,
+            "last_built": 1986,
+            "num_built": 149,
+            "builder": "Bristol Yachts",
+            "designer": "Ted Hood",
+            "engine_make": "Universal",
+            "engine_model": "Atomic 4",
+            "engine_type": "Gas",
+            "engine_hp": 30,
+            "fuel_gals": 31.0,
+            "water_gals": 130.0,
+            "num_boat_images": 2,
+            "expected_image_patterns": [
+              "_photo.jpg"
+            ],
+            "max_images": 3
+          }
+        }
+      ]
+    }
+  }
+}

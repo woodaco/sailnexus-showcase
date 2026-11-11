@@ -1,0 +1,25 @@
+{
+  "$comment": [
+    "Shard manifest for scripts/e2e-shard.sh.",
+    "shards_for_pr   — used when github.event_name == 'pull_request'.",
+    "                  LLM off (Phase 1's MANAGED_LLM_ENABLED=false), filter",
+    "                  is @p0; N=4 keeps per-shard work small.",
+    "shards_for_main — used on push to main/develop. LLM on; N=2 keeps",
+    "                  total memory ≤ ~20 GB with each shard owning its",
+    "                  own ~4 GB LLM siblings.",
+    "weight          — informational rough share of suite wall-clock;",
+    "                  retune from CI history after the first run."
+  ],
+  "shards_for_pr": 4,
+  "shards_for_main": 2,
+  "shards_pr": [
+    { "id": 1, "filter": "Category=auth",         "weight": 0.25 },
+    { "id": 2, "filter": "Category=boats",        "weight": 0.40 },
+    { "id": 3, "filter": "Category=user",         "weight": 0.23 },
+    { "id": 4, "filter": "Category=subscription", "weight": 0.12 }
+  ],
+  "shards_main": [
+    { "id": 1, "filter": "Category=auth|Category=admin|Category=realtime",     "weight": 0.45 },
+    { "id": 2, "filter": "Category=boats|Category=user|Category=subscription", "weight": 0.55 }
+  ]
+}

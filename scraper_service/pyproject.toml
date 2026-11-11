@@ -1,0 +1,55 @@
+[project]
+name = "scraper_service"
+version = "1.0.0"
+description = "Python FastAPI scraper microservice for SailboatNexus"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    # pytest-xdist: one worker per CPU, tests in the same .py file pinned
+    # to the same worker. Each worker is its own process, so module
+    # globals (transport.http_pool._clients, aspnet_http_client singleton,
+    # bootstrap _snapshot) are per-worker safe. loadfile keeps in-file
+    # ordering intact for any test that implicitly assumes it.
+    "-n=auto",
+    "--dist=loadfile",
+]
+markers = [
+    "unit: Unit tests (no external dependencies)",
+    "integration: Integration tests (requires external services)",
+    "slow: Slow running tests",
+    "fixture_extraction: Tests running extraction pipeline against saved HTML fixtures (requires LM Studio)",
+    "requires_lmstudio: Tests that require LM Studio LLM to be running",
+    "byparr: Tests that require the Byparr solver to be running",
+    "flaresolverr: (alias) legacy name for the byparr marker — remove after one release",
+    "sailboatdata: Tests specific to sailboatdata.com",
+    "marketplace: Tests for marketplace listings",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+asyncio_mode = "auto"
+
+# Environment variables for test mode
+env = [
+    "PYTHON_TEST_MODE=true",
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "venv/*", ".venv/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]

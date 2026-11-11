@@ -1,0 +1,454 @@
+/* All 4 dashboard stat cards share the same structure: top section with
+   label+icon+number, then a footer strip with contextual hint text. The
+   Favorites card swaps its footer for per-type breakdown chips. Every card
+   uses the same min-height so the row always aligns regardless of which
+   card has extra content.
+   ========================================================================== */
+
+.stat-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 148px;
+	padding: 1rem 1.25rem 0 1.25rem;
+	border-radius: 1rem;
+	overflow: hidden;
+	cursor: pointer;
+	transform-origin: center;
+	transition:
+		transform 0.4s ease,
+		box-shadow 0.4s ease,
+		border-color 0.4s ease;
+}
+
+.stat-card:hover {
+	transform: translateY(-4px);
+}
+
+.stat-card:active {
+	transform: translateY(-2px);
+}
+
+.stat-card:focus-visible {
+	outline: 2px solid hsl(var(--primary));
+	outline-offset: 3px;
+}
+
+/* Background themes per card */
+
+.stat-card-favorites {
+	background: linear-gradient(135deg, rgba(253, 242, 248, 1) 0%, rgba(252, 231, 243, 0.9) 50%, rgba(251, 207, 232, 0.6) 100%);
+	border: 1px solid rgba(244, 114, 182, 0.25);
+	box-shadow: 0 4px 12px -2px rgba(244, 63, 94, 0.1);
+}
+
+.dark .stat-card-favorites {
+	background: linear-gradient(135deg, rgba(76, 5, 25, 0.85) 0%, rgba(88, 28, 135, 0.2) 50%, rgba(23, 23, 23, 0.9) 100%);
+	border-color: rgba(244, 114, 182, 0.25);
+	box-shadow: 0 4px 20px -4px rgba(244, 63, 94, 0.2), inset 0 1px 0 rgba(244, 114, 182, 0.1);
+}
+
+.stat-card-favorites:hover {
+	border-color: rgba(244, 114, 182, 0.5);
+	box-shadow: 0 12px 32px -6px rgba(244, 63, 94, 0.3);
+}
+
+.stat-card-searches {
+	background: linear-gradient(135deg, rgba(236, 254, 255, 1) 0%, rgba(207, 250, 254, 0.9) 50%, rgba(165, 243, 252, 0.6) 100%);
+	border: 1px solid rgba(34, 211, 238, 0.25);
+	box-shadow: 0 4px 12px -2px rgba(14, 165, 233, 0.1);
+}
+
+.dark .stat-card-searches {
+	background: linear-gradient(135deg, rgba(8, 51, 68, 0.85) 0%, rgba(22, 78, 99, 0.3) 50%, rgba(23, 23, 23, 0.9) 100%);
+	border-color: rgba(34, 211, 238, 0.25);
+	box-shadow: 0 4px 20px -4px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(34, 211, 238, 0.1);
+}
+
+.stat-card-searches:hover {
+	border-color: rgba(34, 211, 238, 0.5);
+	box-shadow: 0 12px 32px -6px rgba(14, 165, 233, 0.3);
+}
+
+.stat-card-alerts {
+	background: linear-gradient(135deg, rgba(236, 253, 245, 1) 0%, rgba(209, 250, 229, 0.9) 50%, rgba(167, 243, 208, 0.6) 100%);
+	border: 1px solid rgba(16, 185, 129, 0.25);
+	box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.1);
+}
+
+.dark .stat-card-alerts {
+	background: linear-gradient(135deg, rgba(6, 78, 59, 0.85) 0%, rgba(6, 95, 70, 0.3) 50%, rgba(23, 23, 23, 0.9) 100%);
+	border-color: rgba(16, 185, 129, 0.25);
+	box-shadow: 0 4px 20px -4px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(52, 211, 153, 0.1);
+}
+
+.stat-card-alerts:hover {
+	border-color: rgba(52, 211, 153, 0.5);
+	box-shadow: 0 12px 32px -6px rgba(16, 185, 129, 0.3);
+}
+
+.stat-card-totalsearches {
+	background: linear-gradient(135deg, rgba(245, 243, 255, 1) 0%, rgba(237, 233, 254, 0.9) 50%, rgba(221, 214, 254, 0.6) 100%);
+	border: 1px solid rgba(139, 92, 246, 0.25);
+	box-shadow: 0 4px 12px -2px rgba(139, 92, 246, 0.1);
+}
+
+.dark .stat-card-totalsearches {
+	background: linear-gradient(135deg, rgba(46, 16, 101, 0.85) 0%, rgba(76, 29, 149, 0.3) 50%, rgba(23, 23, 23, 0.9) 100%);
+	border-color: rgba(139, 92, 246, 0.25);
+	box-shadow: 0 4px 20px -4px rgba(139, 92, 246, 0.2), inset 0 1px 0 rgba(167, 139, 250, 0.1);
+}
+
+.stat-card-totalsearches:hover {
+	border-color: rgba(167, 139, 250, 0.5);
+	box-shadow: 0 12px 32px -6px rgba(139, 92, 246, 0.3);
+}
+
+.stat-card-atlas {
+	background: linear-gradient(135deg, rgba(224, 242, 254, 1) 0%, rgba(186, 230, 253, 0.9) 50%, rgba(125, 211, 252, 0.6) 100%);
+	border: 1px solid rgba(14, 116, 144, 0.25);
+	box-shadow: 0 4px 12px -2px rgba(14, 116, 144, 0.1);
+}
+
+.dark .stat-card-atlas {
+	background: linear-gradient(135deg, rgba(8, 47, 73, 0.85) 0%, rgba(12, 74, 110, 0.3) 50%, rgba(23, 23, 23, 0.9) 100%);
+	border-color: rgba(14, 165, 233, 0.25);
+	box-shadow: 0 4px 20px -4px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(56, 189, 248, 0.1);
+}
+
+.stat-card-atlas:hover {
+	border-color: rgba(14, 165, 233, 0.5);
+	box-shadow: 0 12px 32px -6px rgba(14, 116, 144, 0.3);
+}
+
+.stat-card-footer-ocean {
+	background: rgba(224, 242, 254, 0.5);
+}
+
+.dark .stat-card-footer-ocean {
+	background: rgba(8, 47, 73, 0.3);
+	border-top-color: rgba(14, 165, 233, 0.15);
+}
+
+/* Hover gradient sweep */
+
+.stat-card-sweep {
+	position: absolute;
+	inset: 0;
+	transform: translateX(-100%);
+	transition: transform 0.7s ease;
+	pointer-events: none;
+}
+
+.stat-card:hover .stat-card-sweep {
+	transform: translateX(100%);
+}
+
+.stat-card-sweep-rose {
+	background: linear-gradient(90deg, transparent 0%, rgba(251, 113, 133, 0.15) 50%, transparent 100%);
+}
+
+.stat-card-sweep-aqua {
+	background: linear-gradient(90deg, transparent 0%, rgba(34, 211, 238, 0.15) 50%, transparent 100%);
+}
+
+.stat-card-sweep-emerald {
+	background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.15) 50%, transparent 100%);
+}
+
+.stat-card-sweep-violet {
+	background: linear-gradient(90deg, transparent 0%, rgba(167, 139, 250, 0.15) 50%, transparent 100%);
+}
+
+.stat-card-sweep-ocean {
+	background: linear-gradient(90deg, transparent 0%, rgba(14, 165, 233, 0.15) 50%, transparent 100%);
+}
+
+/* Top section: label, icon, number */
+
+.stat-card-top {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	gap: 0.5rem;
+	padding-bottom: 0.75rem;
+}
+
+.stat-card-label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1;
+}
+
+.stat-card-label-rose { color: #be185d; }
+.dark .stat-card-label-rose { color: #f9a8d4; }
+
+.stat-card-label-aqua { color: #0e7490; }
+.dark .stat-card-label-aqua { color: #67e8f9; }
+
+.stat-card-label-emerald { color: #047857; }
+.dark .stat-card-label-emerald { color: #6ee7b7; }
+
+.stat-card-label-violet { color: #6d28d9; }
+.dark .stat-card-label-violet { color: #c4b5fd; }
+
+.stat-card-label-ocean { color: #0e7490; }
+.dark .stat-card-label-ocean { color: #67e8f9; }
+
+/* Icon tile — vibrant gradient, guaranteed to render */
+
+.stat-card-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 0.625rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card-icon svg {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+
+.stat-card:hover .stat-card-icon {
+	transform: scale(1.08) rotate(-3deg);
+}
+
+.stat-card-icon-rose {
+	background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+	box-shadow: 0 4px 14px 0 rgba(244, 63, 94, 0.4);
+}
+
+.stat-card-icon-aqua {
+	background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+	box-shadow: 0 4px 14px 0 rgba(14, 165, 233, 0.4);
+}
+
+.stat-card-icon-emerald {
+	background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+	box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.4);
+}
+
+.stat-card-icon-violet {
+	background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+	box-shadow: 0 4px 14px 0 rgba(139, 92, 246, 0.4);
+}
+
+.stat-card-icon-ocean {
+	background: linear-gradient(135deg, #38bdf8 0%, #0e7490 100%);
+	box-shadow: 0 4px 14px 0 rgba(14, 116, 144, 0.4);
+}
+
+/* Big number */
+
+.stat-card-number {
+	font-size: 2.125rem;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.02em;
+	margin-top: auto;
+}
+
+.stat-card-number-rose {
+	background: linear-gradient(135deg, #e11d48 0%, #be185d 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+.dark .stat-card-number-rose {
+	background: linear-gradient(135deg, #fda4af 0%, #f9a8d4 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.stat-card-number-aqua {
+	background: linear-gradient(135deg, #0ea5e9 0%, #0e7490 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+.dark .stat-card-number-aqua {
+	background: linear-gradient(135deg, #7dd3fc 0%, #22d3ee 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.stat-card-number-emerald {
+	background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+.dark .stat-card-number-emerald {
+	background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.stat-card-number-violet {
+	background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+.dark .stat-card-number-violet {
+	background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.stat-card-number-ocean {
+	background: linear-gradient(135deg, #0ea5e9 0%, #0e7490 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+.dark .stat-card-number-ocean {
+	background: linear-gradient(135deg, #7dd3fc 0%, #22d3ee 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+/* Footer strip */
+
+.stat-card-footer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin: 0 -1.25rem;
+	padding: 0.5rem 1.25rem;
+	border-top: 1px solid rgba(15, 23, 42, 0.08);
+	min-height: 2.25rem;
+}
+
+.dark .stat-card-footer {
+	border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.stat-card-footer-rose {
+	background: rgba(253, 242, 248, 0.5);
+}
+
+.dark .stat-card-footer-rose {
+	background: rgba(76, 5, 25, 0.3);
+	border-top-color: rgba(244, 114, 182, 0.15);
+}
+
+.stat-card-footer-muted {
+	background: rgba(15, 23, 42, 0.02);
+}
+
+.dark .stat-card-footer-muted {
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.stat-card-footer-hint {
+	font-size: 0.75rem;
+	color: rgba(15, 23, 42, 0.55);
+	font-weight: 500;
+}
+
+.dark .stat-card-footer-hint {
+	color: rgba(226, 232, 240, 0.5);
+}
+
+/* Favorites breakdown chips */
+
+.fav-chips {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.fav-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.3rem 0.625rem;
+	border-radius: 9999px;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1;
+	color: #fff;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover .fav-chip {
+	transform: translateY(-1px);
+}
+
+.fav-chip svg.fav-chip-icon {
+	width: 0.75rem;
+	height: 0.75rem;
+	flex-shrink: 0;
+}
+
+.fav-chip-count {
+	font-variant-numeric: tabular-nums;
+	font-weight: 800;
+}
+
+.fav-chip-label {
+	font-weight: 600;
+	opacity: 0.9;
+	text-transform: lowercase;
+}
+
+.fav-chip-listings {
+	background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+	box-shadow: 0 2px 8px rgba(244, 63, 94, 0.4);
+}
+
+.stat-card:hover .fav-chip-listings {
+	box-shadow: 0 6px 16px rgba(244, 63, 94, 0.5);
+}
+
+.fav-chip-models {
+	background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+	box-shadow: 0 2px 8px rgba(14, 165, 233, 0.4);
+}
+
+.stat-card:hover .fav-chip-models {
+	box-shadow: 0 6px 16px rgba(14, 165, 233, 0.5);
+}
+
+.fav-chips-empty {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.75rem;
+	color: rgba(190, 24, 93, 0.7);
+	font-weight: 500;
+}
+
+.dark .fav-chips-empty {
+	color: rgba(249, 168, 212, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stat-card,
+	.stat-card-sweep,
+	.stat-card-icon,
+	.fav-chip {
+		transition: none;
+	}
+	.stat-card:hover,
+	.stat-card:hover .stat-card-icon,
+	.stat-card:hover .fav-chip {
+		transform: none;
+	}
+}

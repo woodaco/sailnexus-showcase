@@ -1,0 +1,18 @@
+{
+  "id": "{{id}}",
+  "object": "subscription_schedule",
+  "canceled_at": null,
+  "completed_at": null,
+  "created": {{created}},
+  "current_phase": {{current_phase}},
+  "customer": "{{customer}}",
+  "default_settings": {},
+  "end_behavior": "{{end_behavior}}",
+  "livemode": false,
+  "metadata": {},
+  "phases": {{phases}},
+  "released_at": {{released_at}},
+  "released_subscription": {{released_subscription}},
+  "status": "{{status}}",
+  "subscription": {{subscription}}
+}

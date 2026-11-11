@@ -1,0 +1,216 @@
+# Prometheus configuration for SailNexus
+# Production monitoring and alerting setup
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'sailboat-production'
+    environment: 'production'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Rules files
+rule_files:
+  - "alert_rules.yml"
+  - "recording_rules.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+    scrape_interval: 30s
+    metrics_path: /metrics
+
+  # SailNexus Backend
+  - job_name: 'sailboat-backend'
+    static_configs:
+      - targets: ['backend:8080']
+    scrape_interval: 15s
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    honor_labels: true
+    params:
+      format: ['prometheus']
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'sailboat-backend'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'backend'
+
+  # Python Scraper Service
+  - job_name: 'sailboat-scraper'
+    static_configs:
+      - targets: ['scraper:9090']
+    scrape_interval: 15s
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    honor_labels: true
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'sailboat-scraper'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'scraper'
+
+  # Frontend Health Endpoint
+  - job_name: 'sailboat-frontend'
+    static_configs:
+      - targets: ['frontend:3000']
+    scrape_interval: 30s
+    metrics_path: /health
+    scrape_timeout: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'sailboat-frontend'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'frontend'
+
+  # Redis metrics (using redis_exporter if available)
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    scrape_interval: 30s
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'sailboat-redis'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'redis'
+
+  # Qdrant metrics
+  - job_name: 'qdrant'
+    static_configs:
+      - targets: ['qdrant:6333']
+    scrape_interval: 30s
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'sailboat-qdrant'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'qdrant'
+
+  # FlareSolverr health
+  - job_name: 'flaresolverr'
+    static_configs:
+      - targets: ['flaresolverr:8191']
+    scrape_interval: 60s
+    metrics_path: /
+    scrape_timeout: 15s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'sailboat-flaresolverr'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'flaresolverr'
+
+  # Nginx metrics (if nginx-prometheus-exporter is configured)
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx:9113']  # nginx-prometheus-exporter port
+    scrape_interval: 30s
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'sailboat-nginx'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'nginx'
+
+  # Node Exporter (if running on host system)
+  - job_name: 'node'
+    static_configs:
+      - targets: ['host.docker.internal:9100']  # Node exporter on host
+    scrape_interval: 30s
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'docker-host'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'node'
+
+  # cAdvisor for container metrics (if running)
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['host.docker.internal:8080']  # cAdvisor on host
+    scrape_interval: 30s
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'docker-host'
+      - source_labels: [__address__]
+        target_label: service
+        replacement: 'cadvisor'
+
+  # Custom health endpoints
+  - job_name: 'health-endpoints'
+    static_configs:
+      - targets: 
+        - 'backend:8080'
+        - 'frontend:3000' 
+        - 'scraper:8001'
+    scrape_interval: 15s
+    metrics_path: /health
+    scrape_timeout: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        regex: '([^:]+):(\d+)'
+        target_label: service
+        replacement: '${1}'
+      - source_labels: [__address__]
+        regex: '([^:]+):(\d+)'
+        target_label: port
+        replacement: '${2}'
+
+# Remote write configuration (for external monitoring systems)
+# remote_write:
+#   - url: "https://your-external-monitoring-system/api/v1/write"
+#     basic_auth:
+#       username: "your-username"
+#       password: "your-password"
+
+# Storage configuration
+storage:
+  tsdb:
+    retention.time: 30d
+    retention.size: 10GB
+    wal-compression: true
+
+# Federation configuration (for multi-cluster monitoring)
+# - job_name: 'federate'
+#   scrape_interval: 15s
+#   honor_labels: true
+#   metrics_path: '/federate'
+#   params:
+#     'match[]':
+#       - '{job=~"prometheus|node|cadvisor"}'
+#       - '{__name__=~"job:.*"}'
+#   static_configs:
+#     - targets:
+#       - 'prometheus-2:9090'

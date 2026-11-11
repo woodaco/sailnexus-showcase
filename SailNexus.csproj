@@ -1,0 +1,135 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>sail-nexus-secrets</UserSecretsId>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <!-- Allow test projects to access internal types -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="SailNexus.Tests.Unit" />
+    <InternalsVisibleTo Include="SailNexus.Tests.Frontend" />
+    <InternalsVisibleTo Include="SailNexus.Tests.E2E" />
+  </ItemGroup>
+
+  <!-- Public test contracts shared with the E2E test project. The
+       seeder + TestFixturesController return these record types; the
+       test process deserializes into the same types. Keeping a real
+       project reference (not duplicated DTOs) means a wire-shape
+       break shows up at compile time, not at runtime in CI. -->
+  <ItemGroup>
+    <ProjectReference Include="src\SailNexus.Testing.Contracts\SailNexus.Testing.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Constants/**/*.cs;Controllers/**/*.cs;Data/**/*.cs;Models/**/*.cs;DTOs/**/*.cs;Managers/**/*.cs;Services/**/*.cs;Hubs/**/*.cs;Extensions/*.cs;Monitoring/*.cs;Middleware/*.cs;Attributes/*.cs;Engines/**/*.cs;Repositories/**/*.cs;Infrastructure/**/*.cs;Exceptions/**/*.cs;Filters/*.cs;Utilities/**/*.cs;Jobs/**/*.cs;Validators/**/*.cs" />
+    <Compile Include="Migrations/SailboatNexus/*.cs" />
+    <Compile Include="Migrations/Identity/*.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Remove="Migrations/Identity/20250719234805_InitialIdentityCreate.cs" />
+    <Compile Remove="Migrations/Identity/20250719234805_InitialIdentityCreate.Designer.cs" />
+  </ItemGroup>
+
+  <!-- EnableDefaultItems=false above disables the Web SDK's implicit
+       appsettings/wwwroot/Content globs. Re-add the config files and static
+       web assets explicitly so `dotnet publish` ships them in the image.
+       Without this the running container has no Serilog config (silent logs),
+       no ManagedLlm defaults, and no JSON data files under Data/. -->
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="appsettings.Production.json" Condition="Exists('appsettings.Production.json')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="appsettings.Development.json" Condition="Exists('appsettings.Development.json')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Data/**/*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- F5 Docker Rebuild - Restarts Python container with latest code.
+       Skip with: dotnet build -p:SkipDockerRebuild=true
+       or:        dotnet test -p:SkipDockerRebuild=true -->
+  <Target Name="DockerRebuildOnF5" BeforeTargets="PreBuildEvent" Condition="'$(Configuration)' == 'Debug' AND '$(DesignTimeBuild)' != 'true' AND '$(BuildingInsideVisualStudio)' == 'true' AND '$(SkipDockerRebuild)' != 'true'">
+    <Exec Command="&quot;$(ProjectDir)rebuild-docker-f5.cmd&quot;" WorkingDirectory="$(ProjectDir)" ConsoleToMSBuild="true" ContinueOnError="false" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+    <Exec Command="bash &quot;$(ProjectDir)rebuild-docker-f5.sh&quot;" WorkingDirectory="$(ProjectDir)" ConsoleToMSBuild="true" ContinueOnError="false" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+  </Target>
+
+
+  <ItemGroup>
+    <!-- Cloud Storage Providers -->
+    <PackageReference Include="AspNet.Security.OAuth.Apple" Version="9.4.0" />
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.24.1" />
+    <PackageReference Include="AWSSDK.S3" Version="3.7.410.2" />
+    <PackageReference Include="Docker.DotNet" Version="3.125.15" />
+    <PackageReference Include="Docker.DotNet.X509" Version="3.125.15" />
+    <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.20" />
+    <PackageReference Include="Hangfire.SqlServer" Version="1.8.20" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="9.0.6" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.6" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="9.0.6" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.6" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.6">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.6" />
+    <PackageReference Include="QuestPDF" Version="2025.12.0" />
+    <PackageReference Include="SendGrid" Version="9.29.3" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.11" />
+    <PackageReference Include="SixLabors.ImageSharp.Web" Version="3.1.5" />
+    <PackageReference Include="Stripe.net" Version="47.3.0" />
+    <PackageReference Include="Twilio" Version="7.7.0" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.6.6" />
+    <PackageReference Include="EPPlus" Version="7.5.2" />
+    <PackageReference Include="iTextSharp.LGPLv2.Core" Version="1.7.1" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.0" />
+    <PackageReference Include="Polly" Version="8.5.0" />
+    <PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />
+    <PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
+    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.0" />
+    <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0" />
+    <PackageReference Include="Otp.NET" Version="1.4.0" />
+    <PackageReference Include="NCrontab.Signed" Version="3.3.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    
+    <!-- Missing dependencies for production monitoring and Azure services -->
+    <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.4.0" />
+    <PackageReference Include="Azure.Identity" Version="1.13.1" />
+    <PackageReference Include="Azure.Security.KeyVault.Secrets" Version="4.8.0" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="9.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="9.0.0" />
+    
+    <!-- Security Updates - Override vulnerable transitive dependencies -->
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
+
+    <!-- Serilog - Structured logging provider (enables {@LogEntry} destructuring) -->
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="Serilog.Formatting.Compact" Version="3.0.0" />
+    <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
+    <PackageReference Include="WebPush" Version="1.0.12" />
+  </ItemGroup>
+
+</Project>

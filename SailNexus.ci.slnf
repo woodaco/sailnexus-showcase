@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "SailNexus.sln",
+    "projects": [
+      "SailNexus.csproj",
+      "src\\SailNexus.Testing.Contracts\\SailNexus.Testing.Contracts.csproj",
+      "Tests\\SailNexus.Tests.Unit.csproj",
+      "Tests\\SailNexus.Tests.Frontend.csproj",
+      "Tests\\SailNexus.Tests.E2E.csproj"
+    ]
+  }
+}

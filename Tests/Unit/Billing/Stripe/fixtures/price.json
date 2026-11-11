@@ -1,0 +1,14 @@
+{
+  "id": "{{id}}",
+  "object": "price",
+  "active": true,
+  "billing_scheme": "per_unit",
+  "created": {{created}},
+  "currency": "{{currency}}",
+  "livemode": false,
+  "product": "{{product}}",
+  "recurring": { "interval": "{{interval}}", "interval_count": 1, "usage_type": "licensed" },
+  "type": "recurring",
+  "unit_amount": {{unit_amount}},
+  "metadata": {{metadata}}
+}

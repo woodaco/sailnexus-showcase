@@ -1,0 +1,233 @@
+# .dockerignore for SailNexus Scraper Service
+# Optimized for production builds - excludes development files, logs, and large directories
+
+# Python bytecode and cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments (these can be very large)
+venv/
+venv_new/
+ENV/
+env/
+.venv/
+.ENV/
+.env/
+env.bak/
+venv.bak/
+pyvenv.cfg
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Development files and docs
+.git/
+.gitignore
+.gitattributes
+.github/
+*.md
+README*
+CHANGELOG*
+LICENSE*
+docs/
+scripts/
+dev-scripts/
+
+# Docker files (exclude dev versions from production builds)
+docker-compose.yml
+docker-compose.dev.yml
+docker-compose.override.yml
+Dockerfile
+Dockerfile.dev
+
+# Environment files (security - these should be mounted or passed as env vars)
+.env
+.env.*
+.env.local
+.env.development
+.env.test
+.env.production
+.env.example
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files (these should be mounted volumes in production)
+logs/
+*.log
+*.log.*
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Data directories (these should be mounted volumes in production)
+data/
+cache/
+uploads/
+downloads/
+scraped_data/
+output/
+results/
+
+# Testing files (keep fixture pipeline helpers needed at runtime)
+# NOTE: Do NOT exclude tests/ as a whole directory - Docker cannot re-include
+# files from an excluded directory. Instead, exclude specific test files.
+tests/conftest.py
+tests/__pycache__/
+tests/test_*
+tests/integration/test_*
+tests/integration/conftest.py
+tests/integration/__pycache__/
+tests/integration/cached_html/
+testing/
+test/
+spec/
+
+# Browser data and cache (will be rebuilt in container)
+ms-playwright/
+.playwright/
+browser_cache/
+selenium_cache/
+
+# Large application-specific directories
+ollama/
+# DO NOT ignore models/ - it's our Python package, not ML models!
+# models/
+qdrant_data/
+vector_storage/
+scrapers_backup/
+failed_scrapes/
+debug_output/
+extraction_temp/
+processing_temp/
+
+# Node.js (if any frontend assets accidentally included)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archive and backup files
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.rar
+*.7z
+*.bak
+*.backup
+*.old
+*.orig
+
+# Database files (these should be in mounted volumes)
+*.db
+*.sqlite
+*.sqlite3
+dump.rdb
+
+# SSL certificates (should be mounted securely)
+*.pem
+*.key
+*.crt
+*.cert
+
+# Configuration files that should be mounted
+# NOTE: do NOT add `config/` here — it's the Python package (scraper_service/config/__init__.py).
+# Ignoring it makes `from config import config` fail at startup with ModuleNotFoundError.
+configurations/
+settings/
+
+# Large ML models and weights (should be downloaded at runtime or mounted)
+*.model
+*.weights
+*.h5
+*.pkl
+*.pickle
+
+# Media files (if accidentally included)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.svg
+*.mp4
+*.avi
+*.mov
+
+# Development and deployment tools
+k8s/
+kubernetes/
+*.tf
+*.tfstate
+*.tfvars
+playbooks/
+.pre-commit-config.yaml
+.editorconfig
+.flake8
+.pylintrc
+pyproject.toml
+setup.cfg
+tox.ini
+
+# AI/ML experiment tracking
+mlruns/
+wandb/
+.neptune/
+
+# Crawl4AI specific cache (will be rebuilt in container)
+.crawl4ai/
+
+# Monitoring and profiling
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+cython_debug/
+*.prof
+*.profile
+
+# Performance and security reports
+security_reports/
+vulnerability_reports/
+performance_reports/

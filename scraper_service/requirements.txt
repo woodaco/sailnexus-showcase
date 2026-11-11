@@ -1,0 +1,86 @@
+# Core framework
+fastapi>=0.109.0,<0.116.0
+uvicorn[standard]
+python-multipart
+
+# HTTP client
+aiohttp
+httpx
+requests>=2.32.0,<3.0
+urllib3>=2.0.0,<2.6
+charset-normalizer>=3.0.0,<3.5
+# Async file I/O — pipeline_state_manager.py imports it unconditionally for
+# save/load of PipelineState. Was only in requirements_windows.txt; a partial
+# install (e.g. lxml build failing) left Linux venvs without it and the
+# disk-persistence tests failed with "No module named 'aiofiles'".
+aiofiles>=23.2.1
+
+# Stealth stack — the fingerprint presets + hardening JS live in the shared
+# `portal` package (ghost-browser repo; renamed ghost -> portal, shim dies at
+# v3.0.0; also used by house-hunt-routine and Hermes). browser/stealth.py +
+# browser/user_agents.py are thin shims over it.
+# Install locally (no deps; bs4/lxml already satisfied, no Playwright on 3.14):
+#   pip install -e ~/repos/ghost-browser --no-deps
+# CI installs it from a read-only container mount (/opt/ghost-browser) — see
+# the Python Tests job in .github/workflows/ci.yml.
+# ghost-browser @ file:///path/to/ghost-browser
+
+# Web scraping - Crawl4AI handles ALL its own dependencies
+crawl4ai==0.7.0
+
+# Additional scraping dependencies - removed obsolete libraries
+# Crawl4AI handles browser automation internally
+beautifulsoup4
+lxml
+# lxml 5+ split html.clean into a separate package; we use it from the
+# extraction preprocessor (template_preprocessor._sanitize_content) to
+# structurally strip data:/javascript: URIs and other token-hostile
+# inline content before the LLM sees the markdown.
+lxml_html_clean
+
+# Environment and configuration
+python-dotenv
+pyyaml
+
+# Lenient JSON parsing (handles LLM output with control chars, trailing commas, etc.)
+json5
+
+# HTML to markdown conversion (faster than Crawl4AI fallback)
+html2text
+
+# Logging and monitoring
+structlog
+prometheus-client
+
+# Caching
+redis[asyncio]
+
+# Vector database and embeddings
+qdrant-client
+
+# System monitoring
+psutil
+
+# Machine Learning dependencies for semantic intelligence
+scikit-learn>=1.3.0
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+joblib>=1.3.0
+# xgboost is optional — train.py falls back to sklearn.GradientBoostingRegressor
+xgboost>=2.0.0
+
+
+# Token counting for LLM context management
+tiktoken>=0.5.0
+
+# Fuzzy string matching for confidence scoring
+rapidfuzz>=3.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.1
+pytest-mock>=3.11.1
+pytest-env>=1.0.0
+pytest-xdist>=3.3.1
+fakeredis>=2.23.0

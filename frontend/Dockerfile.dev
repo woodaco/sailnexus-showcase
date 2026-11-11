@@ -1,0 +1,32 @@
+# Development Dockerfile for SvelteKit Frontend with hot-reload
+FROM node:20-alpine AS development
+
+WORKDIR /app
+
+# Copy package files for dependency caching
+COPY package*.json ./
+
+# Install dependencies (this layer is cached unless package.json changes)
+RUN npm ci
+
+# Copy rest of the application (in dev, this is overridden by volume mount)
+COPY . .
+
+# Entrypoint auto-syncs the node_modules volume with package-lock.json on
+# every container start. Without it, the persistent frontend-node-modules
+# volume drifts from package.json and vite fails to resolve newly-added
+# imports until someone manually runs `npm ci` in the container.
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# Expose the dev server port
+EXPOSE 3456
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=5 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:3456/ || exit 1
+
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+
+# Development command with hot-reload
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

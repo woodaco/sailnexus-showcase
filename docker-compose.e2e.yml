@@ -1,0 +1,381 @@
+# End-to-end test stack. Brings up a production-like Docker environment
+# for the BDD/Playwright E2E suite (Tests/E2E/**, Reqnroll + Playwright).
+#
+# Differences vs production:
+#   * No persistent volumes — every `compose up` starts with empty
+#     sqlserver / redis / qdrant. Fresh, repeatable.
+#   * Managed-LLM orchestration OFF by default (ManagedLlm__Enabled below).
+#     E2E scenarios don't exercise managed-LLM spawn; docker.sock and the
+#     sailnexus-llm network stay attached only for the single-shard
+#     MANAGED_LLM_ENABLED=true opt-in (see scripts/e2e-stack.sh).
+#   * `ASPNETCORE_ENVIRONMENT=Testing` so test-only seeding hooks fire
+#     (TestFixtureController etc.) and noisy startup jobs stay quiet.
+#   * Frontend is BAKED INTO the backend image (root Dockerfile copies
+#     `frontend/build` to `wwwroot/dist`), so this stack has no
+#     separate frontend service — Playwright hits the backend port and
+#     gets both the SPA and the API on the same origin (which is also
+#     how production serves traffic via the Cloudflare Tunnel).
+#
+# Differences vs `docker-compose.test.yml` (integration test stack):
+#   * E2E runs a real backend container (the test process is Playwright,
+#     not the backend); integration tests run the backend in-process via
+#     TestWebApplicationFactory.
+#   * Different port shifts so dev + integration-test + e2e can all
+#     coexist on the same machine.
+#
+# Host port shift — coexists with dev (1433/6379/6333/8001/8191/3456)
+# and integration-test (1435/6380/6335/8002/8193/8194). All distinct.
+#
+# Single-shard defaults (SHARD_ID=1, the implicit value when no shard
+# env is exported):
+#
+#   service              dev host  test host  e2e host (shard 1)
+#   sqlserver            1433      1435       1436
+#   redis                6379      6380       6381
+#   qdrant http          6333      6335       6337
+#   qdrant grpc          6334      6336       6338
+#   flaresolverr http    8191      8193       8195
+#   flaresolverr metrics 8192      8194       8196
+#   python-scraper       8001      8002       8003
+#   backend (HTTP+SPA)   7107      —          7108
+#
+# Multi-shard (E2E parallelisation, see scripts/e2e-shard.sh): the
+# wrapper exports SHARD_ID + per-service *_HOST_PORT envs and runs
+# `docker compose -p sailnexus-e2e-${SHARD_ID}`. Container names get
+# `-${SHARD_ID}` suffix; service names + service-to-service DNS
+# (e.g. `Server=sqlserver-e2e,1433`) are unchanged.
+#
+# Usage:
+#   ./scripts/e2e-stack.sh up               # single shard (SHARD_ID=1)
+#   SHARD_ID=2 ./scripts/e2e-stack.sh up    # second shard
+#   ./scripts/e2e-shard.sh test --shards 4  # full parallel orchestration
+#   ./scripts/e2e-stack.sh down
+#
+# IMPORTANT: ALWAYS pass `-p sailnexus-e2e-${SHARD_ID}` (the wrapper
+# script does). Without it, compose defaults to project name `sailnexus`
+# and any `--remove-orphans` would collapse the dev stack into the e2e
+# project.
+name: sailnexus-e2e
+
+services:
+  sqlserver-e2e:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    # container_name suffixed per shard so multiple e2e-stack.sh shards
+    # can run in parallel. Service name stays `sqlserver-e2e` so
+    # cross-service DNS (the connection strings on backend-e2e) is
+    # unchanged. SHARD_ID defaults to 1 for single-stack behaviour.
+    container_name: sqlserver-e2e-${SHARD_ID:-1}
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=E2EPassword!ForCI123
+      - MSSQL_PID=Developer
+    ports:
+      - "127.0.0.1:${SQLSERVER_HOST_PORT:-1436}:1433"
+    networks:
+      sailnexus-e2e-network:
+        # The backend's seed config (LlmConfiguration / connection
+        # strings stored in DB) and python's bootstrap consumer use
+        # the canonical dev-compose service names (`sqlserver`,
+        # `redis`, `qdrant`, `flaresolverr`, `python-scraper`,
+        # `backend`). Keep both names reachable from the e2e network
+        # via aliases so seed-baked URLs resolve without code changes.
+        aliases:
+          - sqlserver
+    # No volume — data is ephemeral, gone on every `compose down -v`.
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "/opt/mssql-tools18/bin/sqlcmd -S tcp:127.0.0.1,1433 -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || /opt/mssql-tools/bin/sqlcmd -S tcp:127.0.0.1,1433 -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1'"
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  redis-e2e:
+    image: redis:7-alpine
+    container_name: redis-e2e-${SHARD_ID:-1}
+    command: redis-server --appendonly no --requirepass e2epassword123
+    environment:
+      - REDIS_PASSWORD=e2epassword123
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6381}:6379"
+    networks:
+      sailnexus-e2e-network:
+        aliases:
+          - redis
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  qdrant-e2e:
+    image: qdrant/qdrant:latest
+    container_name: qdrant-e2e-${SHARD_ID:-1}
+    ports:
+      - "127.0.0.1:${QDRANT_HTTP_HOST_PORT:-6337}:6333"
+      - "127.0.0.1:${QDRANT_GRPC_HOST_PORT:-6338}:6334"
+    environment:
+      - QDRANT__SERVICE__HTTP_PORT=6333
+      - QDRANT__SERVICE__GRPC_PORT=6334
+      - QDRANT__LOG_LEVEL=INFO
+    networks:
+      sailnexus-e2e-network:
+        aliases:
+          - qdrant
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  flaresolverr-e2e:
+    image: ghcr.io/thephaseless/byparr:latest   # Byparr: FlareSolverr-/v1-compatible solver
+    container_name: flaresolverr-e2e-${SHARD_ID:-1}
+    init: true
+    shm_size: "2gb"
+    environment:
+      - TZ=America/New_York
+      - LANG=en_US.UTF-8
+    ports:
+      - "127.0.0.1:${FLARESOLVERR_HTTP_HOST_PORT:-8195}:8191"
+    networks:
+      sailnexus-e2e-network:
+        aliases:
+          - flaresolverr
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8191/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Production-style backend image — the root Dockerfile builds the
+  # SvelteKit frontend and bakes it into the backend's wwwroot/dist, so
+  # this single container serves both the API at /api/* and the SPA at
+  # everything else. Same shape as production deploys.
+  backend-e2e:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # No `network: host` here. It was a workaround for buildkit's
+      # sandbox failing DNS for api.nuget.org / deb.debian.org, but
+      # Compose now builds through buildx bake, which refuses a
+      # host-network build unless the caller passes
+      # --allow=network.host — and compose has no way to pass it, so
+      # every `up --build` died with "additional privileges requested"
+      # before building anything. Sandbox DNS resolves both hosts again
+      # (checked 2026-10-25). If NU1301 / apt resolve failures come
+      # back, fix the daemon's DNS ("dns" in /etc/docker/daemon.json)
+      # rather than reintroducing host networking.
+      args:
+        VITE_PUBLIC_API_URL: ""
+        VITE_IMAGE_SERVICE_URL: ""
+    container_name: backend-e2e-${SHARD_ID:-1}
+    environment:
+      # IMPORTANT: env=E2E (NOT Testing). Program.cs has 12+
+      # `!IsEnvironment("Testing")` gates that skip Redis registration,
+      # SignalR Redis backplane, hosted-service registration, real
+      # auth handlers, etc. — they're designed for in-process unit /
+      # integration tests that mock externals. The e2e stack runs the
+      # real backend against real Redis/SQL/Qdrant, so we use a
+      # DISTINCT env name. The TestFixturesController + DI gate accept
+      # both "Testing" and "E2E" so the fixtures endpoint stays alive.
+      - ASPNETCORE_ENVIRONMENT=E2E
+      - ASPNETCORE_URLS=http://+:80
+      # Use container DNS for service-to-service traffic (no host.docker.internal).
+      - ConnectionStrings__DefaultConnection=Server=sqlserver-e2e,1433;Database=SailboatNexus;User Id=sa;Password=E2EPassword!ForCI123;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - ConnectionStrings__IdentityConnection=Server=sqlserver-e2e,1433;Database=SailboatNexusAuth;User Id=sa;Password=E2EPassword!ForCI123;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - ConnectionStrings__RedisConnection=redis-e2e:6379,password=e2epassword123
+      - PythonScraperService__BaseUrl=http://python-scraper-e2e:8001
+      - PythonScraperService__ApiKey=test-api-key-for-e2e
+      - PythonLlmService__BaseUrl=http://python-scraper-e2e:8001/
+      - FlareSolverr__BaseUrl=http://flaresolverr-e2e:8191
+      - Qdrant__Url=http://qdrant-e2e:6333
+      # Managed-LLM defaults to DISABLED — E2E never spawns its own GPU
+      # containers. Generation (chat / tools / vision) goes through the
+      # estate's fleet-scheduler gate on clawbox as the 'fleet-default'
+      # alias, exactly like every other LLM client: the gate sees KV
+      # occupancy on every lane and queues instead of overcommitting, so
+      # an E2E run can no longer cold-swap or HTTP-500 whatever the
+      # operator has resident on a node. Python's LocalLlmTransport tags
+      # background (BATCH-priority) calls `X-Fleet-Class: batch` so they
+      # wait behind interactive work. Embeddings are the one sanctioned
+      # direct call: text-embedding-* live only on bfg's llama-swap.
+      # ConfigurationSeeder seeds the LlmServer rows + routes from the
+      # Llm:* env below; with ManagedLlm:Enabled=false the managed seeder
+      # + E2ELlmBootstrapHostedService both skip (the bootstrap service is
+      # only registered when ManagedLlm:Enabled is true — see
+      # Extensions/E2ETestFixturesExtensions.cs), so there is no ~90s
+      # managed-spawn wait per stack-up. No enabled scenario needs a live
+      # model; one that does is @ignore'd or in the @flaky set.
+      #
+      # Override MANAGED_LLM_ENABLED=true to fall back to the legacy
+      # self-spawned managed runtime (requires ./dev-data/models GGUFs).
+      - ManagedLlm__Enabled=${MANAGED_LLM_ENABLED:-false}
+      - Llm__LocalServer__Url=${E2E_LLM_LOCAL_URL:-http://llm-gate.example.internal:1236}
+      - Llm__LocalServer__Model=${E2E_LLM_LOCAL_MODEL:-fleet-default}
+      - Llm__EmbeddingServer__Url=${E2E_LLM_EMBED_URL:-http://llm-embed.example.internal:1234}
+      - Llm__EmbeddingServer__Model=${E2E_LLM_EMBED_MODEL:-text-embedding-nomic-embed-text-v1.5}
+      - ManagedLlm__ModelsPathOnBackend=/var/lib/sailnexus/llm-models
+      - ManagedLlm__ModelsHostPath=${PWD}/dev-data/models
+      - ManagedLlm__LlmNetworkName=sailnexus-llm
+      # This shard's managed-container identity. It is the compose
+      # project label AND (ManagedLlm:StackId unset) the stack id baked
+      # into every spawned llama-server's name
+      # (sailnexus-llama-sailnexus-e2e-<shard>-<id>-<name>) and its
+      # com.sailnexus.stack label. The reconciler only adopts / prunes
+      # containers carrying its own stack id, so shards (and the dev /
+      # test stacks) never remove each other's instance #1.
+      - ManagedLlm__ComposeProjectLabel=sailnexus-e2e-${SHARD_ID:-1}
+      # Test-fixture endpoint auth — same key as the Python scraper uses.
+      - TestFixtures__Enabled=true
+      # The reset-all path inside the seeder calls
+      # IAdminDatabaseManager which gates on
+      # IsDestructiveOperationsAllowed = IsDevelopment() OR this flag.
+      # Testing env is NOT Development, so without this the seeder
+      # gets a 403 from its own internal call. Production-safe because
+      # this flag is scoped to docker-compose.e2e.yml only.
+      - DatabaseAdmin__AllowDestructiveOperations=true
+      # MigrationSafetyValidator refuses to start if pending migrations
+      # contain DropColumn/DropTable/DropIndex/AlterColumn ops without
+      # this flag (Services/Migrations/MigrationSafetyValidator.cs:165).
+      # The E2E DB is ephemeral — every `up` creates a fresh
+      # sqlserver-e2e volume — so data loss is by definition
+      # impossible here. Production retains the safety check via the
+      # default `false` in appsettings.json.
+      - Migrations__AllowDataLoss=true
+      # ConfigurationKeys.JwtKey is `Jwt:Key`. The double-underscore
+      # form is how ASP.NET Core maps env vars to colon-separated
+      # config paths. Was previously typo'd as JWT__SecretKey, which
+      # caused the backend to throw 'JWT Key not configured' at
+      # startup (Program.cs:299) and segfault the container with
+      # exit 139.
+      - Jwt__Key=E2ETestJwtSecretKeyAtLeast32CharactersLongForHmacSha256_DoNotUseInProduction
+      - Jwt__Issuer=SailNexus
+      - Jwt__Audience=SailNexusUsers
+      # Raise refresh-token rate limit so cascade-induced refresh storms during
+      # E2E runs don't pile 429s on top of any auth failure being investigated.
+      # Production retains the default (10/min) via appsettings.json.
+      - RateLimiting__RefreshToken__PermitLimit=100
+      - RateLimiting__RefreshToken__WindowMinutes=1
+      # Detailed auth logging for debugging 401 rejections
+      - Logging__LogLevel__Microsoft.AspNetCore.Authentication=Information
+      - Logging__LogLevel__Microsoft.AspNetCore.Authentication.JwtBearer=Information
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-7108}:80"
+    depends_on:
+      sqlserver-e2e:
+        condition: service_healthy
+      redis-e2e:
+        condition: service_healthy
+      qdrant-e2e:
+        condition: service_healthy
+      flaresolverr-e2e:
+        condition: service_healthy
+    networks:
+      sailnexus-e2e-network:
+        aliases:
+          - backend
+      # Shared with spawned llama-server siblings so the backend can
+      # reach managed instances by container DNS (sailnexus-llama-*).
+      sailnexus-llm:
+    volumes:
+      # Docker socket — DockerRuntime / ManagedLlmOrchestrator spawn
+      # llama-server siblings via the Docker Engine API. Same security
+      # caveat as the dev compose file: backend container is bound to
+      # 127.0.0.1 only. Do not expose externally.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Shared GGUF storage. Bind-mounted so spawned llama-server
+      # containers see the SAME host path (DockerRuntime mounts this
+      # path into each child container at /models). Pre-existing GGUFs
+      # in dev-data/models/ are reused — no download on first boot.
+      - ./dev-data/models:/var/lib/sailnexus/llm-models
+      # Frontend SPA bundle — bind-mount the host's prebuilt SvelteKit
+      # output over the image's baked-in /app/wwwroot/dist so a host
+      # `cd frontend && npm run build` is immediately live in the
+      # running container. Without this, every frontend change required
+      # a full image rebuild or `docker cp build/. backend-e2e:/app/wwwroot/dist/`,
+      # which agents forgot to do, leaving fixes un-deployed against the
+      # running E2E backend. User-authorized override of the no-shared-
+      # infra rule on 2026-05-05.
+      - ./frontend/build:/app/wwwroot/dist
+    healthcheck:
+      # /api/health/live is gated on EF migrations completing, so this
+      # also doubles as "is the DB schema applied?". start_period is
+      # generous (180s) for first boot — SQL Server master-DB upgrade
+      # on a fresh volume + EF migrations + Hangfire schema setup.
+      test: ["CMD-SHELL", "curl -fsS http://localhost:80/api/health/live || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 180s
+
+  python-scraper-e2e:
+    build:
+      context: ./scraper_service
+      # Default build network — see the note on backend-e2e.
+      dockerfile: Dockerfile
+    container_name: python-scraper-e2e-${SHARD_ID:-1}
+    environment:
+      # NOT TEST_MODE — backend exists in this stack; python should
+      # bootstrap from the real backend like it would in prod.
+      - PYTHON_SERVICE_PORT=8001
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - ENVIRONMENT=testing
+      - PYTHON_SCRAPER_API_KEY=test-api-key-for-e2e
+      - REQUEST_SIGNING_SECRET=e2e-signing-secret-for-integration-tests-that-is-long-enough-1234567890
+      # The fixture-pipeline auto-run is a multi-hour LLM-bound
+      # extraction job for offline seed-data generation; under E2E it
+      # saturates the managed llama-server and starves test scenarios
+      # of LLM bandwidth (every recommendations/market/sentiment call
+      # queues behind the pipeline → page hangs → watchdog kills suite).
+      # E2E doesn't exercise the pipeline, so disable it.
+      - FIXTURE_PIPELINE_DISABLED=true
+      - REDIS_PASSWORD=e2epassword123
+      - ASPNET_BASE_URL=http://backend-e2e:80
+    ports:
+      - "127.0.0.1:${PYTHON_HOST_PORT:-8003}:8001"
+    depends_on:
+      redis-e2e:
+        condition: service_healthy
+      flaresolverr-e2e:
+        condition: service_healthy
+      qdrant-e2e:
+        condition: service_healthy
+      backend-e2e:
+        condition: service_healthy
+    networks:
+      sailnexus-e2e-network:
+        aliases:
+          - python-scraper
+      # Python is the LLM router: it receives LlmServer rows from the
+      # backend's push service and dials sailnexus-llama-* containers
+      # directly. Without this network attachment, the router can't
+      # resolve container DNS and IsLlmServiceReadyAsync stays false.
+      sailnexus-llm:
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+networks:
+  sailnexus-e2e-network:
+    driver: bridge
+    # Suffixed per shard so multiple e2e-stack.sh shards each get their
+    # own private bridge. SHARD_ID defaults to 1 for single-stack
+    # behaviour (network name `sailnexus-e2e-network` is unchanged).
+    name: sailnexus-e2e-network-${SHARD_ID:-1}
+  # Pre-created by scripts/e2e-stack.sh (idempotent docker network create)
+  # so this compose file doesn't fight with the dev stack over network
+  # ownership when both are up. ManagedLlmOrchestrator.EnsureNetworkAsync
+  # also creates it on backend boot if it's missing.
+  sailnexus-llm:
+    external: true
+    name: sailnexus-llm

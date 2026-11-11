@@ -1,0 +1,19 @@
+{
+  "id": "{{id}}",
+  "object": "invoice",
+  "amount_due": {{amount_due}},
+  "amount_paid": {{amount_paid}},
+  "attempt_count": {{attempt_count}},
+  "created": {{created}},
+  "currency": "usd",
+  "customer": "{{customer}}",
+  "customer_email": "{{customer_email}}",
+  "hosted_invoice_url": "https://invoice.stripe.test/{{id}}",
+  "invoice_pdf": "https://invoice.stripe.test/{{id}}/pdf",
+  "livemode": false,
+  "number": "{{number}}",
+  "status": "{{status}}",
+  "status_transitions": { "finalized_at": {{created}}, "paid_at": {{paid_at}} },
+  "subscription": "{{subscription}}",
+  "metadata": {}
+}

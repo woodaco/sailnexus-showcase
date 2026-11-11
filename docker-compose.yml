@@ -1,0 +1,369 @@
+# SailNexus full development stack. Everything runs in compose — backend
+# included. No more `dotnet run` on the host, no more
+# host.docker.internal, no more "managed LLM offline until refresh"
+# class of bugs caused by DNS mismatch between container vs host.
+#
+#   backend           :7107  (ASP.NET Core + dotnet watch hot reload)
+#   python-scraper    :8001
+#   sqlserver         :1433
+#   redis             :6379
+#   qdrant            :6333 / :6334
+#   flaresolverr      :8191 / :8192
+#   sailnexus-llama-sailnexus-*  (spawned dynamically by ManagedLlmOrchestrator;
+#                                reached by container DNS, no host port)
+#
+# Managed llama-server containers share the `sailnexus-llm` network with
+# backend + python-scraper so container-DNS routing works end-to-end.
+#
+# Bring up with:   ./scripts/dev.sh up
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SQL_SA_PASSWORD?SQL_SA_PASSWORD is required}
+      - MSSQL_PID=Developer
+    ports:
+      # 127.0.0.1 only — SQL is never reachable from LAN. Containers that
+      # need it connect by container DNS (`sqlserver:1433`), not via the
+      # published host port.
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    # On-demand lifecycle: no auto-start on Docker daemon boot, no restart on
+    # host reboot. The stack lives only while `./scripts/dev.sh up` is active.
+    # If a container crashes inside an up-session, leave it down so the
+    # operator sees the failure rather than silent restart loops.
+    restart: "no"
+    networks:
+      - sailnexus-network
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "/opt/mssql-tools18/bin/sqlcmd -S tcp:127.0.0.1,1433 -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || /opt/mssql-tools/bin/sqlcmd -S tcp:127.0.0.1,1433 -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1'"
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  # Byparr (Cloudflare-bypass solver) — FlareSolverr-/v1-compatible, Camoufox-based.
+  # Service NAME kept as `flaresolverr` so all DNS (http://flaresolverr:8191),
+  # depends_on, FlareSolverr__BaseUrl, and the seeded ServiceUrlConfiguration URL
+  # stay valid; only the IMAGE changed. Byparr's request.get/cookies path is the
+  # same /v1 shape; the Python client (anti_bot/flaresolverr_client.py) runs in
+  # STATELESS mode because Byparr has no sessions.* RPCs. The solver's own
+  # cold-boot is slow, so the per-request maxTimeout (client-side) is what matters
+  # now — Byparr ignores FlareSolverr's BROWSER_TIMEOUT env.
+  # IMPORTANT: TZ and LANG must match the browser fingerprint locale/timezone
+  # (America/New_York + en_US); a mismatch is a strong bot signal.
+  flaresolverr:
+    image: ghcr.io/thephaseless/byparr:latest
+    container_name: flaresolverr
+    init: true
+    shm_size: "2gb"            # Camoufox/Firefox needs a large /dev/shm
+    environment:
+      - TZ=America/New_York
+      - LANG=en_US.UTF-8
+    ports:
+      - "127.0.0.1:8191:8191"
+    # On-demand lifecycle: no auto-start on Docker daemon boot, no restart on
+    # host reboot. The stack lives only while `./scripts/dev.sh up` is active.
+    # If a container crashes inside an up-session, leave it down so the
+    # operator sees the failure rather than silent restart loops.
+    restart: "no"
+    networks:
+      - sailnexus-network
+    healthcheck:
+      # Byparr's root 301-redirects to /docs (always 200). Probe /docs directly.
+      test: ["CMD", "curl", "-f", "http://localhost:8191/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s        # Camoufox cold-boot is slower than FlareSolverr
+
+  # Redis for caching and session storage
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD?REDIS_PASSWORD is required}
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD?REDIS_PASSWORD is required}
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+      - ./config/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    # On-demand lifecycle: no auto-start on Docker daemon boot, no restart on
+    # host reboot. The stack lives only while `./scripts/dev.sh up` is active.
+    # If a container crashes inside an up-session, leave it down so the
+    # operator sees the failure rather than silent restart loops.
+    restart: "no"
+    networks:
+      - sailnexus-network
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Qdrant vector database for semantic search
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+      - ./config/qdrant_config.yaml:/qdrant/config/production.yaml:ro
+    environment:
+      - QDRANT__SERVICE__HTTP_PORT=6333
+      - QDRANT__SERVICE__GRPC_PORT=6334
+      - QDRANT__LOG_LEVEL=INFO
+    # On-demand lifecycle: no auto-start on Docker daemon boot, no restart on
+    # host reboot. The stack lives only while `./scripts/dev.sh up` is active.
+    # If a container crashes inside an up-session, leave it down so the
+    # operator sees the failure rather than silent restart loops.
+    restart: "no"
+    networks:
+      - sailnexus-network
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ASP.NET Core backend — runs via `dotnet watch` for hot reload. Mounts
+  # /var/run/docker.sock so ManagedLlmOrchestrator can spawn llama-server
+  # containers on the sailnexus-llm network.
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend-dev
+    container_name: backend
+    env_file:
+      - .env
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:7107
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+      # Service URLs — container DNS everywhere. No more host.docker.internal.
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=SailboatNexus;User Id=sa;Password=${SQL_SA_PASSWORD?SQL_SA_PASSWORD is required};TrustServerCertificate=true;MultipleActiveResultSets=true
+      - ConnectionStrings__IdentityConnection=Server=sqlserver,1433;Database=SailboatNexusAuth;User Id=sa;Password=${SQL_SA_PASSWORD?SQL_SA_PASSWORD is required};TrustServerCertificate=true;MultipleActiveResultSets=true
+      - ConnectionStrings__RedisConnection=redis:6379,password=${REDIS_PASSWORD?REDIS_PASSWORD is required}
+      - PythonScraperService__BaseUrl=http://python-scraper:8001
+      - PythonLlmService__BaseUrl=http://python-scraper:8001/
+      - FlareSolverr__BaseUrl=http://flaresolverr:8191
+      - Qdrant__Url=http://qdrant:6333
+      # Managed LLM runtime. Both the backend container and every spawned
+      # llama-server container see GGUF files at the SAME path. We use a
+      # host bind mount (dev-data/models) so:
+      #   (1) existing downloaded GGUFs from prior sessions are visible,
+      #   (2) spawned child containers can bind-mount the same host path
+      #       (docker can only bind-mount host paths, not container paths),
+      #   (3) operators can inspect / copy GGUFs with normal host tools.
+      - ManagedLlm__ModelsPathOnBackend=/var/lib/sailnexus/llm-models
+      - ManagedLlm__ModelsHostPath=${PWD}/dev-data/models
+      - ManagedLlm__LlmNetworkName=sailnexus-llm
+      # Persist the ASP.NET Data Protection keyring across container
+      # rebuilds. Without this the keyring lands in ephemeral
+      # /root/.local/share/SailNexus/keys, gets wiped every image
+      # rebuild, and every encrypted DB column (LlmServer.ApiKey etc.)
+      # becomes undecryptable — bootstrap endpoint then 500s with
+      # "key not found in the key ring" until the seeder self-heals.
+      - DATAPROTECTION_KEYS_PATH=/var/lib/sailnexus/dp-keys
+    ports:
+      # 127.0.0.1 only — frontend dev server (also local) proxies to this.
+      # Never bind to 0.0.0.0; the backend has a mounted Docker socket so
+      # LAN exposure would be a root-equivalent privilege boundary.
+      - "127.0.0.1:7107:7107"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      flaresolverr:
+        condition: service_healthy
+    volumes:
+      - .:/src
+      # Per-container NuGet + build artifacts so host dotnet builds don't
+      # collide with container builds.
+      - backend-nuget:/root/.nuget/packages
+      - backend-obj:/src/obj
+      - backend-bin:/src/bin
+      # Docker socket so DockerRuntime can manage llama-server siblings.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Shared model storage with managed llama containers. Bind-mounted
+      # to ./dev-data/models so (a) GGUFs survive `docker compose down -v`,
+      # (b) spawned llama-server siblings bind the same host path, and
+      # (c) operators can see/manage files with normal host tools.
+      - ./dev-data/models:/var/lib/sailnexus/llm-models
+      # Mount dotnet user-secrets (SendGrid/Twilio/Jwt/connection-string
+      # overrides) read-only so the containerized backend picks them up
+      # exactly as `dotnet run` on the host did.
+      - ${HOME}/.microsoft/usersecrets/sail-nexus-secrets:/root/.microsoft/usersecrets/sail-nexus-secrets:ro
+      # ASP.NET Data Protection keyring — encrypts/decrypts
+      # LlmServer.ApiKey and other FieldEncryption columns. Path matches
+      # DATAPROTECTION_KEYS_PATH env above. Bind-mounted to ./dev-data so
+      # keys survive container rebuilds and are inspectable with normal
+      # host tools, without leaking into the host's own ~/.aspnet path.
+      - ./dev-data/dp-keys:/var/lib/sailnexus/dp-keys
+    # On-demand lifecycle: no auto-start on Docker daemon boot, no restart on
+    # host reboot. The stack lives only while `./scripts/dev.sh up` is active.
+    # If a container crashes inside an up-session, leave it down so the
+    # operator sees the failure rather than silent restart loops.
+    restart: "no"
+    networks:
+      - sailnexus-network
+      - sailnexus-llm
+    healthcheck:
+      # /api/health/live is gated on IMigrationReadySignal (returns 503
+      # with reason ef_migrations_not_yet_applied while migrations apply).
+      # Pure liveness — does NOT round-trip to python-scraper, which would
+      # create a circular dependency (backend requires python → python
+      # depends_on backend healthy). start_period is generous (180s) to
+      # absorb a worst-case first boot on a fresh sqlserver-data volume:
+      # SQL Server master DB upgrade (~9 min on cold init) + EF migrations
+      # + Hangfire schema setup. Matches docker-compose.local.yml.
+      test: ["CMD-SHELL", "curl -fsS http://localhost:7107/api/health/live || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+
+  # Svelte frontend — dev server with HMR. Source is bind-mounted so
+  # editor saves reload the browser instantly.
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: frontend
+    environment:
+      - NODE_ENV=development
+      # Client code uses relative URLs through Vite's proxy.
+      - VITE_PUBLIC_API_URL=
+      # Server-side proxy target — inside the frontend container, the backend
+      # is reachable by compose DNS, not host-localhost.
+      - PROXY_TARGET_URL=http://backend:7107
+    ports:
+      - "127.0.0.1:3456:3456"
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/app
+      # Per-container node_modules so host installs don't collide with
+      # the alpine-built artifacts inside the container.
+      - frontend-node-modules:/app/node_modules
+    networks:
+      - sailnexus-network
+    restart: "no"
+    healthcheck:
+      # 127.0.0.1 explicitly — vite binds IPv4 only, and in this image
+      # `localhost` resolves to ::1 first and returns connection refused.
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3456/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # Python scraper service
+  python-scraper:
+    build:
+      context: ./scraper_service
+      dockerfile: Dockerfile
+    container_name: python-scraper
+    env_file:
+      - .env
+    environment:
+      - PYTHON_SERVICE_PORT=8001
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=${LOG_LEVEL:-DEBUG}
+      - ENVIRONMENT=development
+      # Backend URL — container DNS, no more host.docker.internal.
+      - ASPNET_BASE_URL=http://backend:7107
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      redis:
+        condition: service_healthy
+      flaresolverr:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./scraper_service:/app
+      - ./scraper_service/data:/app/data
+      - ./scraper_service/logs:/app/logs
+      - ./scraper_service/tests/integration/fixtures:/app/tests/integration/fixtures
+    networks:
+      - sailnexus-network
+      - sailnexus-llm
+    # Python scraper's bootstrap depends on backend being warm enough to
+    # serve /api/config/bootstrap/python. Backend cold-start can block its
+    # thread pool for 30s+ on first request (Hangfire registration, Stripe
+    # init, managed-LLM spawn, subscription-plans cache warm). If Python
+    # exhausts its bootstrap retries in that window it hard-fails with
+    # SystemExit(1) — on-failure:5 lets compose retry the container up to
+    # 5 times before giving up. Normal crashes (dev.sh stop, SIGTERM) don't
+    # trigger on-failure so the "on-demand lifecycle" guarantee still holds.
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  sqlserver-data:
+    driver: local
+  redis-data:
+    driver: local
+  qdrant-data:
+    driver: local
+  backend-nuget:
+    driver: local
+  backend-obj:
+    driver: local
+  backend-bin:
+    driver: local
+  frontend-node-modules:
+    driver: local
+  # (Historical) — GGUF files now live in the bind-mounted
+  # ./dev-data/models so both backend and spawned containers see the same
+  # path. Named volume retained only as a fallback for environments
+  # where host binds aren't available.
+  llm-models:
+    driver: local
+
+networks:
+  # Subnet is pinned rather than left to Docker's allocator so it cannot drift
+  # onto a range another host already uses. 172.23.0.0/16 was free on all three
+  # fleet machines when this was chosen (2026-09-13): clinux holds .17/.18/.20/
+  # .24, bfg .17-.22, clawbox .17/.18/.19. Changing this requires recreating the
+  # network (`docker compose down` then `up`) — a running bridge keeps its old
+  # subnet.
+  sailnexus-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.23.0.0/16
+
+  # LLM network for managed llama-server instances spawned by the backend.
+  # Declared as `external: true` because the .NET backend orchestrator also
+  # calls `EnsureNetworkAsync("sailnexus-llm")` at boot — whichever side
+  # runs first creates it; the other joins idempotently.
+  # If it does not yet exist, create it once:
+  #     docker network create sailnexus-llm
+  sailnexus-llm:
+    external: true
+    name: sailnexus-llm

@@ -1,0 +1,26 @@
+namespace SailNexus.DTOs.Market;
+
+public sealed record MarketStatistics(
+    int TotalActiveListings,
+    decimal AveragePrice,
+    decimal MedianPrice,
+    decimal P25Price,
+    decimal P75Price,
+    decimal MinPrice,
+    decimal MaxPrice,
+    int AverageDaysOnMarket,
+    int MedianDaysOnMarket,
+    decimal? PriceChangePct30d,
+    decimal? PriceChangePct90d,
+    int? NewListingsLast30d,
+    int? NewListingsPriorPeriod,
+    decimal? InventoryChangePct30d,
+    int? PriceDropsLast30d,
+    int? ListingsSoldLast30d,
+    decimal? SalesVelocityPerMonth,
+    IReadOnlyList<TopLocationStat> TopLocations,
+    IReadOnlyList<TopMakeModelStat> TopMakeModels,
+    MarketDemandBreakdown Demand,
+    string SegmentKey,
+    int DataPointCount,
+    DateTime ComputedAtUtc);

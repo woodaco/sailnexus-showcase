@@ -1,0 +1,137 @@
+# Production-ready docker-compose for Python Scraper Service
+services:
+  # FlareSolverr for bypassing Cloudflare
+  # IMPORTANT: TZ and LANG must match the browser fingerprint locale/timezone
+  # that stealth injection uses (America/New_York + en_US). Mismatch is a
+  # strong Cloudflare bot signal on its own.
+  # BROWSER_TIMEOUT must be >= the largest maxTimeout we send from Python
+  # (currently 120000 for boats.com). Default is 40000 which truncates every
+  # boats.com scrape.
+  flaresolverr:
+    image: ghcr.io/thephaseless/byparr:latest   # Byparr: FlareSolverr-/v1-compatible solver
+    container_name: flaresolverr
+    init: true
+    shm_size: "2gb"
+    environment:
+      - TZ=America/New_York
+      - LANG=en_US.UTF-8
+    ports:
+      - "127.0.0.1:8191:8191"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8191/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - scraper-network
+
+  
+
+  # Python Scraper Service
+  # NOTE: ALL configuration (LLM, service URLs, thresholds, etc.) comes from
+  # the DATABASE via the .NET API. Only bootstrap credentials are set here.
+  python-scraper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: python-scraper
+    env_file: .env
+    environment:
+      # --- BOOTSTRAP ONLY ---
+      # ALL other config (LLM URLs, service URLs, etc.) comes from DATABASE via .NET API
+      - ENVIRONMENT=development
+      - PYTHON_SERVICE_PORT=8001
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      # Backend URL - Python fetches ALL config from here
+      - ASPNET_BASE_URL=http://host.docker.internal:7107
+      # Security credentials loaded from .env file via env_file directive above
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      flaresolverr:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      # Use the same API key the container is configured with (never hardcode secrets).
+      test: ["CMD", "curl", "-f", "-H", "X-API-Key: ${PYTHON_SCRAPER_API_KEY}", "http://localhost:8001/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    volumes:
+      # Mount source code for hot-reload (DEV ONLY - code changes reflect immediately)
+      - .:/app:delegated
+      # Preserve browser cache (don't overwrite with host)
+      - /home/scraper/.cache
+      # Preserve logs
+      - ./logs:/app/logs
+      # Preserve data
+      - ./data:/app/data
+    networks:
+      - scraper-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Redis for caching with password authentication
+  redis:
+    image: redis:7-alpine
+    container_name: scraper-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    ports:
+      - "127.0.0.1:6380:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep PONG"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - scraper-network
+    volumes:
+      - redis_data:/data
+
+  # Qdrant vector database for semantic search
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: scraper-qdrant
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    restart: unless-stopped
+    environment:
+      - QDRANT__SERVICE__HTTP_PORT=6333
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    networks:
+      - scraper-network
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # LLM-powered extraction uses an external OpenAI-compatible endpoint.
+  # In deployment that is LLM_GATE_URL (an OpenAI-compatible gateway),
+  # model fleet-default (the backend seeds it; Python reads it from the DB).
+
+  
+
+networks:
+  scraper-network:
+    driver: bridge
+
+volumes:
+  redis_data:
+  qdrant_data:
+  llm_data:
+  

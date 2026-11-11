@@ -1,0 +1,113 @@
+{
+    "originalQuery": "",
+    "extractedFilters": {
+        "minPrice": 0,
+        "maxPrice": 0,
+        "minLength": 0,
+        "maxLength": 0,
+        "minYear": 0,
+        "maxYear": 0,
+        "makes": ["specific manufacturers"],
+        "boatTypes": ["sailboat categories"],
+        "locations": [
+            {
+                "type": "Country/State/City/Region",
+                "value": "location name",
+                "radius": 0,
+                "priority": "High/Medium/Low"
+            }
+        ],
+        "features": [
+            {
+                "feature": "specific feature/equipment",
+                "importance": "Required/Preferred/Nice-to-have",
+                "specificRequirements": ["detailed requirements"]
+            }
+        ],
+        "intendedUse": "primary sailing purpose",
+        "experienceLevel": "Beginner/Intermediate/Advanced/Expert",
+        "hullMaterials": ["material preferences"],
+        "rigTypes": ["rigging preferences"],
+        "keelTypes": ["keel preferences"],
+        "berths": {
+            "minimum": 0,
+            "maximum": 0,
+            "flexibility": "Strict/Moderate/Flexible"
+        },
+        "condition": ["condition requirements"],
+        "budgetFlexibility": {
+            "flexibility": "Strict/Moderate/Flexible",
+            "stretchBudget": 0,
+            "financingConsiderations": ["financing factors"],
+            "hiddenCostTolerance": "Low/Medium/High"
+        }
+    },
+    "searchIntent": {
+        "primaryGoal": "main objective",
+        "priorities": [
+            {
+                "criterion": "what matters most",
+                "importance": "Critical/High/Medium/Low",
+                "weight": 8,
+                "reasoning": "why this matters"
+            }
+        ],
+        "dealBreakers": ["absolute requirements"],
+        "flexibleCriteria": ["negotiable aspects"],
+        "urgency": "Immediate/Within month/Within season/No rush",
+        "timeline": {
+            "timeframe": "when they want to buy",
+            "flexibility": "timeline flexibility",
+            "deadlines": ["important dates"]
+        },
+        "motivations": ["reasons for buying"],
+        "constraints": [
+            {
+                "type": "constraint category",
+                "description": "specific limitation",
+                "workarounds": ["possible solutions"],
+                "impact": "how this affects search"
+            }
+        ]
+    },
+    "ambiguities": [
+        {
+            "term": "ambiguous term",
+            "possibleMeanings": [
+                {
+                    "interpretation": "possible meaning",
+                    "confidence": 85,
+                    "implications": ["what this would mean for search"],
+                    "examples": ["example boats/features"]
+                }
+            ],
+            "clarificationQuestion": "question to resolve ambiguity",
+            "defaultInterpretation": "most likely meaning"
+        }
+    ],
+    "suggestedRefinements": ["ways to improve search results"],
+    "alternativeSearches": ["related search suggestions"],
+    "enhancedQuery": "improved search terms",
+    "queryComplexity": "Simple/Moderate/Complex/Very Complex",
+    "extractionMetadata": {
+        "languageDetected": "English/Other",
+        "complexityScore": 75,
+        "entityRecognition": [
+            {
+                "entity": "recognized term",
+                "type": "Boat Make/Model/Feature/Location/etc",
+                "confidence": 90,
+                "position": 0,
+                "length": 0
+            }
+        ],
+        "sentimentAnalysis": {
+            "overallSentiment": "Positive/Neutral/Negative",
+            "urgencyLevel": "Low/Medium/High",
+            "enthusiasmLevel": "Low/Medium/High",
+            "priceSensitivity": "Low/Medium/High",
+            "experienceIndicators": ["signs of sailing experience level"]
+        }
+    },
+    "confidence": 80
+}

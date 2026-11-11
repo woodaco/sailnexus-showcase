@@ -1,0 +1,30 @@
+{
+  "id": "{{id}}",
+  "object": "subscription",
+  "cancel_at_period_end": false,
+  "created": {{created}},
+  "current_period_start": {{current_period_start}},
+  "current_period_end": {{current_period_end}},
+  "customer": "{{customer}}",
+  "livemode": false,
+  "start_date": {{created}},
+  "status": "{{status}}",
+  "trial_start": {{trial_start}},
+  "trial_end": {{trial_end}},
+  "items": {
+    "object": "list",
+    "has_more": false,
+    "url": "/v1/subscription_items?subscription={{id}}",
+    "data": [
+      {
+        "id": "si_{{id}}",
+        "object": "subscription_item",
+        "created": {{created}},
+        "quantity": 1,
+        "subscription": "{{id}}",
+        "price": {{price}}
+      }
+    ]
+  },
+  "metadata": {{metadata}}
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  RunSettings for the SailNexus E2E test suite. Tells dotnet test (and
+  the VS Code Test Explorer in C# Dev Kit) which environment variables
+  to export for every test process. Matches what
+  scripts/e2e-stack.sh::export_e2e_env exports for the CLI path.
+
+  Test Explorer flow when this file is referenced from
+  .vscode/settings.json::dotnet.unitTests.runSettingsPath:
+
+    1. Click Run Test or Debug Test next to a scenario in the panel.
+    2. The Tests/SailNexus.Tests.E2E.csproj BeforeTargets=VSTest hook
+       runs `compose up` automatically (force-rebuild, wait for health) so the running
+       backend container always reflects the current source tree. No
+       manual stack prep, no stale-image pitfall.
+    3. C# Dev Kit invokes dotnet test with these env vars set.
+    4. The test fixture sees E2E_USE_EXTERNAL_STACK=1 and points at the
+       running sailnexus-e2e backend at :7108.
+
+  Keep this in sync with scripts/e2e-stack.sh::export_e2e_env.
+
+  THESE VALUES ARE SHARD 1'S, AND THEY OVERRIDE THE ENVIRONMENT: vstest
+  applies <EnvironmentVariables> on top of whatever the parent exported,
+  so a sharded run must not use this file as-is. scripts/e2e-shard.sh
+  derives a per-shard copy (ports :7108/:8003/,1436 and the artifacts
+  path rewritten) and passes it explicitly via the dotnet test settings
+  flag, which wins over the csproj default. If a port is added here,
+  add its rewrite there too.
+-->
+<RunSettings>
+  <RunConfiguration>
+    <!-- Force test runs to target net9.0 explicitly so Test Explorer
+         doesn't get confused by multi-target shenanigans. -->
+    <TargetFrameworkVersion>net9.0</TargetFrameworkVersion>
+
+    <!-- Don't parallelise across test classes within one process —
+         scenarios within a feature share the same browser context, and
+         the e2e backend's DB is a single shared instance, so cross-
+         scenario parallelism corrupts state. xunit.runner.json already
+         enforces this; setting it here too as belt-and-braces for any
+         runner that doesn't pick up xunit.runner.json. -->
+    <MaxCpuCount>1</MaxCpuCount>
+
+    <!-- Drop test artifacts (TRX, screenshots, traces) into the same
+         path the CLI script uses, so attached artifacts can be opened
+         from either entry point. -->
+    <ResultsDirectory>./TestResults/E2E</ResultsDirectory>
+
+    <EnvironmentVariables>
+      <!-- ASP.NET environment + CI flag — Testing env activates the
+           E2E test fixture's external-stack path and disables the
+           login-rate-limit attribute. -->
+      <ASPNETCORE_ENVIRONMENT>Testing</ASPNETCORE_ENVIRONMENT>
+      <CI>true</CI>
+
+      <!-- Point Playwright at the sailnexus-e2e backend on :7108
+           (NOT the dev backend on :7107). -->
+      <E2E_USE_EXTERNAL_STACK>1</E2E_USE_EXTERNAL_STACK>
+      <E2E_BASE_URL>http://localhost:7108</E2E_BASE_URL>
+      <E2E_FRONTEND_URL>http://localhost:7108</E2E_FRONTEND_URL>
+      <E2E_BACKEND_URL>http://localhost:7108</E2E_BACKEND_URL>
+      <E2E_HEADLESS>true</E2E_HEADLESS>
+      <E2E_BROWSER>firefox</E2E_BROWSER>
+      <E2E_ARTIFACTS_PATH>./TestResults/E2E</E2E_ARTIFACTS_PATH>
+
+      <!-- Python scraper sidecar at :8003 in the e2e compose project. -->
+      <PythonScraperService__BaseUrl>http://localhost:8003</PythonScraperService__BaseUrl>
+      <PythonScraperService__ApiKey>test-api-key-for-e2e</PythonScraperService__ApiKey>
+
+      <!-- Direct SQL connection (rare — most tests hit HTTP, but the
+           Reqnroll fixture occasionally uses raw EF for seed/teardown). -->
+      <ConnectionStrings__DefaultConnection>Server=127.0.0.1,1436;Database=SailboatNexus;User Id=sa;Password=E2EPassword!ForCI123;TrustServerCertificate=true;MultipleActiveResultSets=true</ConnectionStrings__DefaultConnection>
+
+      <!-- JWT triple — must match the docker-compose backend env exactly
+           so tokens minted by the test process validate against the running
+           backend. The fixture's E2EJwtConfig.Resolve() reads these first,
+           then falls back to appsettings.Testing.json. -->
+      <Jwt__Key>E2ETestJwtSecretKeyAtLeast32CharactersLongForHmacSha256_DoNotUseInProduction</Jwt__Key>
+      <Jwt__Issuer>SailNexus</Jwt__Issuer>
+      <Jwt__Audience>SailNexusUsers</Jwt__Audience>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>

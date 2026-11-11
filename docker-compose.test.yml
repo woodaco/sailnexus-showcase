@@ -1,0 +1,175 @@
+# Integration-test stack. Mirrors docker-compose.yml service-for-service —
+# same images, same healthchecks, same env-var shapes — so `Category=Integration`
+# tests exercise the exact same containers prod runs. Differences vs prod:
+#
+#   * No `backend` / `frontend` containers — `dotnet test` (with
+#     TestWebApplicationFactory) IS the backend during integration tests.
+#   * `python-scraper` runs with `PYTHON_TEST_MODE=true` so it boots without
+#     calling /api/config/bootstrap/python on a backend that doesn't exist.
+#   * No `.env` requirement — fixed test passwords baked in. Stack is
+#     ephemeral (compose down -v after every CI job).
+#   * No `sailnexus-llm` external network / managed-LLM machinery (managed
+#     LLM isn't exercised by integration tests).
+#   * No host bind mounts of dev-data / user-secrets / docker.sock.
+#
+# Host port shift — test stack coexists with dev on the same machine
+# (CI runner doubles as the dev box). Containers bind their CANONICAL
+# internal ports; only the host-side `published` value differs:
+#
+#   service              dev host  test host
+#   sqlserver            1433       1435
+#   redis                6379       6380
+#   qdrant http          6333       6335
+#   qdrant grpc          6334       6336
+#   flaresolverr http    8191       8193
+#   flaresolverr metrics 8192       8194
+#   python-scraper       8001       8002
+#
+# The CI workflow overrides PythonScraperService__BaseUrl to point at
+# the shifted python port so the .NET test harness hits the test
+# python, not dev's.
+#
+# Usage:
+#   docker compose -p sailnexus-test -f docker-compose.test.yml up -d --wait
+#   dotnet test --filter "Category=Integration"
+#   docker compose -p sailnexus-test -f docker-compose.test.yml down -v
+#
+# IMPORTANT: ALWAYS pass `-p sailnexus-test`. Without it, compose defaults
+# to project name `sailnexus` (same as docker-compose.yml), and any
+# `--remove-orphans` will collapse the dev stack into the test project
+# and remove its containers. The explicit project name keeps the two
+# stacks fully isolated.
+name: sailnexus-test
+
+services:
+  sqlserver-test:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver-test
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=TestPassword!ForCI123
+      - MSSQL_PID=Developer
+    ports:
+      - "127.0.0.1:1435:1433"
+    networks:
+      - sailnexus-test-network
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "/opt/mssql-tools18/bin/sqlcmd -S tcp:127.0.0.1,1433 -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || /opt/mssql-tools/bin/sqlcmd -S tcp:127.0.0.1,1433 -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1'"
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  flaresolverr-test:
+    image: ghcr.io/thephaseless/byparr:latest   # Byparr: FlareSolverr-/v1-compatible solver
+    container_name: flaresolverr-test
+    init: true
+    shm_size: "2gb"
+    environment:
+      - TZ=America/New_York
+      - LANG=en_US.UTF-8
+    ports:
+      - "127.0.0.1:8193:8191"
+    networks:
+      - sailnexus-test-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8191/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  redis-test:
+    image: redis:7-alpine
+    container_name: redis-test
+    command: redis-server --appendonly yes --requirepass testpassword123
+    environment:
+      - REDIS_PASSWORD=testpassword123
+    ports:
+      - "127.0.0.1:6380:6379"
+    networks:
+      - sailnexus-test-network
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  qdrant-test:
+    image: qdrant/qdrant:latest
+    container_name: qdrant-test
+    ports:
+      - "127.0.0.1:6335:6333"
+      - "127.0.0.1:6336:6334"
+    environment:
+      - QDRANT__SERVICE__HTTP_PORT=6333
+      - QDRANT__SERVICE__GRPC_PORT=6334
+      - QDRANT__LOG_LEVEL=INFO
+    networks:
+      - sailnexus-test-network
+    # Same TCP-probe shape used by docker-compose.yml — qdrant images
+    # ship no curl/wget.
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  python-scraper-test:
+    build:
+      context: ./scraper_service
+      dockerfile: Dockerfile
+    container_name: python-scraper-test
+    environment:
+      # TEST MODE — boot without round-tripping to a backend container.
+      - PYTHON_TEST_MODE=true
+      - PYTHON_SERVICE_PORT=8001
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - ENVIRONMENT=testing
+      - PYTHON_SCRAPER_API_KEY=test-api-key-for-integration-tests
+      - REQUEST_SIGNING_SECRET=test-signing-secret-for-integration-tests-that-is-long-enough-1234567890
+      - REDIS_PASSWORD=testpassword123
+      # Mirrors prod env shape — value points at host (the .NET test
+      # harness) but TEST_MODE skips the bootstrap call entirely.
+      - ASPNET_BASE_URL=http://host.docker.internal:7107
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8002:8001"
+    depends_on:
+      redis-test:
+        condition: service_healthy
+      flaresolverr-test:
+        condition: service_healthy
+      qdrant-test:
+        condition: service_healthy
+    networks:
+      - sailnexus-test-network
+      # Attach to the same managed-LLM network the dev backend uses, so
+      # any llama-server siblings the .NET test process spawns via
+      # DockerRuntime are reachable by container DNS — same shape as
+      # docker-compose.yml. The test wrapper script ensures this network
+      # exists before bringing the stack up.
+      - sailnexus-llm
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/v1/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+networks:
+  sailnexus-test-network:
+    driver: bridge
+    name: sailnexus-test-network
+  # External — the dev stack also declares this as external, so the same
+  # network is shared whichever side runs first. The wrapper script
+  # creates it idempotently if missing.
+  sailnexus-llm:
+    external: true
+    name: sailnexus-llm

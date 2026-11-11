@@ -1,0 +1,11 @@
+{
+  "id": "{{id}}",
+  "object": "product",
+  "active": true,
+  "created": {{created}},
+  "name": "{{name}}",
+  "description": "{{description}}",
+  "livemode": false,
+  "type": "service",
+  "metadata": {{metadata}}
+}

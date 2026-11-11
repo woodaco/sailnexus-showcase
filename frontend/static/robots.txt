@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /checkout/
+Disallow: /mfa/
+
+Sitemap: https://sailnexus.com/sitemap.xml

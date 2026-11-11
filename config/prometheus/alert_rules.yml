@@ -1,0 +1,281 @@
+# Prometheus Alert Rules for SailNexus Production
+# Define conditions that trigger alerts for various system issues
+
+groups:
+  - name: sailboat_backend_alerts
+    rules:
+      # High error rate
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+          service: backend
+        annotations:
+          summary: "High error rate detected"
+          description: "Backend is experiencing high error rate: {{ $value }} errors/sec"
+
+      # High response time
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="sailboat-backend"}[5m])) > 2
+        for: 3m
+        labels:
+          severity: warning
+          service: backend
+        annotations:
+          summary: "High response time detected"
+          description: "95th percentile response time is {{ $value }} seconds"
+
+      # High memory usage
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes{job="sailboat-backend"} / 1024 / 1024 > 2048
+        for: 5m
+        labels:
+          severity: warning
+          service: backend
+        annotations:
+          summary: "High memory usage"
+          description: "Backend memory usage is {{ $value }}MB"
+
+      # High CPU usage
+      - alert: HighCpuUsage
+        expr: rate(process_cpu_seconds_total{job="sailboat-backend"}[5m]) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: backend
+        annotations:
+          summary: "High CPU usage"
+          description: "Backend CPU usage is {{ $value }}%"
+
+      # Database connection issues
+      - alert: DatabaseConnectionFailure
+        expr: up{job="sailboat-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: database
+        annotations:
+          summary: "Database connection failure"
+          description: "Cannot connect to database"
+
+  - name: sailboat_scraper_alerts
+    rules:
+      # Scraper service down
+      - alert: ScraperServiceDown
+        expr: up{job="sailboat-scraper"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          service: scraper
+        annotations:
+          summary: "Scraper service is down"
+          description: "Python scraper service is not responding"
+
+      # High scraper failure rate
+      - alert: HighScraperFailureRate
+        expr: rate(scraper_jobs_failed_total[5m]) / rate(scraper_jobs_total[5m]) > 0.2
+        for: 3m
+        labels:
+          severity: warning
+          service: scraper
+        annotations:
+          summary: "High scraper failure rate"
+          description: "Scraper failure rate is {{ $value | humanizePercentage }}"
+
+      # Scraper queue buildup
+      - alert: ScraperQueueBuildup
+        expr: scraper_queue_size > 1000
+        for: 5m
+        labels:
+          severity: warning
+          service: scraper
+        annotations:
+          summary: "Scraper queue buildup"
+          description: "Scraper queue size is {{ $value }} jobs"
+
+  - name: infrastructure_alerts
+    rules:
+      # Redis down
+      - alert: RedisDown
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: redis
+        annotations:
+          summary: "Redis is down"
+          description: "Redis cache service is not responding"
+
+      # Qdrant down
+      - alert: QdrantDown
+        expr: up{job="qdrant"} == 0
+        for: 2m
+        labels:
+          severity: warning
+          service: qdrant
+        annotations:
+          summary: "Qdrant is down"
+          description: "Qdrant vector database is not responding"
+
+      # FlareSolverr down
+      - alert: FlaresolverrDown
+        expr: up{job="flaresolverr"} == 0
+        for: 3m
+        labels:
+          severity: warning
+          service: flaresolverr
+        annotations:
+          summary: "FlareSolverr is down"
+          description: "FlareSolverr proxy service is not responding"
+
+      # High disk usage
+      - alert: HighDiskUsage
+        expr: (node_filesystem_size_bytes - node_filesystem_avail_bytes) / node_filesystem_size_bytes * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High disk usage"
+          description: "Disk usage is {{ $value | humanizePercentage }} on {{ $labels.device }}"
+
+      # High system memory usage
+      - alert: HighSystemMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: critical
+          service: system
+        annotations:
+          summary: "High system memory usage"
+          description: "System memory usage is {{ $value | humanizePercentage }}"
+
+      # High system CPU usage
+      - alert: HighSystemCpuUsage
+        expr: 100 - (avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High system CPU usage"
+          description: "System CPU usage is {{ $value | humanizePercentage }}"
+
+  - name: security_alerts
+    rules:
+      # High number of 4xx errors (potential attack)
+      - alert: SuspiciousActivity
+        expr: rate(http_requests_total{status=~"4.."}[5m]) > 5
+        for: 2m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "Suspicious activity detected"
+          description: "High rate of 4xx errors: {{ $value }} requests/sec"
+
+      # Rate limit exceeded frequently
+      - alert: FrequentRateLimitExceeded
+        expr: rate(rate_limit_exceeded_total[5m]) > 1
+        for: 3m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "Frequent rate limit violations"
+          description: "Rate limit exceeded {{ $value }} times/sec"
+
+      # Failed authentication attempts
+      - alert: HighFailedAuthAttempts
+        expr: rate(auth_failed_attempts_total[5m]) > 2
+        for: 2m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "High failed authentication attempts"
+          description: "Failed auth attempts: {{ $value }} attempts/sec"
+
+  - name: business_logic_alerts
+    rules:
+      # No new listings in extended period
+      - alert: NoNewListings
+        expr: increase(boat_listings_total[2h]) == 0
+        for: 2h
+        labels:
+          severity: warning
+          service: business
+        annotations:
+          summary: "No new listings"
+          description: "No new boat listings have been added in the last 2 hours"
+
+      # Semantic intelligence processing issues
+      - alert: SemanticProcessingFailure
+        expr: rate(semantic_processing_failed_total[10m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          service: business
+        annotations:
+          summary: "Semantic processing failures"
+          description: "Semantic intelligence processing failing at {{ $value }} failures/sec"
+
+      # User registration issues
+      - alert: UserRegistrationFailure
+        expr: rate(user_registration_failed_total[10m]) > 0.5
+        for: 3m
+        labels:
+          severity: warning
+          service: business
+        annotations:
+          summary: "User registration failures"
+          description: "User registrations failing at {{ $value }} failures/sec"
+
+  - name: data_quality_alerts
+    rules:
+      # Data quality score dropping
+      - alert: LowDataQualityScore
+        expr: avg(data_quality_score) < 0.8
+        for: 10m
+        labels:
+          severity: warning
+          service: data_quality
+        annotations:
+          summary: "Low data quality score"
+          description: "Average data quality score is {{ $value | humanizePercentage }}"
+
+      # High number of duplicate listings
+      - alert: HighDuplicateListings
+        expr: rate(duplicate_listings_detected_total[30m]) > 10
+        for: 15m
+        labels:
+          severity: warning
+          service: data_quality
+        annotations:
+          summary: "High duplicate listings detected"
+          description: "Detecting {{ $value }} duplicate listings per second"
+
+  - name: external_dependency_alerts
+    rules:
+      # High external API failure rate
+      - alert: ExternalApiFailures
+        expr: rate(external_api_requests_failed_total[5m]) / rate(external_api_requests_total[5m]) > 0.3
+        for: 3m
+        labels:
+          severity: warning
+          service: external_api
+        annotations:
+          summary: "High external API failure rate"
+          description: "External API failure rate is {{ $value | humanizePercentage }}"
+
+      # Local LLM API issues
+      - alert: LocalLlmApiDown
+        expr: up{job="local-llm"} == 0
+        for: 5m
+        labels:
+          severity: warning
+          service: local-llm
+        annotations:
+          summary: "Local LLM API is down"
+          description: "Cannot connect to local LLM service"

@@ -1,0 +1,76 @@
+{
+    "overallCondition": "Excellent/Very Good/Good/Fair/Poor/Avoid",
+    "conditionScore": 85,
+    "hullCondition": {
+        "rating": "condition assessment",
+        "issues": ["specific problems"],
+        "osmosisRisk": "Low/Medium/High",
+        "estimatedRepairCost": 0
+    },
+    "sailsAndRigging": {
+        "rating": "condition assessment",
+        "sailCondition": "assessment",
+        "riggingAge": 0,
+        "estimatedReplacementCost": 0
+    },
+    "engine": {
+        "rating": "condition assessment",
+        "estimatedHours": 0,
+        "expectedLifeRemaining": 0,
+        "estimatedRepairCost": 0
+    },
+    "electronics": {
+        "rating": "condition assessment",
+        "modernizationNeeded": true,
+        "estimatedUpgradeCost": 0
+    },
+    "interior": {
+        "rating": "condition assessment",
+        "refurbishmentNeeded": true,
+        "estimatedCost": 0
+    },
+    "systems": {
+        "electrical": "condition",
+        "plumbing": "condition",
+        "estimatedSystemsCost": 0
+    },
+    "estimatedTotalMaintenanceCost": 0,
+    "estimatedTotalUpgradeCost": 0,
+    "priceAdjustmentRecommendation": 0,
+    "dealQuality": "Excellent Deal/Good Value/Fair/Overpriced/Avoid",
+    "redFlags": ["critical safety or structural concerns"],
+    "hiddenCosts": [
+        {
+            "costType": "specific category",
+            "description": "detailed explanation",
+            "estimatedCost": 0,
+            "urgency": "Immediate/Within 6 months/Within 1 year",
+            "riskLevel": "Low/Medium/High"
+        }
+    ],
+    "negotiationPoints": ["specific items to negotiate price reduction"],
+    "inspectionRecommendations": [
+        {
+            "area": "system or component",
+            "priority": "High/Medium/Low",
+            "specialistRequired": "type of expert needed",
+            "estimatedCost": 0,
+            "description": "what to inspect and why"
+        }
+    ],
+    "maintenanceSchedule": {
+        "immediate": [
+            {
+                "task": "specific maintenance item",
+                "estimatedCost": 0,
+                "urgency": "Critical/High/Medium",
+                "description": "detailed explanation"
+            }
+        ],
+        "within6Months": [],
+        "within1Year": [],
+        "totalEstimatedCost": 0
+    },
+    "confidenceScore": 85,
+    "analysisDate": "2024-07-04"
+}

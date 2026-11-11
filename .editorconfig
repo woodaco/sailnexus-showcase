@@ -1,0 +1,33 @@
+# EditorConfig — https://editorconfig.org
+# Aligns IDE defaults with frontend/.prettierrc and dotnet conventions.
+# Ensures consistent indentation, line endings, and trailing-whitespace
+# behavior across contributors so diffs reflect intent, not editor drift.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# C# / .NET — 4-space indent is the .NET convention.
+[*.{cs,csproj,props,targets}]
+indent_size = 4
+
+# Python — PEP 8 mandates 4 spaces.
+[*.py]
+indent_size = 4
+
+# Markdown — preserve trailing whitespace (used for hard line breaks).
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefiles require literal tabs.
+[Makefile]
+indent_style = tab
+
+# Shell scripts: 2 spaces matches dev.sh and the rest of scripts/.
+[*.{sh,bash,fish}]
+indent_size = 2

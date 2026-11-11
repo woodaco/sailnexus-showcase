@@ -1,0 +1,229 @@
+# Prometheus Recording Rules for SailNexus
+# Pre-calculate expensive queries for better dashboard performance
+
+groups:
+  - name: sailboat_performance_metrics
+    interval: 30s
+    rules:
+      # Request rate by service
+      - record: sailboat:request_rate
+        expr: sum(rate(http_requests_total[5m])) by (service, method, status)
+
+      # Error rate by service
+      - record: sailboat:error_rate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)
+
+      # Success rate by service
+      - record: sailboat:success_rate
+        expr: sum(rate(http_requests_total{status=~"2.."}[5m])) by (service)
+
+      # Response time percentiles
+      - record: sailboat:response_time_p50
+        expr: histogram_quantile(0.50, sum(rate(http_request_duration_seconds_bucket[5m])) by (service, le))
+
+      - record: sailboat:response_time_p95
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (service, le))
+
+      - record: sailboat:response_time_p99
+        expr: histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (service, le))
+
+  - name: sailboat_resource_metrics
+    interval: 60s
+    rules:
+      # Memory usage by service
+      - record: sailboat:memory_usage_bytes
+        expr: sum(process_resident_memory_bytes) by (service)
+
+      # Memory usage percentage
+      - record: sailboat:memory_usage_percent
+        expr: (sailboat:memory_usage_bytes / (2 * 1024 * 1024 * 1024)) * 100
+
+      # CPU usage by service
+      - record: sailboat:cpu_usage_percent
+        expr: sum(rate(process_cpu_seconds_total[5m])) by (service) * 100
+
+      # Disk I/O by service
+      - record: sailboat:disk_read_rate
+        expr: sum(rate(process_io_read_bytes_total[5m])) by (service)
+
+      - record: sailboat:disk_write_rate
+        expr: sum(rate(process_io_write_bytes_total[5m])) by (service)
+
+  - name: sailboat_business_metrics
+    interval: 300s
+    rules:
+      # Active users
+      - record: sailboat:active_users_5m
+        expr: count(increase(user_actions_total[5m]) > 0)
+
+      - record: sailboat:active_users_1h
+        expr: count(increase(user_actions_total[1h]) > 0)
+
+      - record: sailboat:active_users_24h
+        expr: count(increase(user_actions_total[24h]) > 0)
+
+      # Listing metrics
+      - record: sailboat:new_listings_rate
+        expr: rate(boat_listings_created_total[1h])
+
+      - record: sailboat:listings_updated_rate
+        expr: rate(boat_listings_updated_total[1h])
+
+      - record: sailboat:total_active_listings
+        expr: boat_listings_active_total
+
+      # Search metrics
+      - record: sailboat:search_rate
+        expr: rate(searches_total[5m])
+
+      - record: sailboat:search_success_rate
+        expr: rate(searches_successful_total[5m]) / rate(searches_total[5m])
+
+      # Scraper metrics
+      - record: sailboat:scraper_job_rate
+        expr: rate(scraper_jobs_total[5m])
+
+      - record: sailboat:scraper_success_rate
+        expr: rate(scraper_jobs_successful_total[5m]) / rate(scraper_jobs_total[5m])
+
+      - record: sailboat:scraper_average_duration
+        expr: rate(scraper_job_duration_seconds_sum[5m]) / rate(scraper_job_duration_seconds_count[5m])
+
+  - name: sailboat_availability_metrics
+    interval: 60s
+    rules:
+      # Service availability
+      - record: sailboat:service_availability
+        expr: avg(up) by (service)
+
+      # Database availability
+      - record: sailboat:database_availability
+        expr: avg(up{job="sailboat-backend"}) * avg(database_connection_success)
+
+      # External service availability
+      - record: sailboat:external_service_availability
+        expr: avg(external_api_success_rate) by (api_name)
+
+      # Overall system availability
+      - record: sailboat:system_availability
+        expr: min(sailboat:service_availability)
+
+  - name: sailboat_data_quality_metrics
+    interval: 300s
+    rules:
+      # Data quality scores
+      - record: sailboat:avg_data_quality_score
+        expr: avg(data_quality_score) by (data_source)
+
+      # Data freshness
+      - record: sailboat:data_freshness_hours
+        expr: (time() - data_last_updated_timestamp) / 3600
+
+      # Duplicate detection rate
+      - record: sailboat:duplicate_detection_rate
+        expr: rate(duplicates_detected_total[1h]) / rate(listings_processed_total[1h])
+
+      # Data validation success rate
+      - record: sailboat:validation_success_rate
+        expr: rate(data_validation_passed_total[5m]) / rate(data_validation_total[5m])
+
+  - name: sailboat_security_metrics
+    interval: 60s
+    rules:
+      # Security event rates
+      - record: sailboat:security_violation_rate
+        expr: rate(security_violations_total[5m])
+
+      - record: sailboat:failed_auth_rate
+        expr: rate(auth_failed_attempts_total[5m])
+
+      - record: sailboat:rate_limit_violation_rate
+        expr: rate(rate_limit_exceeded_total[5m])
+
+      # Blocked requests
+      - record: sailboat:blocked_requests_rate
+        expr: rate(requests_blocked_total[5m])
+
+      - record: sailboat:suspicious_activity_rate
+        expr: rate(suspicious_activity_total[5m])
+
+  - name: sailboat_cache_metrics
+    interval: 60s
+    rules:
+      # Cache hit rates
+      - record: sailboat:cache_hit_rate
+        expr: rate(cache_hits_total[5m]) / (rate(cache_hits_total[5m]) + rate(cache_misses_total[5m]))
+
+      # Cache performance
+      - record: sailboat:cache_response_time_avg
+        expr: rate(cache_response_time_seconds_sum[5m]) / rate(cache_response_time_seconds_count[5m])
+
+      # Redis metrics
+      - record: sailboat:redis_memory_usage_percent
+        expr: (redis_memory_used_bytes / redis_memory_max_bytes) * 100
+
+      - record: sailboat:redis_connections_active
+        expr: redis_connected_clients
+
+  - name: sailboat_alerts_summary
+    interval: 300s
+    rules:
+      # Alert counts by severity
+      - record: sailboat:alerts_critical_count
+        expr: count(ALERTS{severity="critical"})
+
+      - record: sailboat:alerts_warning_count
+        expr: count(ALERTS{severity="warning"})
+
+      - record: sailboat:alerts_total_count
+        expr: count(ALERTS)
+
+      # Alert rates
+      - record: sailboat:alerts_firing_rate
+        expr: rate(prometheus_notifications_total{state="firing"}[5m])
+
+      - record: sailboat:alerts_resolved_rate
+        expr: rate(prometheus_notifications_total{state="resolved"}[5m])
+
+  - name: sailboat_capacity_planning
+    interval: 300s
+    rules:
+      # Resource utilization trends
+      - record: sailboat:memory_growth_rate
+        expr: deriv(sailboat:memory_usage_bytes[1h])
+
+      - record: sailboat:cpu_growth_rate
+        expr: deriv(sailboat:cpu_usage_percent[1h])
+
+      - record: sailboat:request_growth_rate
+        expr: deriv(sailboat:request_rate[1h])
+
+      # Capacity predictions (simple linear projection)
+      - record: sailboat:memory_capacity_days_remaining
+        expr: (2 * 1024 * 1024 * 1024 - sailboat:memory_usage_bytes) / (sailboat:memory_growth_rate * 86400)
+
+      - record: sailboat:disk_capacity_days_remaining
+        expr: (node_filesystem_avail_bytes) / (abs(deriv(node_filesystem_avail_bytes[1h])) * 24)
+
+  - name: sailboat_sla_metrics
+    interval: 300s
+    rules:
+      # SLA compliance (99.9% uptime target)
+      - record: sailboat:sla_uptime_target
+        expr: 0.999
+
+      - record: sailboat:sla_uptime_actual
+        expr: avg_over_time(sailboat:system_availability[24h])
+
+      - record: sailboat:sla_compliance
+        expr: sailboat:sla_uptime_actual >= sailboat:sla_uptime_target
+
+      # Error budget (0.1% for 99.9% SLA)
+      - record: sailboat:sla_error_budget_target
+        expr: 0.001
+
+      - record: sailboat:sla_error_budget_used
+        expr: avg_over_time(sailboat:error_rate[24h])
+
+      - record: sailboat:sla_error_budget_remaining
+        expr: sailboat:sla_error_budget_target - sailboat:sla_error_budget_used

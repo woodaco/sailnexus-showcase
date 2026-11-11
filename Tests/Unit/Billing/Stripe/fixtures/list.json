@@ -1,0 +1,6 @@
+{
+  "object": "list",
+  "url": "{{url}}",
+  "has_more": false,
+  "data": {{data}}
+}

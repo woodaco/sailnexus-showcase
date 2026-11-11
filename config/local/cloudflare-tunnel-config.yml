@@ -1,0 +1,76 @@
+# =============================================================================
+# Cloudflare Tunnel Configuration for SailboatNexus
+# =============================================================================
+# This file is configured in Cloudflare Dashboard, NOT locally.
+# This is a REFERENCE showing how the tunnel should be configured.
+#
+# Configure this at: https://one.dash.cloudflare.com/
+# Path: Zero Trust -> Access -> Tunnels -> [Your Tunnel] -> Public Hostname
+# =============================================================================
+
+# PUBLIC HOSTNAMES TO CONFIGURE IN CLOUDFLARE DASHBOARD:
+#
+# 1. Main Application (sailboatnexus.com or your-domain.com)
+#    - Subdomain: (leave empty for root) or www
+#    - Domain: sailboatnexus.com
+#    - Path: (leave empty)
+#    - Type: HTTP
+#    - URL: backend:80
+#
+# 2. API Subdomain (optional, for direct API access)
+#    - Subdomain: api
+#    - Domain: sailboatnexus.com
+#    - Path: (leave empty)
+#    - Type: HTTP
+#    - URL: backend:80
+#
+# ADDITIONAL SETTINGS (Configure in Cloudflare Dashboard):
+#
+# TLS Settings:
+#   - No TLS Verify: OFF (keep SSL verification)
+#   - Origin Server Name: (leave empty)
+#
+# HTTP Settings:
+#   - HTTP Host Header: (leave empty, use default)
+#   - Disable chunked encoding: OFF
+#   - HTTP/2 Origin: ON
+#
+# Access Settings (Optional - for extra security):
+#   - Enable Access Application for admin routes
+#   - Require email verification for /admin/* paths
+#
+# =============================================================================
+# SECURITY RECOMMENDATIONS:
+# =============================================================================
+#
+# 1. Enable "HTTP/2 Origin" for better performance
+#
+# 2. Enable Cloudflare Access for admin panel:
+#    - Create Access Application for: your-domain.com/admin/*
+#    - Require email authentication (your email only)
+#
+# 3. Enable WAF Rules (free tier includes basic protection):
+#    - Block known threats
+#    - Challenge suspicious traffic
+#
+# 4. Rate Limiting (free tier includes 1 rule):
+#    - Limit /api/auth/* to 10 requests per minute per IP
+#
+# 5. Bot Fight Mode: Enable
+#
+# =============================================================================
+
+# Example of what the tunnel routing looks like conceptually:
+# (This is managed in Cloudflare Dashboard, not this file)
+#
+# tunnel: your-tunnel-id
+# credentials-file: /etc/cloudflared/credentials.json
+#
+# ingress:
+#   - hostname: sailboatnexus.com
+#     service: http://backend:80
+#   - hostname: www.sailboatnexus.com
+#     service: http://backend:80
+#   - hostname: api.sailboatnexus.com
+#     service: http://backend:80
+#   - service: http_status:404

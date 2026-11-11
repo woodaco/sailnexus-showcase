@@ -1,0 +1,69 @@
+# Pre-commit hooks enforcing the SailNexus cleanup invariants.
+#
+# Install:  pip install pre-commit && pre-commit install
+# Run all:  pre-commit run --all-files
+#
+# Phase 1: hooks are warn-only via `verbose: true` + non-failing exit.
+# Phase 2: forbid-direct-http flips to error after anti-bot canonical
+#          path is fully enforced.
+# Phase 3: forbid-os-getenv flips to error after config centralization.
+# Phase 5: forbid-print-in-service flips to error after logging cleanup.
+#
+# To flip a hook to error mode, remove `verbose: true` and the
+# `|| true` suffix from its entry.
+
+repos:
+  - repo: local
+    hooks:
+      - id: forbid-direct-http
+        name: forbid direct HTTP clients outside anti-bot canonical path
+        description: >
+          httpx.AsyncClient / aiohttp.ClientSession / requests.* must go
+          through scraper_service/anti_bot/AntiBotFetcher.fetch().
+          Documented exemption: scraper_service/integrations/aspnet_http_client.py
+          (inter-service HMAC-signed channel to ASP.NET host).
+        language: system
+        entry: bash -c 'bash scripts/audit/audit-direct-http.sh | tail -n +2 | head -50; exit 0'
+        files: ^scraper_service/.*\.py$
+        exclude: ^scraper_service/(anti_bot/|integrations/aspnet_http_client\.py$)
+        verbose: true
+
+      - id: forbid-os-getenv
+        name: forbid os.getenv outside scraper_service/config/loader.py
+        description: >
+          Env-var reads must go through Settings + get_settings() in
+          scraper_service/config/loader.py.
+        language: system
+        entry: bash -c 'bash scripts/audit/audit-getenv.sh | tail -n +2 | head -50; exit 0'
+        files: ^scraper_service/.*\.py$
+        exclude: ^scraper_service/config/loader\.py$
+        verbose: true
+
+      - id: forbid-print-in-service
+        name: forbid print() in scraper_service outside tools/scripts
+        description: >
+          Use logging.getLogger(__name__) instead. CLI tools under
+          tools/ and scripts/ may use print() for user-facing output.
+        language: system
+        entry: bash -c 'bash scripts/audit/audit-print-statements.sh | tail -n +2 | head -50; exit 0'
+        files: ^scraper_service/.*\.py$
+        exclude: ^scraper_service/(tools/|scripts/)
+        verbose: true
+
+      - id: forbid-async-result
+        name: forbid sync-over-async (.Result, .Wait(), GetAwaiter().GetResult())
+        description: >
+          Use await ... .ConfigureAwait(false). Allowed only in
+          Migrations/ and explicitly [StartupOnly]-attributed paths.
+        language: system
+        entry: bash -c 'bash scripts/audit/audit-async-result.sh | tail -n +2 | head -50; exit 0'
+        files: \.cs$
+        exclude: ^Migrations/
+        verbose: true
+
+      - id: forbid-git-stash
+        name: forbid git stash (per project memory rule)
+        description: stash + pop has destroyed session work before. Commit instead.
+        language: system
+        entry: bash -c 'echo "git stash is forbidden by project policy" >&2; exit 1'
+        files: '\.gitstash$'  # never matches; placeholder so hook is dormant unless invoked

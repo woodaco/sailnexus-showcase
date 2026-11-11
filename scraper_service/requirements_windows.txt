@@ -1,0 +1,170 @@
+# Windows-specific requirements for SailNexus Python Scraper Service
+# Install this before the main requirements.txt for better Windows compatibility
+
+# Windows-specific packages for better compatibility
+colorama>=0.4.6                    # Better console colors on Windows
+pywin32>=306; sys_platform == "win32"  # Windows API access
+wmi>=1.5.1; sys_platform == "win32"    # Windows Management Instrumentation
+
+# Enhanced HTTP client with better Windows SSL support
+certifi>=2023.7.22                # Updated certificates for Windows
+urllib3>=2.0.0                     # Better Windows SSL/TLS handling
+
+# Better async support on Windows
+asyncio-mqtt>=0.13.0              # MQTT client with better Windows event loop support
+anyio>=4.0.0                      # Better async library selection on Windows
+
+# Database drivers with Windows binaries
+psycopg2-binary>=2.9.7; sys_platform == "win32"  # PostgreSQL adapter (binary wheel for Windows)
+
+# Redis client with better Windows support  
+redis[hiredis]>=5.0.0             # Redis with optimized parser
+
+# Machine Learning packages with Windows optimization
+# Note: These may take longer to install on Windows due to compilation
+torch>=2.0.0                      # PyTorch with Windows CUDA support
+torchaudio>=2.0.0                 # Audio processing
+torchvision>=0.15.0               # Computer vision
+
+# Jupyter support for development on Windows
+jupyter>=1.0.0                    # Full Jupyter environment
+ipykernel>=6.25.0                 # Jupyter kernel
+notebook>=7.0.0                   # Jupyter notebook server
+
+# Development and debugging tools for Windows
+ipdb>=0.13.13                     # Enhanced debugger
+memory-profiler>=0.61.0           # Memory usage profiling
+line-profiler>=4.1.1              # Line-by-line profiling
+
+# File watching with Windows support
+watchfiles>=0.20.0                # Fast file watching with Windows IOCP
+
+# Better path handling on Windows
+pathspec>=0.11.2                  # Path specification matching
+
+# Windows-specific crypto acceleration
+pycryptodome>=3.18.0              # Fast cryptographic functions
+
+# Better subprocess handling on Windows
+subprocess32>=3.5.4; python_version < "3.3" and sys_platform == "win32"
+
+# Windows event handling
+pypiwin32>=223; sys_platform == "win32"  # Windows API bindings
+
+# Better multiprocessing on Windows
+billiard>=4.1.0                   # Multiprocessing improvements
+
+# Windows service management (if running as service)
+pywin32-ctypes>=0.2.2; sys_platform == "win32"
+
+# Enhanced CLI tools for Windows
+click>=8.1.7                      # Better CLI with Windows console support
+rich>=13.5.2                      # Rich text and beautiful formatting
+typer>=0.9.0                      # Modern CLI framework
+
+# Better Windows file locking
+filelock>=3.12.4                  # Cross-platform file locking
+
+# Windows-specific networking improvements
+netifaces>=0.11.0; sys_platform == "win32"  # Network interface information
+
+# Better Windows process management
+psutil>=5.9.5                     # Cross-platform process utilities (already in main, but ensuring latest)
+
+# Windows-compatible image processing
+Pillow>=10.0.0                    # Image processing with Windows optimization
+
+# Better Windows async DNS resolution
+aiodns>=3.1.0                     # Async DNS resolution
+
+# Windows-specific optimizations for pandas/numpy
+openpyxl>=3.1.2                   # Excel file support
+xlsxwriter>=3.1.6                 # Excel writing with better Windows support
+
+# Better Windows terminal handling
+windows-curses>=2.3.1; sys_platform == "win32"  # Curses library for Windows
+
+# Windows-specific HTTP/2 support
+httpx[http2]>=0.25.0              # HTTP client with HTTP/2 support
+
+# Better Windows async file I/O
+aiofiles>=23.2.1                  # Async file operations
+
+# Windows-compatible testing tools
+pytest-asyncio>=0.21.1            # Async test support
+pytest-xdist>=3.3.1               # Parallel test execution
+pytest-mock>=3.11.1               # Mocking for tests
+
+# Better Windows logging
+python-json-logger>=2.0.7         # JSON logging format
+loguru>=0.7.2                     # Enhanced logging
+
+# Windows-specific monitoring
+py-cpuinfo>=9.0.0                 # CPU information detection
+GPUtil>=1.4.0; sys_platform == "win32"  # GPU utilization monitoring
+
+# Better Windows caching
+diskcache>=5.6.3                  # Disk-based caching
+joblib>=1.3.2                     # Caching for ML operations
+
+# Windows-compatible queue systems
+kombu>=5.3.2                      # Message queue abstraction
+celery>=5.3.2                     # Distributed task queue
+
+# Better Windows configuration management
+pydantic-settings>=2.0.3          # Settings management
+python-decouple>=3.8              # Environment variable management
+
+# Windows-specific security enhancements
+cryptography>=41.0.4              # Latest security fixes
+argon2-cffi>=23.1.0               # Password hashing
+
+# Better Windows async HTTP server
+hypercorn>=0.14.4                 # ASGI server with Windows support
+gunicorn>=21.2.0; sys_platform != "win32"  # WSGI server (Unix only)
+waitress>=2.1.2; sys_platform == "win32"  # Pure Python WSGI server for Windows
+
+# Windows-compatible ML visualization
+plotly>=5.17.0                    # Interactive plotting
+seaborn>=0.12.2                   # Statistical visualization
+matplotlib>=3.7.0                 # Core plotting (already in main requirements)
+
+# Better Windows text processing
+ftfy>=6.1.1                       # Text encoding fixes
+chardet>=5.2.0                    # Character encoding detection
+python-magic-bin>=0.4.14; sys_platform == "win32"  # File type detection for Windows
+
+# Windows-compatible data validation
+voluptuous>=0.13.1                # Data validation
+marshmallow>=3.20.1               # Object serialization/validation
+
+# Better Windows UUID generation
+uuid>=1.30                        # Enhanced UUID generation
+
+# Windows-compatible async utilities
+async-timeout>=4.0.3              # Async timeout handling
+asyncio-throttle>=1.0.2           # Rate limiting (already in main, ensuring compatibility)
+
+# Windows-specific development tools
+black>=23.9.1                     # Code formatting
+isort>=5.12.0                     # Import sorting
+flake8>=6.1.0                     # Code linting
+mypy>=1.6.0                       # Static type checking
+
+# Better Windows package management
+pip-tools>=7.3.0                  # Dependency management
+pipdeptree>=2.13.0                # Dependency visualization
+
+# Windows-compatible documentation generation
+mkdocs>=1.5.3                     # Documentation generator
+mkdocs-material>=9.4.5            # Material theme for MkDocs
+
+# Windows performance monitoring
+py-spy>=0.3.14; sys_platform == "win32"  # Sampling profiler
+
+# Better Windows environment management
+python-dotenv>=1.0.0              # Environment variable loading (already in main, ensuring latest)
+
+# Note: Some packages may require Microsoft Visual C++ Build Tools
+# Download from: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+# Or install Visual Studio Community with C++ development tools

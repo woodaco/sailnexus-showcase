@@ -1,0 +1,62 @@
+{
+    "currentMarketValue": 0,
+    "predictedValue6Months": 0,
+    "predictedValue1Year": 0,
+    "predictedValue3Years": 0,
+    "predictedValue5Years": 0,
+    "depreciationRate": 0.00,
+    "marketTrend": "Strongly Rising/Rising/Stable/Declining/Strongly Declining",
+    "seasonalFactors": {
+        "bestTimeToSell": "month/season",
+        "bestTimeToBuy": "month/season",
+        "seasonalPriceVariation": 0.00,
+        "peakSeason": "season description",
+        "offSeasonDiscount": 0.00
+    },
+    "demandAnalysis": {
+        "popularity": "High/Medium/Low",
+        "targetMarket": "buyer demographic",
+        "competitiveBoats": ["similar models"],
+        "marketPosition": "Premium/Mid-market/Budget",
+        "uniqueSellingPoints": ["distinctive features"]
+    },
+    "liquidityAnalysis": {
+        "timeToSellEstimate": "days/months",
+        "priceFlexibility": 0.00,
+        "marketSize": "Large/Medium/Small/Niche",
+        "liquidityScore": 75
+    },
+    "investmentRecommendation": {
+        "recommendation": "Strong Buy/Buy/Hold/Sell/Avoid",
+        "maxRecommendedPrice": 0,
+        "reasonsForRecommendation": ["key justifications"],
+        "dealKillers": ["factors that would kill the deal"],
+        "opportunityFactors": ["reasons this could be a good buy"],
+        "investmentHorizon": "Short-term/Medium-term/Long-term",
+        "riskAssessment": {
+            "overallRisk": "Low/Medium/High",
+            "marketRisk": "Low/Medium/High",
+            "liquidityRisk": "Low/Medium/High",
+            "mitigationStrategies": ["risk reduction approaches"]
+        }
+    },
+    "marketComparables": [
+        {
+            "year": 0,
+            "make": "manufacturer",
+            "model": "model name",
+            "price": 0,
+            "daysOnMarket": 0,
+            "condition": "condition",
+            "adjustedPrice": 0
+        }
+    ],
+    "economicIndicators": {
+        "interestRates": 0.00,
+        "luxurySpendingTrend": "Increasing/Stable/Decreasing",
+        "fuelPriceImpact": "Positive/Neutral/Negative",
+        "economicOutlook": "Optimistic/Stable/Pessimistic"
+    },
+    "confidence": 80,
+    "analysisDate": "2024-07-04"
+}

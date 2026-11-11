@@ -1,0 +1,188 @@
+# .dockerignore for SailNexus Svelte Frontend
+# Optimized for production builds - excludes development files and large directories
+
+# Node.js dependencies and cache
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.yarn/
+.pnp.*
+.yarn-integrity
+
+# Build outputs (will be built in container)
+build/
+dist/
+.svelte-kit/
+.output/
+
+# Development files
+.git/
+.gitignore
+.gitattributes
+.github/
+*.md
+README*
+CHANGELOG*
+LICENSE*
+docs/
+.vscode/
+.idea/
+
+# Environment files (should be passed as env vars)
+.env
+.env.*
+.env.local
+.env.development
+.env.test
+.env.production
+.env.example
+
+# Docker files (exclude dev versions from production builds)
+docker-compose.yml
+docker-compose.dev.yml
+docker-compose.override.yml
+Dockerfile
+Dockerfile.dev
+
+# IDE and editor files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+logs/
+*.log
+*.log.*
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Testing files
+tests/
+test/
+spec/
+coverage/
+.nyc_output/
+*.test.js
+*.test.ts
+*.spec.js
+*.spec.ts
+
+# Cache directories
+.cache/
+.parcel-cache/
+.nuxt/
+.next/
+.turbo/
+
+# TypeScript incremental compilation
+*.tsbuildinfo
+.tsbuildinfo
+
+# Svelte-specific
+.svelte-kit/
+package/
+static/
+src-tauri/
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Archive files
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.rar
+*.7z
+
+# Media files (if accidentally included)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.svg
+*.mp4
+*.avi
+*.mov
+
+# Configuration that should be mounted
+config/
+configurations/
+
+# Development tools
+.pre-commit-config.yaml
+.editorconfig
+.eslintrc*
+.prettierrc*
+.stylelintrc*
+tsconfig.json
+tailwind.config.js
+vite.config.ts
+svelte.config.js
+postcss.config.js
+
+# Storybook
+.storybook/
+storybook-static/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Source maps (remove in production)
+*.map
+
+# Lock files MUST be included — `npm ci` requires package-lock.json and
+# skipping it produces non-reproducible installs.
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary folders
+.tmp/
+.temp/
+
+# Local env files that should not be copied
+.env*.local
+
+# Vercel
+.vercel
+
+# Local history for editors
+.history/
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/

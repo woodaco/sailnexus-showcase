@@ -1,0 +1,1055 @@
+name: CI - Build and Test
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+env:
+  DOTNET_VERSION: '9.0.x'
+  # Solution filter excludes scraper_service.pyproj (requires VS Python Tools, unavailable on Linux)
+  SOLUTION: SailNexus.ci.slnf
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+# Cancel superseded runs on the same branch; never cancel pushes to main
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET + Frontend)
+    runs-on: ${{ github.repository == 'woodaco/SailboatNexus' && fromJSON('["self-hosted","linux","sailnexus"]') || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    # Note: We skip Integration/Database/E2E tests that require external services
+    # Those tests should be run locally or in a dedicated integration test environment
+    # Use workflow_dispatch with run_integration_tests=true to run integration tests
+
+    steps:
+      - name: Reclaim workspace ownership
+        # Container jobs (python-tests runs in python:3.11-slim as root) can
+        # leave root-owned files in the bind-mounted workspace, and the next
+        # checkout then fails with EACCES on unlink. Re-own whatever is not
+        # ours through a throwaway container, so it works for any runner user
+        # and needs no sudo.
+        run: |
+          ws="$GITHUB_WORKSPACE"
+          if [ -d "$ws" ] && [ -n "$(find "$ws" ! -user "$(id -u)" -print -quit 2>/dev/null)" ]; then
+            echo "Re-owning root-owned files in $ws"
+            docker run --rm -v "$ws:/ws" alpine:3.20 chown -R "$(id -u):$(id -g)" /ws \
+              || echo "::warning::could not re-own $ws; checkout may fail"
+          fi
+
+      # Per-job temp: the runner wipes $RUNNER_TEMP after every job. The
+      # default /tmp is a shared 63G tmpfs on this host, and each E2E run
+      # left ~3.4G of playwright-artifacts-* plus MSBuildTemp/dotnet
+      # diagnostic dirs behind until it filled (ENOSPC, 2026-09-22).
+      - name: Scope TMPDIR to the job
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        env:
+          # Self-hosted runners cannot write /usr/share/dotnet; install into the runner's tool cache.
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package-lock.json'
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Install frontend dependencies
+        run: cd frontend && npm ci
+
+      - name: Prepare SvelteKit (generate .svelte-kit/tsconfig.json)
+        run: cd frontend && npx svelte-kit sync
+
+      - name: Verify generated TypeScript enums are up to date
+        run: |
+          node scripts/generate-enum-types.js
+          if ! git diff --exit-code frontend/src/lib/types/enums.generated.ts; then
+            echo "::error::frontend/src/lib/types/enums.generated.ts is stale. Run 'node scripts/generate-enum-types.js' and commit." >&2
+            exit 1
+          fi
+
+      - name: Restore dependencies
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Build
+        run: dotnet build ${{ env.SOLUTION }} --no-restore --configuration Release
+
+      # Run all unit tests including frontend (Vitest via .NET wrapper)
+      # Excluded categories:
+      #   - Integration: Requires Python service, LocalDB, Redis
+      #   - Database: Requires LocalDB
+      #   - E2E: Requires full stack running
+      - name: Run Unit Tests
+        # SAILNEXUS_SKIP_E2E_STACK=true tells the BeforeTargets=VSTest hook
+        # in Tests/SailNexus.Tests.E2E.csproj to NOT invoke
+        # ./scripts/e2e-stack.sh up. The hook fires for every project that
+        # has E2E.csproj as part of the test scope, even when --filter
+        # excludes all E2E tests; without this env var the unit-tests step
+        # would silently bring the e2e compose stack up alongside the dev
+        # stack on the self-hosted runner.
+        env:
+          SAILNEXUS_SKIP_E2E_STACK: 'true'
+        run: |
+          dotnet test ${{ env.SOLUTION }} --no-build --configuration Release \
+            --filter "Category!=Integration&Category!=E2E" \
+            --verbosity normal \
+            --logger "trx;LogFileName=unit-test-results.trx" \
+            --results-directory ./TestResults
+        continue-on-error: false
+
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dotnet-test-results
+          path: ./TestResults/**/*.trx
+          retention-days: 7
+
+      - name: Test Report Summary
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: .NET Test Results
+          path: ./TestResults/**/*.trx
+          reporter: dotnet-trx
+          fail-on-error: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  python-tests:
+    name: Python Tests
+    runs-on: [self-hosted, linux, sailnexus]
+    # Needs the self-hosted runner and the private browser-fetch package on
+    # it (repo variable GHOST_BROWSER_PATH); skipped elsewhere, see ci-scope.
+    if: github.repository == 'woodaco/SailboatNexus' && vars.GHOST_BROWSER_PATH != ''
+    timeout-minutes: 15
+    # Run inside the same python:3.11-slim image used by the deployed
+    # scraper_service container — keeps CI and prod on the exact same
+    # interpreter and removes the dependency on the host runner having
+    # a matching Python installed (actions/setup-python does not ship a
+    # manifest for the noble-penguin host's CachyOS rolling distro).
+    container:
+      image: python:3.11-slim
+      # The stealth/fingerprint layer imports the shared `portal` package
+      # (ghost-browser). It lives on the runner host, not on PyPI, so mount
+      # it read-only and pip-install it in the deps step. The host path is
+      # the GHOST_BROWSER_PATH repository variable. This is why the job is
+      # pinned to the sailnexus self-hosted runner.
+      volumes:
+        - ${{ vars.GHOST_BROWSER_PATH }}:/opt/ghost-browser:ro
+    env:
+      PYTHON_TEST_MODE: 'true'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      # Real fix for the flaky-PyPI failure mode: persist pip's wheel
+      # cache between CI runs. First run downloads wheels once; every
+      # run after that hits the local cache and never makes a network
+      # call to files.pythonhosted.org. Path lives in the workspace
+      # (mounted into the python:3.11-slim container) so
+      # actions/cache@v4 can read/write it from outside the container.
+      PIP_CACHE_DIR: ${{ github.workspace }}/.pip-cache
+      # Defense-in-depth for first-run + cache-miss scenarios:
+      #   PIP_DEFAULT_TIMEOUT — bump per-HTTP read timeout from the
+      #     default 15s to 120s so a slow CDN response doesn't fail.
+      #   PIP_RETRIES — pip's own exponential-backoff retry count.
+      PIP_DEFAULT_TIMEOUT: '120'
+      PIP_RETRIES: '10'
+    defaults:
+      run:
+        working-directory: ./scraper_service
+
+    steps:
+      # Per-job temp: the runner wipes $RUNNER_TEMP after every job. The
+      # default /tmp is a shared 63G tmpfs on this host, and each E2E run
+      # left ~3.4G of playwright-artifacts-* plus MSBuildTemp/dotnet
+      # diagnostic dirs behind until it filled (ENOSPC, 2026-09-22).
+      - name: Scope TMPDIR to the job
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Cache pip downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.pip-cache
+          # Cache key invalidates whenever requirements.txt changes;
+          # restore-keys lets a partially-stale cache still serve any
+          # wheels whose pinned version didn't move, so a pip install
+          # against a slightly-edited requirements.txt is mostly cache
+          # hits + a few cold downloads (not a full re-pull).
+          key: ${{ runner.os }}-pip-${{ hashFiles('scraper_service/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        # Wrapper retry of last resort — caches turn most calls into
+        # zero-network ops, but the first run after a deps bump still
+        # has to pull from PyPI. Three attempts with linear backoff
+        # (15s, 30s) handles a passing CDN blip without failing the job.
+        run: |
+          for attempt in 1 2 3; do
+            echo "::group::pip install (attempt $attempt)"
+            # /opt/ghost-browser is mounted read-only and pip builds local dirs
+            # in-tree since 21.3, so build from a throwaway copy.
+            rm -rf /tmp/ghost-browser && cp -r /opt/ghost-browser /tmp/ghost-browser
+            if pip install -r requirements.txt && \
+               pip install --no-deps /tmp/ghost-browser && \
+               pip install pytest pytest-asyncio pytest-cov; then
+              echo "::endgroup::"
+              break
+            fi
+            echo "::endgroup::"
+            if [ "$attempt" = "3" ]; then
+              echo "::error::pip install failed after 3 attempts"
+              exit 1
+            fi
+            echo "pip install attempt $attempt failed, sleeping $((attempt * 15))s before retry"
+            sleep $((attempt * 15))
+          done
+
+      - name: Run Python import checks
+        run: |
+          python -c "
+          from semantic.semantic_search_recommendation_engine import SemanticSearchRecommendationEngine
+          from semantic.collaborative_filtering_engine import CollaborativeFilteringEngine
+          print('All critical imports successful')
+          "
+
+      - name: Run Python Unit Tests
+        run: |
+          python -m pytest tests/ -v \
+            --tb=short \
+            --ignore=tests/integration \
+            --junitxml=pytest-results.xml
+
+      - name: Upload Python Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: python-test-results
+          path: ./scraper_service/pytest-results.xml
+          retention-days: 7
+
+      - name: Hand workspace back to the runner user
+        # This job runs as root inside the container; leave nothing root-owned
+        # behind for the next job's checkout.
+        if: always()
+        working-directory: .
+        run: chown -R "$(stat -c %u:%g "$GITHUB_WORKSPACE/..")" "$GITHUB_WORKSPACE"
+
+  code-quality:
+    name: Code Quality Checks
+    runs-on: ${{ github.repository == 'woodaco/SailboatNexus' && fromJSON('["self-hosted","linux","sailnexus"]') || 'ubuntu-latest' }}
+    timeout-minutes: 20
+
+    steps:
+      - name: Reclaim workspace ownership
+        # Container jobs (python-tests runs in python:3.11-slim as root) can
+        # leave root-owned files in the bind-mounted workspace, and the next
+        # checkout then fails with EACCES on unlink. Re-own whatever is not
+        # ours through a throwaway container, so it works for any runner user
+        # and needs no sudo.
+        run: |
+          ws="$GITHUB_WORKSPACE"
+          if [ -d "$ws" ] && [ -n "$(find "$ws" ! -user "$(id -u)" -print -quit 2>/dev/null)" ]; then
+            echo "Re-owning root-owned files in $ws"
+            docker run --rm -v "$ws:/ws" alpine:3.20 chown -R "$(id -u):$(id -g)" /ws \
+              || echo "::warning::could not re-own $ws; checkout may fail"
+          fi
+
+      # Per-job temp: the runner wipes $RUNNER_TEMP after every job. The
+      # default /tmp is a shared 63G tmpfs on this host, and each E2E run
+      # left ~3.4G of playwright-artifacts-* plus MSBuildTemp/dotnet
+      # diagnostic dirs behind until it filled (ENOSPC, 2026-09-22).
+      - name: Scope TMPDIR to the job
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        env:
+          # Self-hosted runners cannot write /usr/share/dotnet; install into the runner's tool cache.
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Check for build warnings as errors (critical only)
+        run: |
+          dotnet build ${{ env.SOLUTION }} --no-restore --configuration Release 2>&1 | tee build-output.txt
+          # Fail only on actual errors, not warnings
+          if grep -q "error CS" build-output.txt; then
+            echo "Build errors detected!"
+            exit 1
+          fi
+          echo "Build completed successfully"
+
+  # Integration tests run on every push/PR. Test stack comes from
+  # docker-compose.test.yml (redis, qdrant, flaresolverr, python-scraper
+  # in TEST_MODE). The .NET TestWebApplicationFactory mocks most
+  # externals, but we bring up the compose stack anyway so any test that
+  # opts into real-service paths works without a CI rewrite.
+  integration-tests:
+    name: Integration Tests
+    runs-on: [self-hosted, linux, sailnexus]
+    needs: [build-and-test]
+    # Needs the self-hosted runner's docker stack; skipped elsewhere, see ci-scope.
+    if: github.repository == 'woodaco/SailboatNexus'
+    timeout-minutes: 30
+    # ORDERING OF THE STACK JOBS IS DONE WITH `needs`, NOT WITH THE
+    # CONCURRENCY GROUP. GitHub keeps at most ONE pending job per
+    # concurrency group: when integration-tests, e2e-tests and e2e-flaky
+    # all became pending in the same instant (all `needs: build-and-test`),
+    # the third to queue cancelled the first with "Canceling since a
+    # higher priority waiting request for sailnexus-stack exists" — every
+    # run since the group was introduced lost one of the three that way,
+    # and it was usually the required Integration job. So the three now
+    # form a chain (integration -> e2e -> e2e-flaky) and are never pending
+    # together. The group is kept as a belt for cross-RUN overlap (two
+    # pushes in flight), where at most one job per run is ever waiting.
+    # Static group string — `runner.name` is NOT available in the
+    # concurrency context. cancel-in-progress=false because aborting a
+    # stack mid-test corrupts shared state; scripts/_stack-lock.sh handles
+    # in-process waiting if GitHub's queue lets anything slip through.
+    concurrency:
+      group: sailnexus-stack
+      cancel-in-progress: false
+
+    steps:
+      - name: Reclaim workspace ownership
+        # Container jobs (python-tests runs in python:3.11-slim as root) can
+        # leave root-owned files in the bind-mounted workspace, and the next
+        # checkout then fails with EACCES on unlink. Re-own whatever is not
+        # ours through a throwaway container, so it works for any runner user
+        # and needs no sudo.
+        run: |
+          ws="$GITHUB_WORKSPACE"
+          if [ -d "$ws" ] && [ -n "$(find "$ws" ! -user "$(id -u)" -print -quit 2>/dev/null)" ]; then
+            echo "Re-owning root-owned files in $ws"
+            docker run --rm -v "$ws:/ws" alpine:3.20 chown -R "$(id -u):$(id -g)" /ws \
+              || echo "::warning::could not re-own $ws; checkout may fail"
+          fi
+
+      # Per-job temp: the runner wipes $RUNNER_TEMP after every job. The
+      # default /tmp is a shared 63G tmpfs on this host, and each E2E run
+      # left ~3.4G of playwright-artifacts-* plus MSBuildTemp/dotnet
+      # diagnostic dirs behind until it filled (ENOSPC, 2026-09-22).
+      - name: Scope TMPDIR to the job
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        env:
+          # Self-hosted runners cannot write /usr/share/dotnet; install into the runner's tool cache.
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Start test services (docker compose)
+        # Single source of truth for the test stack lifecycle. The
+        # wrapper sets project name `sailnexus-test`, ensures the
+        # external `sailnexus-llm` network exists, and never passes
+        # --remove-orphans (which would collapse any dev-stack
+        # containers into this project).
+        run: ./scripts/test-stack.sh up
+
+      - name: Restore .NET dependencies
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Build (Release)
+        run: dotnet build ${{ env.SOLUTION }} --no-restore --configuration Release
+
+      - name: Run Integration Tests
+        env:
+          ASPNETCORE_ENVIRONMENT: Testing
+          # Test compose publishes python on the shifted host port
+          # 8002 so it can coexist with a running dev stack on the
+          # same machine (CI runner doubles as the user's dev box).
+          PythonScraperService__BaseUrl: http://localhost:8002
+          PythonScraperService__ApiKey: test-api-key-for-integration-tests
+          # Suppress the E2E csproj's BeforeTargets=VSTest hook — the
+          # integration filter excludes E2E tests but the hook fires for
+          # every project under the .slnf regardless.
+          SAILNEXUS_SKIP_E2E_STACK: 'true'
+        run: |
+          dotnet test ${{ env.SOLUTION }} --no-build --configuration Release \
+            --filter "Category=Integration" \
+            --verbosity normal \
+            --logger "trx;LogFileName=integration-test-results.trx" \
+            --results-directory ./TestResults/Integration
+
+      - name: Upload Integration Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-test-results
+          path: ./TestResults/Integration/**/*.trx
+          retention-days: 7
+
+      - name: Integration Test Report
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: Integration Test Results
+          path: ./TestResults/Integration/**/*.trx
+          reporter: dotnet-trx
+          fail-on-error: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tear down test services
+        if: always()
+        run: ./scripts/test-stack.sh down || true
+
+  # Full BDD/Playwright E2E suite against a production-like Docker
+  # stack (real SQL Server, real Redis, real Qdrant, real
+  # FlareSolverr, real python-scraper, real prod-image backend with
+  # the SvelteKit frontend baked in). Headless Firefox.
+  #
+  # Stack lifecycle owned by scripts/e2e-stack.sh — wraps
+  # docker-compose.e2e.yml under project name `sailnexus-e2e` so it
+  # never collides with the dev stack (`sailnexus`) or the integration
+  # test stack (`sailnexus-test`). All three stacks coexist on the
+  # same machine via shifted host ports.
+  #
+  # The E2E test process opts into external-stack mode via
+  # `E2E_USE_EXTERNAL_STACK=1` + `E2E_BASE_URL`; the fixture skips its
+  # in-process backend bootstrap and points Playwright at the running
+  # backend container instead. Per-scenario reset goes through the
+  # backend's `/api/admin/test-fixtures/reset` endpoint (gated by
+  # `Testing` env + `TestFixtures:Enabled` + X-API-Key).
+  e2e-tests:
+    name: E2E Tests
+    runs-on: [self-hosted, linux, sailnexus]
+    # Chained after integration-tests so the two are never pending in the
+    # concurrency group at once (see integration-tests). `always()` plus
+    # the explicit build check: an integration FAILURE must not skip E2E
+    # (both results are wanted), but a build failure still must.
+    needs: [build-and-test, integration-tests]
+    if: always() && github.repository == 'woodaco/SailboatNexus' && needs.build-and-test.result == 'success'
+    # 522 scenarios with gate-serialized DB reset per scenario (~24s each)
+    # plus Playwright nav exceeds 180min even with 6-thread xUnit
+    # parallelism — the reset gate is the bottleneck. Bumped to 300min
+    # while we land the per-feature reset-batching optimization.
+    timeout-minutes: 300
+    # Same concurrency group as integration-tests + e2e-flaky so only
+    # one job brings up a stack on this self-hosted runner at a time.
+    # See scripts/_stack-lock.sh for the in-process wait-poll that
+    # catches anything GitHub's queue lets slip through.
+    concurrency:
+      group: sailnexus-stack
+      cancel-in-progress: false
+
+    steps:
+      - name: Reclaim workspace ownership
+        # Container jobs (python-tests runs in python:3.11-slim as root) can
+        # leave root-owned files in the bind-mounted workspace, and the next
+        # checkout then fails with EACCES on unlink. Re-own whatever is not
+        # ours through a throwaway container, so it works for any runner user
+        # and needs no sudo.
+        run: |
+          ws="$GITHUB_WORKSPACE"
+          if [ -d "$ws" ] && [ -n "$(find "$ws" ! -user "$(id -u)" -print -quit 2>/dev/null)" ]; then
+            echo "Re-owning root-owned files in $ws"
+            docker run --rm -v "$ws:/ws" alpine:3.20 chown -R "$(id -u):$(id -g)" /ws \
+              || echo "::warning::could not re-own $ws; checkout may fail"
+          fi
+
+      # Per-job temp: the runner wipes $RUNNER_TEMP after every job. The
+      # default /tmp is a shared 63G tmpfs on this host, and each E2E run
+      # left ~3.4G of playwright-artifacts-* plus MSBuildTemp/dotnet
+      # diagnostic dirs behind until it filled (ENOSPC, 2026-09-22).
+      - name: Scope TMPDIR to the job
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        env:
+          # Self-hosted runners cannot write /usr/share/dotnet; install into the runner's tool cache.
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package-lock.json'
+
+      - name: Install frontend dependencies
+        run: cd frontend && npm ci
+
+      # docker-compose.e2e.yml bind-mounts the host's ./frontend/build over
+      # the image's baked-in wwwroot/dist so local frontend edits are live
+      # without an image rebuild. Docker creates that directory EMPTY when
+      # it does not exist on the host, which hides the baked-in build:
+      # every page then 404s on app.html (the SPA shell) and Firefox aborts
+      # the navigation with a bare "<unknown error>". The build must exist
+      # on the runner before any stack comes up; e2e-stack.sh refuses to
+      # start without it.
+      - name: Build frontend (bind-mounted into the E2E backend)
+        run: cd frontend && npm run build
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-firefox-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-firefox-
+
+      - name: Restore .NET dependencies
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Build (Release)
+        run: dotnet build ${{ env.SOLUTION }} --no-restore --configuration Release
+
+      - name: Install portable pwsh
+        # Microsoft.Playwright NuGet ships only a .ps1 launcher
+        # (`playwright.ps1`) — invoking the DLL directly with `dotnet`
+        # fails because the assembly is a library (no
+        # runtimeconfig.json). Rather than burden the self-hosted
+        # runner with an apt/snap install of PowerShell (one-time
+        # admin op, easy to forget), the workflow downloads a
+        # portable Linux x64 pwsh tarball into the workspace each run.
+        # ~80 MB; the cache step below persists it across runs.
+        #
+        # Note: the upstream tarball's `pwsh` binary should have the
+        # executable bit set, but we observed cases on this runner
+        # where it didn't survive `tar -xz` (likely a tar version
+        # quirk). Explicit chmod after extract is cheap insurance.
+        run: |
+          set -euo pipefail
+          PWSH_VERSION=7.4.6
+          PWSH_DIR="$RUNNER_TEMP/pwsh"
+          if [ ! -x "$PWSH_DIR/pwsh" ]; then
+            mkdir -p "$PWSH_DIR"
+            curl -fsSL --retry 5 \
+              "https://github.com/PowerShell/PowerShell/releases/download/v${PWSH_VERSION}/powershell-${PWSH_VERSION}-linux-x64.tar.gz" \
+              | tar -xz -C "$PWSH_DIR"
+            chmod +x "$PWSH_DIR/pwsh"
+          fi
+          echo "$PWSH_DIR" >> "$GITHUB_PATH"
+          "$PWSH_DIR/pwsh" --version
+
+      - name: Install Playwright Firefox
+        # Standard Playwright .NET install path now that pwsh is on
+        # PATH. Downloads Firefox to ~/.cache/ms-playwright (cached
+        # above by the actions/cache@v4 step keyed on the csproj
+        # hash).
+        run: |
+          pwsh Tests/bin/E2E/Release/net9.0/playwright.ps1 install firefox
+
+      - name: Install Playwright system deps
+        # System libraries Firefox needs (libgconf, libatomic, …).
+        # Idempotent — apt-installed once and cached at the runner
+        # level. `|| true` because install-deps may already be present
+        # and the upstream script's apt-get update can fail under
+        # concurrent runs sharing the same dpkg lock.
+        run: |
+          sudo -n pwsh Tests/bin/E2E/Release/net9.0/playwright.ps1 install-deps firefox || true
+
+      - name: Run E2E Tests (sharded)
+        env:
+          CI: 'true'
+          E2E_HEADLESS: 'true'
+          E2E_BROWSER: firefox
+          # Managed LLM stays OFF for every E2E run, PR and main alike —
+          # the same default docker-compose.e2e.yml ships with
+          # (`ManagedLlm__Enabled=${MANAGED_LLM_ENABLED:-false}`).
+          #
+          # Push-to-main used to force it on, and on this runner that
+          # never produced a working LLM — it only produced load:
+          #   * dev-data/models is gitignored, so actions/checkout's clean
+          #     empties it every run. E2ELlmBootstrapHostedService then
+          #     fails ("required GGUF model files are missing") before it
+          #     reaps the seeded qwen-text / nomic-embed rows, and
+          #     ManagedLlmAutoStartHostedService re-downloads ~6.5 GB of
+          #     GGUFs per shard, both shards into the SAME host directory
+          #     ("being used by another process").
+          #   * Managed containers are named sailnexus-llama-<id>-<name>
+          #     and publish a fixed host port; both shards' DBs give
+          #     qwen-text id 1, so each shard's StartAsync force-removed
+          #     the other's container mid-readiness-wait. Neither ever
+          #     passed the 90 s check: ~20-27 re-creates per shard per run.
+          #   * qwen-text is seeded as a CUDA instance (131072 ctx, all
+          #     layers offloaded) and this runner's dockerd has the nvidia
+          #     runtime, so every re-create grabbed the workstation 4080
+          #     behind gpu-broker's back.
+          # No enabled scenario needs a live model: the ones that do are
+          # @ignore'd with "the E2E stack runs with no LLM backend", and
+          # the full suite already passed with the managed LLM never once
+          # healthy. e2e-shard.sh refuses MANAGED_LLM_ENABLED=true with
+          # more than one shard, and e2e-stack.sh refuses it without the
+          # GGUFs on disk, so this cannot silently regress.
+          MANAGED_LLM_ENABLED: 'false'
+          # GITHUB_EVENT_NAME is set automatically; surfacing it here so
+          # the orchestrator's profile auto-detect (PR → 4 shards, main
+          # → 2 shards, see scripts/e2e-shards.json) works without an
+          # explicit --profile flag.
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          # Surface the browser process's stderr (launch args, sandbox
+          # and shared-library complaints, content-process crashes) in
+          # each shard's orchestrator.log. Playwright's "<unknown error>"
+          # on navigation carries no detail of its own; this is the
+          # detail. pw:browser only — pw:protocol is megabytes per shard.
+          DEBUG: pw:browser
+        run: |
+          # Phase 1 (commit 29312a2e) introduced an event-aware filter:
+          # PR runs @p0 only, main runs the full suite (minus @flaky).
+          # Phase 2 adds sharding on top: each shard runs a slice of that
+          # filter against its own compose stack (sailnexus-e2e-1, -2, ...)
+          # in parallel. The orchestrator (scripts/e2e-shard.sh) handles
+          # stack-up, per-shard dotnet test invocation, TRX collection
+          # under ./TestResults/E2E/shard-N/, and teardown.
+          #
+          # T-0312 quarantine — scenarios known to be stochastically flaky
+          # under the serialized full-suite load (see docs/MEMORY:
+          # project_e2e_full_suite_pollution) are tagged `@flaky`. Both
+          # the PR and main filter-bases exclude them; the separate
+          # `e2e-flaky` job below runs them with continue-on-error: true.
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            FILTER_BASE="Category=e2e&Category=p0&Category!=flaky"
+          else
+            FILTER_BASE="Category=e2e&Category!=flaky"
+          fi
+          ./scripts/e2e-shard.sh test --filter-base "$FILTER_BASE"
+
+          # Defense in depth: refuse to greenlight the job if zero tests
+          # ran across ALL shards. Without this, a future filter typo /
+          # Reqnroll-tag rename / build artefact issue could silently
+          # empty the TRX set and keep the job green.
+          TRX_TOTAL=0
+          while IFS= read -r trx; do
+            n=$(grep -oE 'total="[0-9]+"' "$trx" | head -1 | grep -oE '[0-9]+' || echo 0)
+            TRX_TOTAL=$((TRX_TOTAL + ${n:-0}))
+          done < <(find ./TestResults/E2E -name "*.trx" 2>/dev/null)
+          if [ "$TRX_TOTAL" -le 0 ]; then
+            echo "::error::E2E suite reported zero tests run across all shards — filter mismatch or empty discovery."
+            exit 1
+          fi
+          echo "E2E suite executed $TRX_TOTAL test(s) across all shards — passing through to test reporter."
+
+      - name: Capture compose logs
+        if: always()
+        run: |
+          # Fallback compose-log capture in case e2e-shard.sh failed
+          # before its per-shard teardown wrote ./TestResults/E2E/shard-N/
+          # compose.log. Iterate every sailnexus-e2e-* compose project
+          # still around (parallel shards each run as their own
+          # project). On success there's usually nothing to capture
+          # because the orchestrator already tore everything down.
+          mkdir -p ./TestResults/E2E
+          for proj in $(docker ps -a --format '{{.Label "com.docker.compose.project"}}' \
+                        | sort -u | grep -E '^sailnexus-e2e(-[0-9]+)?$' || true); do
+            shard="${proj##sailnexus-e2e-}"
+            [ "$shard" = "sailnexus-e2e" ] && shard="1"
+            mkdir -p "./TestResults/E2E/shard-${shard}"
+            out="./TestResults/E2E/shard-${shard}/compose.fallback.log"
+            docker compose -p "$proj" -f docker-compose.e2e.yml logs --no-color \
+              > "$out" 2>&1 || true
+          done
+
+      - name: Generate E2E summary
+        if: always()
+        # Parse the TRX into a Markdown summary that lands on the GitHub
+        # Actions run page (under "Summary" → "E2E Tests"). Lets you
+        # eyeball pass/fail counts + slowest scenarios without
+        # downloading the .trx artifact. Fails open — a broken summary
+        # never fails the job.
+        run: |
+          python3 <<'PY' || true
+          import os, glob, re
+          import xml.etree.ElementTree as ET
+
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          trx_files = glob.glob('./TestResults/E2E/**/*.trx', recursive=True)
+          if not trx_files or not summary:
+              print('no trx or summary path; skipping')
+              raise SystemExit(0)
+
+          ns = {'trx': 'http://microsoft.com/schemas/VisualStudio/TeamTest/2010'}
+          total = passed = failed = skipped = 0
+          slowest = []  # (duration_ms, name)
+          fails = []    # (name, message)
+          for trx in trx_files:
+              try:
+                  root = ET.parse(trx).getroot()
+              except Exception as exc:
+                  print(f'parse failed for {trx}: {exc}')
+                  continue
+              for r in root.findall('.//trx:UnitTestResult', ns):
+                  total += 1
+                  outcome = r.attrib.get('outcome', '')
+                  if outcome == 'Passed': passed += 1
+                  elif outcome == 'Failed': failed += 1
+                  else: skipped += 1
+                  name = r.attrib.get('testName', '?')
+                  dur = r.attrib.get('duration', '00:00:00')
+                  m = re.match(r'(\d+):(\d+):([\d.]+)', dur)
+                  if m:
+                      h, mn, s = m.groups()
+                      ms = int((int(h)*3600 + int(mn)*60 + float(s)) * 1000)
+                      slowest.append((ms, name))
+                  if outcome == 'Failed':
+                      msg_el = r.find('.//trx:Message', ns)
+                      msg = (msg_el.text or '').strip() if msg_el is not None else ''
+                      fails.append((name, msg[:240]))
+
+          slowest.sort(reverse=True)
+          with open(summary, 'a') as f:
+              f.write(f'# E2E Test Results\n\n')
+              f.write(f'- Total: **{total}**\n')
+              f.write(f'- Passed: **{passed}**\n')
+              f.write(f'- Failed: **{failed}**\n')
+              f.write(f'- Skipped: **{skipped}**\n\n')
+              if fails:
+                  f.write(f'## Failures ({len(fails)})\n\n')
+                  for name, msg in fails[:30]:
+                      f.write(f'- `{name}` — {msg}\n')
+                  if len(fails) > 30:
+                      f.write(f'\n_…and {len(fails) - 30} more (see TRX artifact)_\n')
+                  f.write('\n')
+              if slowest:
+                  f.write('## Slowest 10 scenarios\n\n')
+                  for ms, name in slowest[:10]:
+                      f.write(f'- {ms:>6} ms — `{name}`\n')
+          PY
+
+      - name: Upload E2E artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-test-results
+          path: |
+            ./TestResults/E2E/**/*.trx
+            ./TestResults/E2E/**/*.png
+            ./TestResults/E2E/**/*.zip
+            # Per-shard orchestrator.log (dotnet test console + the
+            # browser's own stderr, see DEBUG below) and compose.log —
+            # the only place a Firefox content-process crash or a
+            # missing shared library shows up when every scenario dies
+            # at its first navigation with Playwright's "<unknown error>".
+            ./TestResults/E2E/**/*.log
+            ./TestResults/E2E/compose.log
+          retention-days: 14
+
+      - name: E2E Test Report
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: E2E Test Results
+          path: ./TestResults/E2E/**/*.trx
+          reporter: dotnet-trx
+          fail-on-error: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tear down E2E stacks (fallback)
+        if: always()
+        run: |
+          # Fallback teardown in case e2e-shard.sh was killed mid-run
+          # before its per-shard teardown loop finished. Iterates every
+          # `sailnexus-e2e-*` compose project still alive and tears it
+          # down. Idempotent — projects already gone are no-ops.
+          for proj in $(docker ps -a --format '{{.Label "com.docker.compose.project"}}' \
+                        | sort -u | grep -E '^sailnexus-e2e(-[0-9]+)?$' || true); do
+            shard="${proj##sailnexus-e2e-}"
+            [ "$shard" = "sailnexus-e2e" ] && shard="1"
+            echo ">> tearing down stale shard ${shard} (${proj})"
+            SHARD_ID="$shard" ./scripts/e2e-stack.sh down || true
+          done
+
+  # T-0312: quarantined-flake job. Runs the scenarios tagged `@flaky`
+  # in their .feature files. These are tests that pass cleanly in
+  # isolation but exhibit stochastic failures under sustained
+  # full-suite load (see docs/MEMORY: project_e2e_full_suite_pollution).
+  # The root cause is structural — full-suite contention against a
+  # single shared e2e backend container — and is being tracked
+  # separately. Until that lands, this job:
+  #
+  #   - runs on the same triggers as the required e2e-tests job so
+  #     we still see per-PR signal,
+  #   - uses `continue-on-error: true` so a stochastic failure here
+  #     never blocks a merge,
+  #   - is NOT a dependency of `ci-complete`, so a red run here does
+  #     not affect the deployment gate.
+  #
+  # If a quarantined scenario becomes consistently green over several
+  # runs, drop its `@flaky` tag in the .feature file and it will
+  # rejoin the required suite automatically.
+  e2e-flaky:
+    name: E2E Tests (quarantined / non-blocking)
+    runs-on: [self-hosted, linux, sailnexus]
+    # Last in the stack chain (see integration-tests); runs whatever the
+    # required E2E job did, as long as the build itself was green.
+    needs: [build-and-test, e2e-tests]
+    if: always() && github.repository == 'woodaco/SailboatNexus' && needs.build-and-test.result == 'success'
+    timeout-minutes: 60
+    continue-on-error: true
+    # Same concurrency group as integration-tests + e2e-tests — only one
+    # job per runner brings up a stack at a time.
+    concurrency:
+      group: sailnexus-stack
+      cancel-in-progress: false
+
+    steps:
+      - name: Reclaim workspace ownership
+        # Container jobs (python-tests runs in python:3.11-slim as root) can
+        # leave root-owned files in the bind-mounted workspace, and the next
+        # checkout then fails with EACCES on unlink. Re-own whatever is not
+        # ours through a throwaway container, so it works for any runner user
+        # and needs no sudo.
+        run: |
+          ws="$GITHUB_WORKSPACE"
+          if [ -d "$ws" ] && [ -n "$(find "$ws" ! -user "$(id -u)" -print -quit 2>/dev/null)" ]; then
+            echo "Re-owning root-owned files in $ws"
+            docker run --rm -v "$ws:/ws" alpine:3.20 chown -R "$(id -u):$(id -g)" /ws \
+              || echo "::warning::could not re-own $ws; checkout may fail"
+          fi
+
+      # Per-job temp: the runner wipes $RUNNER_TEMP after every job. The
+      # default /tmp is a shared 63G tmpfs on this host, and each E2E run
+      # left ~3.4G of playwright-artifacts-* plus MSBuildTemp/dotnet
+      # diagnostic dirs behind until it filled (ENOSPC, 2026-09-22).
+      - name: Scope TMPDIR to the job
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        env:
+          # Self-hosted runners cannot write /usr/share/dotnet; install into the runner's tool cache.
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package-lock.json'
+
+      - name: Install frontend dependencies
+        run: cd frontend && npm ci
+
+      # docker-compose.e2e.yml bind-mounts the host's ./frontend/build over
+      # the image's baked-in wwwroot/dist so local frontend edits are live
+      # without an image rebuild. Docker creates that directory EMPTY when
+      # it does not exist on the host, which hides the baked-in build:
+      # every page then 404s on app.html (the SPA shell) and Firefox aborts
+      # the navigation with a bare "<unknown error>". The build must exist
+      # on the runner before any stack comes up; e2e-stack.sh refuses to
+      # start without it.
+      - name: Build frontend (bind-mounted into the E2E backend)
+        run: cd frontend && npm run build
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-firefox-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-firefox-
+
+      - name: Restore .NET dependencies
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Build (Release)
+        run: dotnet build ${{ env.SOLUTION }} --no-restore --configuration Release
+
+      - name: Install portable pwsh
+        run: |
+          set -euo pipefail
+          PWSH_VERSION=7.4.6
+          PWSH_DIR="$RUNNER_TEMP/pwsh"
+          if [ ! -x "$PWSH_DIR/pwsh" ]; then
+            mkdir -p "$PWSH_DIR"
+            curl -fsSL --retry 5 \
+              "https://github.com/PowerShell/PowerShell/releases/download/v${PWSH_VERSION}/powershell-${PWSH_VERSION}-linux-x64.tar.gz" \
+              | tar -xz -C "$PWSH_DIR"
+            chmod +x "$PWSH_DIR/pwsh"
+          fi
+          echo "$PWSH_DIR" >> "$GITHUB_PATH"
+          "$PWSH_DIR/pwsh" --version
+
+      - name: Install Playwright Firefox
+        run: |
+          pwsh Tests/bin/E2E/Release/net9.0/playwright.ps1 install firefox
+
+      - name: Install Playwright system deps
+        run: |
+          sudo -n pwsh Tests/bin/E2E/Release/net9.0/playwright.ps1 install-deps firefox || true
+
+      - name: Bring up E2E stack
+        run: ./scripts/e2e-stack.sh up
+
+      - name: Run quarantined E2E Tests
+        env:
+          ASPNETCORE_ENVIRONMENT: Testing
+          CI: 'true'
+          E2E_USE_EXTERNAL_STACK: '1'
+          E2E_BASE_URL: http://localhost:7108
+          E2E_FRONTEND_URL: http://localhost:7108
+          E2E_BACKEND_URL: http://localhost:7108
+          E2E_HEADLESS: 'true'
+          E2E_BROWSER: firefox
+          E2E_ARTIFACTS_PATH: ./TestResults/E2E-flaky
+          PythonScraperService__ApiKey: test-api-key-for-e2e
+        run: |
+          # Only the @flaky-tagged subset. Filter is intentionally
+          # lower-case (Reqnroll preserves Gherkin tag case verbatim
+          # and vstest matches case-sensitively on this runner).
+          #
+          # Same virtual display as scripts/e2e-shard.sh: the runner
+          # service has no DISPLAY and headless Firefox's software
+          # compositor fails to map its framebuffer without one.
+          launcher=()
+          if [ -z "${DISPLAY:-}" ] && command -v xvfb-run >/dev/null 2>&1; then
+            launcher=(xvfb-run -a --server-args="-screen 0 1920x1080x24 -nolisten tcp")
+          fi
+          "${launcher[@]}" dotnet test Tests/SailNexus.Tests.E2E.csproj --no-build --configuration Release \
+            --filter "Category=e2e&Category=flaky" \
+            --verbosity normal \
+            --logger "trx;LogFileName=e2e-flaky-results.trx" \
+            --results-directory ./TestResults/E2E-flaky || true
+
+      - name: Capture compose logs
+        if: always()
+        run: |
+          # e2e-flaky runs serially against shard 1 (no sharding for the
+          # quarantined subset). The project name is `sailnexus-e2e-1`
+          # because e2e-stack.sh now suffixes by SHARD_ID (default 1).
+          mkdir -p ./TestResults/E2E-flaky
+          docker compose -p sailnexus-e2e-1 -f docker-compose.e2e.yml logs --no-color \
+            > ./TestResults/E2E-flaky/compose.log 2>&1 || true
+
+      - name: Upload quarantined E2E artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-flaky-results
+          path: |
+            ./TestResults/E2E-flaky/**/*.trx
+            ./TestResults/E2E-flaky/**/*.png
+            ./TestResults/E2E-flaky/**/*.zip
+            ./TestResults/E2E-flaky/compose.log
+          retention-days: 14
+
+      - name: Tear down E2E stack
+        if: always()
+        run: ./scripts/e2e-stack.sh down || true
+
+  # Gate for deployment - all tests must pass
+  # NOTE: e2e-flaky is intentionally NOT in `needs` — it's a
+  # non-blocking signal job (continue-on-error). See T-0312.
+  # Explains, on the run summary, which jobs were skipped and why.
+  ci-scope:
+    name: CI scope
+    runs-on: ubuntu-latest
+    if: github.repository != 'woodaco/SailboatNexus' || vars.GHOST_BROWSER_PATH == ''
+    steps:
+      - name: Report skipped jobs
+        run: |
+          if [ "${{ github.repository }}" != "woodaco/SailboatNexus" ]; then
+            msg="Python, integration and E2E jobs are skipped: they need the project's self-hosted runner (full SQL Server/Redis/Qdrant/browser stack and a private browser-fetch package). Build, unit tests and code quality run here on GitHub-hosted runners."
+          else
+            msg="Python tests are skipped: set the repository variable GHOST_BROWSER_PATH to the browser-fetch package checkout on the runner host."
+          fi
+          echo "::notice title=CI scope::$msg"
+          echo "### CI scope" >> "$GITHUB_STEP_SUMMARY"
+          echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+
+  ci-complete:
+    name: CI Complete
+    runs-on: ${{ github.repository == 'woodaco/SailboatNexus' && fromJSON('["self-hosted","linux","sailnexus"]') || 'ubuntu-latest' }}
+    needs: [build-and-test, python-tests, code-quality, integration-tests, e2e-tests]
+    if: always()
+
+    steps:
+      - name: Check CI Status
+        run: |
+          if [ "${{ needs.build-and-test.result }}" != "success" ]; then
+            echo ".NET build and tests failed!"
+            exit 1
+          fi
+          private=${{ github.repository == 'woodaco/SailboatNexus' }}
+          check() {  # name result
+            if [ "$2" = "success" ]; then return 0; fi
+            if [ "$private" != "true" ] && [ "$2" = "skipped" ]; then
+              echo "$1: skipped (needs the self-hosted runner; see the CI scope job)"; return 0
+            fi
+            echo "$1: $2"; exit 1
+          }
+          if [ "$private" = "true" ] && [ "${{ needs.python-tests.result }}" = "skipped" ]; then
+            echo "Python tests were skipped: set the GHOST_BROWSER_PATH repository variable"
+            exit 1
+          fi
+          check "Python tests" "${{ needs.python-tests.result }}"
+          if [ "${{ needs.code-quality.result }}" != "success" ]; then
+            echo "Code quality checks failed!"
+            exit 1
+          fi
+          check "Integration tests" "${{ needs.integration-tests.result }}"
+          check "E2E tests" "${{ needs.e2e-tests.result }}"
+          echo "CI pipeline completed successfully!"

@@ -1,0 +1,144 @@
+{
+    "authenticityScore": 85,
+    "overallAssessment": "Highly Authentic/Likely Authentic/Questionable/Suspicious/Likely Fraudulent",
+    "redFlags": {
+        "priceRedFlags": [
+            {
+                "flagType": "price concern type",
+                "description": "specific issue",
+                "severity": "Low/Medium/High/Critical",
+                "marketComparison": 0.00,
+                "reasoning": "why this is concerning"
+            }
+        ],
+        "descriptionRedFlags": [
+            {
+                "flagType": "description issue",
+                "description": "specific problem",
+                "severity": "Low/Medium/High/Critical",
+                "inconsistencies": ["specific contradictions"],
+                "languageAnalysis": {
+                    "professionalismLevel": "High/Medium/Low",
+                    "technicalAccuracy": "Accurate/Questionable/Inaccurate",
+                    "copyPasteIndicators": ["signs of copying"],
+                    "terminologyAccuracy": "Correct/Mixed/Incorrect"
+                }
+            }
+        ],
+        "brokerRedFlags": [
+            {
+                "flagType": "broker concern",
+                "description": "specific issue",
+                "severity": "Low/Medium/High/Critical",
+                "credibilityIssues": ["verification problems"],
+                "licenseStatus": "Valid/Unknown/Expired/Unlicensed"
+            }
+        ],
+        "locationRedFlags": [
+            {
+                "flagType": "location issue",
+                "description": "geographic concern",
+                "severity": "Low/Medium/High/Critical",
+                "geographicInconsistencies": ["location problems"]
+            }
+        ],
+        "contactRedFlags": [
+            {
+                "flagType": "communication issue",
+                "description": "contact concern",
+                "severity": "Low/Medium/High/Critical",
+                "verificationChallenges": ["contact verification issues"]
+            }
+        ]
+    },
+    "authenticity": {
+        "priceReasonableness": 85,
+        "descriptionQuality": 90,
+        "brokerCredibility": 80,
+        "detailConsistency": 85,
+        "professionalPresentation": 90,
+        "marketAlignment": 80,
+        "photoAuthenticity": 85,
+        "contactVerifiability": 75
+    },
+    "riskLevel": "Very Low/Low/Medium/High/Very High",
+    "recommendations": {
+        "verificationSteps": [
+            {
+                "step": "verification action",
+                "purpose": "why needed",
+                "method": "how to verify",
+                "priority": "Critical/High/Medium/Low",
+                "estimatedCost": 0,
+                "expectedOutcome": "what this will reveal"
+            }
+        ],
+        "questionsToAsk": [
+            {
+                "question": "specific question",
+                "purpose": "what it tests",
+                "redFlagResponses": ["concerning answers"],
+                "followUpQuestions": ["additional probes"]
+            }
+        ],
+        "documentsToRequest": [
+            {
+                "document": "specific document",
+                "purpose": "verification goal",
+                "verificationMethod": "how to verify",
+                "urgency": "High/Medium/Low"
+            }
+        ],
+        "warningSignsToWatch": [
+            {
+                "warningSign": "behavioral indicator",
+                "significance": "what it means",
+                "actionRequired": "recommended response",
+                "riskLevel": "Low/Medium/High"
+            }
+        ],
+        "decisionFramework": {
+            "goNoGoThresholds": {
+                "minimumAuthenticityScore": 70,
+                "maximumRiskLevel": "Medium",
+                "dealBreakers": ["absolute disqualifiers"]
+            }
+        }
+    },
+    "fraudIndicators": [
+        {
+            "type": "fraud category",
+            "description": "specific indicator",
+            "severity": "Low/Medium/High/Critical",
+            "confidence": 90,
+            "evidence": ["supporting evidence"],
+            "preventionMeasures": ["how to protect yourself"]
+        }
+    ],
+    "verificationResults": {
+        "completedVerifications": [
+            {
+                "verificationType": "verification method",
+                "result": "Passed/Failed/Inconclusive",
+                "confidence": 85,
+                "details": "verification details"
+            }
+        ],
+        "pendingVerifications": [
+            {
+                "verificationType": "verification needed",
+                "reason": "why pending",
+                "expectedCompletion": "timeframe"
+            }
+        ],
+        "overallVerificationScore": 80
+    },
+    "marketContextAnalysis": {
+        "marketNorms": ["normal practices in this market"],
+        "typicalPractices": ["standard broker behaviors"],
+        "regionalConsiderations": ["location-specific factors"],
+        "marketConditions": "current market state"
+    },
+    "confidence": 85,
+    "analysisDate": "2024-07-04"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "{{id}}",
+  "object": "checkout.session",
+  "cancel_url": "{{cancel_url}}",
+  "created": {{created}},
+  "customer": "{{customer}}",
+  "expires_at": {{expires_at}},
+  "livemode": false,
+  "mode": "subscription",
+  "payment_status": "{{payment_status}}",
+  "status": "{{status}}",
+  "subscription": {{subscription}},
+  "success_url": "{{success_url}}",
+  "url": "{{url}}",
+  "metadata": {{metadata}}
+}

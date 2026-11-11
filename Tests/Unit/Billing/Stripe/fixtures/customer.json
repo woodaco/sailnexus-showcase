@@ -1,0 +1,12 @@
+{
+  "id": "{{id}}",
+  "object": "customer",
+  "created": {{created}},
+  "email": "{{email}}",
+  "name": "{{name}}",
+  "livemode": false,
+  "currency": null,
+  "delinquent": false,
+  "invoice_settings": { "custom_fields": null, "default_payment_method": null, "footer": null },
+  "metadata": {{metadata}}
+}

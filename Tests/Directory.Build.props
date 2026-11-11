@@ -1,0 +1,15 @@
+<Project>
+  <!-- Separate output directories for each test project to avoid collisions -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'SailNexus.Tests.Unit'">
+    <BaseIntermediateOutputPath>obj\Unit\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\Unit\</BaseOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'SailNexus.Tests.E2E'">
+    <BaseIntermediateOutputPath>obj\E2E\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\E2E\</BaseOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'SailNexus.Tests.Frontend'">
+    <BaseIntermediateOutputPath>obj\Frontend\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\Frontend\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,47 @@
+# gitleaks config for SailNexus.
+#
+# Used by the pre-commit hook, the working-tree sweep and the showcase snapshot
+# scan (all `--no-git`). Detection is the full default ruleset; the allowlist
+# below is deliberately narrow.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Untracked build output, plus test fixtures whose secrets are obviously fake"
+paths = [
+  # Untracked, generated or vendored trees. They exist only in a working copy
+  # (gitignored, never exported) and make a working-tree sweep slow and noisy.
+  '''(^|/)dev-data/''',
+  '''(^|/)bin/''',
+  '''(^|/)obj/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)\.vs/''',
+  '''(^|/)\.autonomy/''',
+  '''(^|/)__pycache__/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)venv/''',
+  '''(^|/)wwwroot/dist/''',
+  '''(^|/)wwwroot/lib/''',
+  '''(^|/)logs/''',
+  '''(^|/)TestResults/''',
+  '''(^|/)frontend/\.svelte-kit/''',
+  # Captured marketplace pages for the scraper integration tests (gitignored).
+  '''(^|/)scraper_service/tests/integration/fixtures/''',
+
+  # Unit-test fixtures. Every value in these files is a made-up test string
+  # (Stripe sk_test_/whsec_test, "wrong-key-1234", pk_test_abc123, Google's
+  # published reCAPTCHA test site key).
+  '''(^|/)Tests/Unit/Services/PaymentServiceTests\.cs$''',
+  '''(^|/)Tests/Integration/Billing/BillingCharacterizationTests\.cs$''',
+  '''(^|/)frontend/src/lib/__tests__/config\.test\.ts$''',
+  '''(^|/)scraper_service/tests/test_auth_middleware\.py$''',
+  '''(^|/)scraper_service/tests/test_error_detection\.py$''',
+]
+regexes = [
+  # Throwaway credentials of the disposable integration and E2E compose stacks.
+  '''test-api-key-for-(integration-tests|e2e)''',
+  '''(test|e2e)-signing-secret-for-integration-tests-that-is-long-enough-1234567890''',
+  # A boat identifier in FamousVesselProfile.svelte
+  # (`activeKey === 'robin-knox-johnston-suhaili-1968'`) trips generic-api-key.
+  '''^robin-knox-johnston-suhaili-1968$''',
+]

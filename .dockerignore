@@ -1,0 +1,119 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# .NET build outputs (any depth — root + Tests/ + nested test projects)
+**/bin/
+**/obj/
+out/
+*.user
+*.userosscache
+*.sln.docstates
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio
+.vs/
+.vscode/
+*.suo
+.idea/
+
+# Node/Frontend (handled separately)
+**/node_modules/
+frontend/build/
+frontend/build-staging/
+frontend/.svelte-kit/
+
+# Python scraper (built via its own Dockerfile)
+scraper_service/
+python_scraper/
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Environment
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Documentation
+*.md
+README*
+docs/
+
+# Test artifacts
+TestResults/
+test/
+tests/
+
+# Dev/runtime state — bind-mounted at runtime, not part of build context.
+# dev-data/dp-keys/* is mode 700 and would fail context prep with
+# 'no permission to read from'; dev-data/models/* contains multi-GB
+# GGUFs the image doesn't need (managed llama-server containers
+# bind-mount the host path independently).
+dev-data/
+
+# Host wwwroot — the image builds its own /app/wwwroot/dist via the
+# multi-stage `COPY --from=frontend-build /frontend/build ./wwwroot/dist`.
+# The host wwwroot/ accumulates stale frontend builds, uploaded user
+# content, scraped images, and image-service caches that don't belong
+# in the image. The e2e backend container bind-mounts ./frontend/build
+# at runtime over /app/wwwroot/dist (see docker-compose.e2e.yml:260)
+# so the only thing host wwwroot/ contributes is bloat.
+wwwroot/
+
+# Autonomy task-system working state. Local-only journals, agent
+# transcripts, lock files. Never part of the deployed image.
+autonomy/
+.autonomy/
+
+# Playwright MCP browser-session artifacts (page snapshots, console
+# logs, traces). Local-only diagnostic output.
+.playwright-mcp/
+
+# Test result archives (TRX, screenshots, traces, videos)
+TestResults/
+
+# Caches that may live at repo root
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# NuGet
+*.nupkg
+packages/
+
+# Shell + build scripts
+*.ps1
+*.sh
+*.bat
+*.cmd
+
+# Deployment
+deploy/
+deployment/
+
+# Database files
+*.db
+*.sqlite
+*.mdf
+*.ldf

@@ -1,0 +1,1425 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import "tw-animate-css";
+@import "./base.css";
+
+/* Z-Index Layer System - Proper Hierarchy */
+:root {
+  --z-base: 1;
+  --z-content: 10;
+  --z-loading: 50;              /* Loading overlays BELOW controls */
+  --z-globe-controls: 100;      /* Globe/Map floating controls */
+  --z-globe-panels: 150;        /* Settings, layers, filter panels */
+  --z-sticky: 200;              /* Navbar, headers */
+  --z-dropdown: 300;            /* Dropdowns, UserMenu */
+  --z-overlay: 400;             /* Modals, overlays */
+  --z-popup: 500;               /* Boat popup, selection details */
+  --z-toast: 600;               /* Toasts, notifications */
+  --z-tooltip: 700;             /* Tooltips, hover cards */
+
+  /* Legacy support - gradually migrate away from these */
+  --z-modal: var(--z-overlay);
+}
+
+/* FOUC Prevention and Layout Shift Protection */
+html {
+  height: 100%;
+  /* Reserve scrollbar space to prevent layout shift */
+  overflow-y: scroll;
+  /* Smooth scrolling for anchor navigation */
+  scroll-behavior: smooth;
+}
+
+body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Start with opacity:0 but visibility:visible to maintain layout */
+  visibility: visible;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+/* Immediately show content - no waiting for fonts/JS */
+body.fonts-loaded,
+body.loaded {
+  opacity: 1;
+}
+
+/* Fallback: show content after a brief delay even if JS fails */
+@keyframes reveal-body {
+  to { opacity: 1; }
+}
+
+body {
+  animation: reveal-body 0.3s ease-out 0.1s forwards;
+}
+
+/* Prevent layout shifts during loading */
+.loading-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Prevent layout shift by ensuring initial dimensions */
+.admin-layout {
+  height: 100%;
+  min-height: 0;
+  contain: layout style;
+}
+
+/* Stable grid layout to prevent shifts */
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  contain: layout;
+}
+
+/* Prevent CLS (Cumulative Layout Shift) */
+.prevent-cls {
+  min-height: 1px;
+  contain: layout;
+}
+
+/* Smooth transitions for dynamic content */
+.smooth-transition {
+  transition: all 0.2s ease-in-out;
+  will-change: transform, opacity;
+}
+
+@layer base {
+  *, ::before, ::after {
+    border-color: hsl(var(--border));
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    /* Gradient position variables - required for Tailwind v3.4+ gradient stops */
+    --tw-gradient-from-position: ;
+    --tw-gradient-via-position: ;
+    --tw-gradient-to-position: ;
+  }
+  *:focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.5);
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* ==========================================
+   Theme Transition - Smooth dark/light switch
+   ==========================================
+   Two-layer approach:
+   1. View Transitions API (modern browsers) — crossfades the entire page
+   2. CSS property transitions — smooth color changes on all elements
+   3. Overlay fallback — covers the flash on older browsers
+   Zero overhead at rest — class only exists during switch.
+*/
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: background-color 700ms ease,
+              color 600ms ease,
+              border-color 600ms ease,
+              box-shadow 600ms ease,
+              fill 600ms ease,
+              stroke 600ms ease,
+              outline-color 600ms ease !important;
+}
+
+/* Exclude elements that should never transition (performance/correctness) */
+html.theme-transitioning .no-theme-transition,
+html.theme-transitioning .no-theme-transition *,
+html.theme-transitioning canvas,
+html.theme-transitioning video,
+html.theme-transitioning iframe,
+html.theme-transitioning [data-no-theme-transition],
+html.theme-transitioning .leaflet-tile-container,
+html.theme-transitioning .leaflet-tile,
+html.theme-transitioning .leaflet-map-pane,
+html.theme-transitioning img {
+  transition: none !important;
+}
+
+/*
+ * When theme-transitioning class is active, override the fast page-navigation
+ * View Transition (150ms) with a slower crossfade suited for theme switches.
+ */
+html.theme-transitioning::view-transition-old(root) {
+  animation: vt-theme-fade-out 500ms ease-in-out !important;
+}
+html.theme-transitioning::view-transition-new(root) {
+  animation: vt-theme-fade-in 500ms ease-in-out !important;
+  mix-blend-mode: normal;
+}
+@keyframes vt-theme-fade-out {
+  0% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.4; filter: brightness(0.85); }
+  100% { opacity: 0; filter: brightness(0.7); }
+}
+@keyframes vt-theme-fade-in {
+  0% { opacity: 0; filter: brightness(1.3); }
+  50% { opacity: 0.6; filter: brightness(1.1); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-duration: 0.01ms !important;
+  }
+  html.theme-transitioning::view-transition-old(root),
+  html.theme-transitioning::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Tailwind v4 utilities */
+.rounded-lg {
+  border-radius: 0.625rem;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.rounded-2xl {
+  border-radius: 1rem;
+}
+
+.rounded-3xl {
+  border-radius: 1.5rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+/* Loading spinner styles */
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 4px solid currentColor;
+  border-radius: 50%;
+  border-right-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: spin 1.5s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-sm {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-width: 2px;
+}
+
+.spinner-lg {
+  width: 2rem;
+  height: 2rem;
+  border-width: 3px;
+}
+
+.spinner-xl {
+  width: 3rem;
+  height: 3rem;
+  border-width: 4px;
+}
+
+/* Global Container Utilities - Must be defined globally to prevent CLS */
+.container-wide {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-wide {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-wide {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Scale container for larger displays */
+@media (min-width: 1600px) {
+  .container-wide {
+    max-width: 1540px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container-wide {
+    max-width: 1800px;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  .container-wide {
+    max-width: 2200px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 3200px) {
+  .container-wide {
+    max-width: 2800px;
+  }
+}
+
+/* Narrower container for form/text-focused pages — still scales for large screens
+   but stays more compact than container-wide to keep forms readable. */
+.container-content {
+  width: 100%;
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-content {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-content {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .container-content {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container-content {
+    max-width: 1400px;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  .container-content {
+    max-width: 1600px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 3200px) {
+  .container-content {
+    max-width: 1800px;
+  }
+}
+
+.container-narrow {
+  max-width: 56rem; /* 896px — optimal prose reading width */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-narrow {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Text gradient utility */
+.text-gradient {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shadow utilities for depth — stronger in light mode for card definition */
+.shadow-depth-1 {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06),
+              0 0 0 1px rgb(0 0 0 / 0.03);
+}
+
+.shadow-depth-2 {
+  box-shadow: 0 4px 8px -1px rgb(0 0 0 / 0.12), 0 2px 4px -2px rgb(0 0 0 / 0.08),
+              0 0 0 1px rgb(0 0 0 / 0.04);
+}
+
+.shadow-depth-3 {
+  box-shadow: 0 12px 20px -4px rgb(0 0 0 / 0.15), 0 4px 8px -4px rgb(0 0 0 / 0.1),
+              0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+.shadow-ocean {
+  box-shadow: 0 4px 14px 0 hsl(var(--primary) / 0.25);
+}
+
+.shadow-ocean-lg {
+  box-shadow: 0 8px 24px 0 hsl(var(--primary) / 0.35);
+}
+
+/* Dark mode shadows are subtler — dark bg provides natural depth */
+.dark .shadow-depth-1 {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.2), 0 1px 2px -1px rgb(0 0 0 / 0.15);
+}
+
+.dark .shadow-depth-2 {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.25), 0 2px 4px -2px rgb(0 0 0 / 0.15);
+}
+
+.dark .shadow-depth-3 {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2);
+}
+
+.range-slider-track {
+  /* Negative margin pulls container into parent's padding */
+  margin-left: -8px;
+  margin-right: -8px;
+  /* Compensating padding keeps content visually aligned */
+  padding-left: 8px;
+  padding-right: 8px;
+  /* Ensure thumb is never clipped */
+  overflow: visible;
+}
+
+/* Ensure range inputs fill available width */
+.range-slider-track input[type="range"] {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Base Boat Marker - CRITICAL: Must center on geographic point */
+.boat-marker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+  cursor: pointer;
+  pointer-events: auto;
+  /* NO transform - let Globe.gl handle positioning */
+}
+
+.boat-marker:hover {
+  transform: scale(1.3);
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.7));
+  z-index: 1000 !important;
+}
+
+.boat-marker.selected {
+  transform: scale(1.4);
+  filter: drop-shadow(0 0 15px var(--marker-color, #00aaff));
+}
+
+.boat-marker .marker-icon {
+  display: block;
+}
+
+/* Marker Tiers */
+.marker-premium .marker-icon {
+  filter: drop-shadow(0 0 8px gold);
+}
+
+.marker-premium::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid gold;
+  border-radius: 50%;
+  animation: premium-glow 2s infinite;
+  pointer-events: none;
+}
+
+.marker-featured {
+  position: relative;
+}
+
+.marker-featured::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: featured-pulse 1.5s infinite;
+  pointer-events: none;
+}
+
+.marker-bluewater .marker-icon {
+  filter: drop-shadow(0 0 6px #0ea5e9);
+}
+
+/* Price Drop Badge */
+.price-drop-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #22c55e;
+  color: white;
+  font-size: 8px;
+  font-weight: bold;
+  padding: 1px 3px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+/* Premium Ring */
+.premium-ring {
+  position: absolute;
+  inset: -6px;
+  border: 2px solid gold;
+  border-radius: 50%;
+  animation: premium-ring-pulse 2s infinite;
+  pointer-events: none;
+}
+
+/* Cluster Markers - CRITICAL: Must center on geographic point */
+.cluster-marker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  /* NO transform - let Globe.gl handle positioning */
+}
+
+.cluster-marker:hover {
+  transform: scale(1.2);
+}
+
+.cluster-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.cluster-count {
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  line-height: 1;
+}
+
+.cluster-ring {
+  position: absolute;
+  inset: -6px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: cluster-pulse 2s infinite;
+  pointer-events: none;
+}
+
+/* Sailboat Icon within marker */
+.boat-marker svg {
+  display: block;
+}
+
+/* Animations */
+@keyframes premium-glow {
+  0%, 100% { box-shadow: 0 0 5px gold, 0 0 10px rgba(255, 215, 0, 0.3); }
+  50% { box-shadow: 0 0 15px gold, 0 0 25px rgba(255, 215, 0, 0.5); }
+}
+
+@keyframes premium-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.4; }
+}
+
+@keyframes featured-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes cluster-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Spiderfied markers - enhanced radial expansion animation */
+.spiderfied-marker {
+  animation: spiderfy-pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1000 !important;
+}
+
+@keyframes spiderfy-pop-in {
+  0% {
+    transform: scale(0) translateY(10px);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) translateY(-2px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Active cluster indicator when spiderfied */
+.cluster-spiderfy-active::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px dashed rgba(14, 165, 233, 0.6);
+  border-radius: 50%;
+  animation: spiderfy-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes spiderfy-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+/* Smooth position transitions for animated markers */
+.boat-marker-element {
+  transition: transform 0.3s ease-out;
+}
+
+/* Cluster collapse animation when closing spiderfy */
+.cluster-collapsing {
+  animation: cluster-collapse 0.25s ease-in forwards;
+}
+
+@keyframes cluster-collapse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Leaflet spiderfied markers should stay visible */
+.leaflet-marker-icon.leaflet-interactive {
+  transition: transform 0.2s ease-out;
+}
+
+/* Spider leg line styling for Leaflet */
+.leaflet-overlay-pane svg path.leaflet-interactive {
+  stroke-linecap: round;
+}
+
+/* Prevent layout shift during spiderfy */
+.leaflet-marker-pane {
+  will-change: contents;
+}
+
+/* Pulse ring animation for clusters */
+.pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse-ring-anim 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-ring-anim {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.15); opacity: 0.1; }
+}
+
+/* Cluster tooltip on hover */
+.cluster-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px) scale(0.9);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Enhanced cluster hover effects */
+.cluster-marker:hover .cluster-circle {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cluster-marker:hover .cluster-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-8px) scale(1);
+}
+
+/* Float animation for empty state icons */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Interactive Animation Utilities */
+
+/* Hover lift - cards and clickable containers */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease-out;
+}
+.hover-lift:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px -4px rgb(0 0 0 / 0.12), 0 4px 8px -2px rgb(0 0 0 / 0.06);
+}
+.hover-lift:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.08);
+  transition-duration: 0.15s;
+}
+
+/* Dark mode hover-lift shadow variants */
+:is(.dark .hover-lift):hover {
+  box-shadow: 0 12px 32px -4px rgb(0 0 0 / 0.3), 0 4px 8px -2px rgb(0 0 0 / 0.2);
+}
+:is(.dark .hover-lift):active {
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.2);
+}
+
+/* Icon hover glow */
+.hover-icon {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease-out;
+}
+.hover-icon:hover {
+  transform: scale(1.1) rotate(3deg);
+  filter: brightness(1.1);
+}
+.hover-icon:active {
+  transform: scale(0.95);
+  transition-duration: 0.15s;
+}
+
+/* Button press feedback */
+.press-feedback {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.press-feedback:active {
+  transform: scale(0.95);
+}
+
+/* Magnetic hover effect for icons - subtle float toward cursor */
+.hover-magnetic {
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Smooth reveal for scroll-triggered content */
+.scroll-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.scroll-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Spring bounce for state changes (toggles, checkmarks) */
+@keyframes spring-bounce {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-spring {
+  animation: spring-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Stagger delay utilities for grid children */
+.stagger-1 { transition-delay: 50ms; }
+.stagger-2 { transition-delay: 100ms; }
+.stagger-3 { transition-delay: 150ms; }
+.stagger-4 { transition-delay: 200ms; }
+.stagger-5 { transition-delay: 250ms; }
+.stagger-6 { transition-delay: 300ms; }
+
+/* Reduced motion - disable all custom interactive animations */
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift, .hover-icon, .press-feedback, .hover-magnetic {
+    transition: none !important;
+  }
+  .hover-lift:hover, .hover-icon:hover {
+    transform: none !important;
+  }
+  .scroll-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .animate-spring {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pulse,
+  .animate-ping {
+    animation: none;
+  }
+
+  .transition-all {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode range input track styling */
+.dark input[type="range"]::-webkit-slider-runnable-track {
+  background-color: rgb(64 64 64);
+}
+.dark input[type="range"]::-moz-range-track {
+  background-color: rgb(64 64 64);
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out 150ms ease-in;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in 200ms ease-out;
+}
+
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Navbar slide-down on auth→app transition */
+::view-transition-old(app-navbar) {
+  animation: none;
+  display: none;
+}
+
+::view-transition-new(app-navbar) {
+  animation: vt-slide-down 250ms ease-out;
+}
+
+@keyframes vt-slide-down {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(app-navbar),
+  ::view-transition-new(app-navbar) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Hover Tooltip Card - Light Mode */
+.globe-hover-card {
+  background: hsl(var(--popover) / 0.98);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 0 0 1px hsl(var(--border));
+  min-width: 220px;
+  max-width: 280px;
+  pointer-events: none;
+}
+
+/* Dark mode enhancement */
+.dark .globe-hover-card {
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(14, 165, 233, 0.2);
+}
+
+.globe-hover-card img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.globe-hover-card .boat-title {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.globe-hover-card .boat-price {
+  color: hsl(var(--primary));
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.globe-hover-card .boat-location {
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.globe-hover-card .boat-specs {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+
+.globe-hover-card .deal-score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+
+.globe-hover-card .deal-score .stars {
+  display: flex;
+  gap: 2px;
+}
+
+.globe-hover-card .deal-score .star {
+  width: 10px;
+  height: 10px;
+  color: #facc15;
+}
+
+/* Leaflet controls - Light mode */
+.leaflet-control-zoom a {
+  background: hsl(var(--card) / 0.95) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+  transition: all 0.2s ease !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: hsl(var(--primary) / 0.15) !important;
+  color: hsl(var(--primary)) !important;
+}
+
+/* Leaflet controls - Dark mode */
+.dark .leaflet-control-zoom a {
+  background: rgba(15, 23, 42, 0.95) !important;
+  color: white !important;
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background: rgba(14, 165, 233, 0.3) !important;
+}
+
+/* Attribution - Light mode */
+.leaflet-control-attribution {
+  background: hsl(var(--card) / 0.9) !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.leaflet-control-attribution a {
+  color: hsl(var(--primary)) !important;
+}
+
+/* Attribution - Dark mode */
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.8) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #0ea5e9 !important;
+}
+
+/* Leaflet popup dark mode */
+.dark .leaflet-popup-content-wrapper {
+  background: hsl(0 0% 15%);
+  color: hsl(0 0% 90%);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+}
+
+.dark .leaflet-popup-tip {
+  background: hsl(0 0% 15%);
+}
+
+.dark .leaflet-popup-content a {
+  color: hsl(214 84% 58%);
+}
+
+/* Ensure markers are clickable above map */
+.leaflet-marker-pane {
+  z-index: 600;
+}
+
+.leaflet-popup-pane {
+  z-index: 700;
+}
+
+/* Smooth transitions for map interactions */
+.leaflet-fade-anim .leaflet-tile,
+.leaflet-fade-anim .leaflet-popup {
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* MarkerCluster - Light mode (softer ocean tint) */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: hsl(var(--primary) / 0.25) !important;
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background-color: hsl(var(--primary) / 0.85) !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+/* MarkerCluster - Dark mode (brighter ocean) */
+.dark .marker-cluster-small,
+.dark .marker-cluster-medium,
+.dark .marker-cluster-large {
+  background-color: rgba(14, 165, 233, 0.4) !important;
+}
+
+.dark .marker-cluster-small div,
+.dark .marker-cluster-medium div,
+.dark .marker-cluster-large div {
+  background-color: rgba(14, 165, 233, 0.8) !important;
+}
+
+/* Base button styling */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+  cursor: pointer;
+  border: 1px solid transparent;
+  outline: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Button sizes */
+.btn-sm {
+  height: 2.25rem;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  font-size: 0.875rem;
+}
+
+.btn-md {
+  height: 2.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  height: 2.75rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-size: 1rem;
+}
+
+.btn-icon {
+  height: 2.25rem;
+  width: 2.25rem;
+  padding: 0;
+}
+
+/* Primary variant - Ocean gradient */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-ocean-600) 0%, var(--color-aqua-600) 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 14px 0 rgba(9, 103, 210, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-ocean-700) 0%, var(--color-aqua-700) 100%);
+  box-shadow: 0 6px 20px 0 rgba(9, 103, 210, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary variant */
+.btn-secondary {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+
+.btn-secondary:hover {
+  background-color: hsl(var(--secondary) / 0.8);
+}
+
+/* Accent variant */
+.btn-accent {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.btn-accent:hover {
+  background-color: hsl(var(--accent) / 0.8);
+}
+
+/* Ghost variant */
+.btn-ghost {
+  background-color: transparent;
+  color: hsl(var(--foreground));
+}
+
+.btn-ghost:hover {
+  background-color: hsl(var(--muted));
+}
+
+/* Outline variant */
+.btn-outline {
+  background-color: transparent;
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.btn-outline:hover {
+  background-color: hsl(var(--muted));
+  border-color: hsl(var(--border));
+}
+
+/* Link variant */
+.btn-link {
+  background-color: transparent;
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Dark mode adjustments */
+.dark .btn-primary {
+  background: linear-gradient(135deg, var(--color-ocean-500) 0%, var(--color-aqua-500) 100%);
+}
+
+.dark .btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-ocean-400) 0%, var(--color-aqua-400) 100%);
+}
+
+.dark .btn-outline {
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.dark .btn-outline:hover {
+  background-color: hsl(var(--muted));
+}
+
+/* Wave shimmer - gradient underline animation for active nav items */
+@keyframes wave-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Boat rock - logo hover effect */
+@keyframes boat-rock {
+  0% { transform: rotate(0deg) scale(1.05); }
+  25% { transform: rotate(-3deg) scale(1.05); }
+  50% { transform: rotate(2deg) scale(1.05); }
+  75% { transform: rotate(-1deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1.05); }
+}
+
+/* Dropdown enter animation */
+@keyframes dropdown-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Star twinkle - opacity oscillation for theme toggle stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Cloud drift - horizontal movement for theme toggle clouds */
+@keyframes cloud-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+
+/* Tilde bob - gentle vertical bounce for footer separators */
+@keyframes tilde-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Sun pulse - glow oscillation for theme toggle sun orb */
+@keyframes sun-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 10px rgba(255, 200, 0, 0.6),
+      0 0 20px rgba(255, 160, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 14px rgba(255, 200, 0, 0.8),
+      0 0 28px rgba(255, 160, 0, 0.4);
+  }
+}
+
+/* Bubble rise - ocean footer particle effect */
+@keyframes bubble-rise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.35; }
+  100% { transform: translateY(-45px) scale(0.6); opacity: 0; }
+}
+
+/* Reduced motion - disable navbar/footer animations */
+@media (prefers-reduced-motion: reduce) {
+  .nav-active-bar {
+    animation: none !important;
+  }
+
+  .browse-dropdown {
+    animation: none !important;
+  }
+
+  .nav-logo:hover .relative.p-2 {
+    animation: none !important;
+  }
+
+  /* Disable new animations */
+  .star,
+  .cloud,
+  .tilde-sep {
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * The Voyage — journey timeline utilities
+ * Category-based accent bars and icon-bubble gradients used by
+ * JourneyEventCard.svelte and the hero globe waypoint markers.
+ * Static classes only — Tailwind JIT cannot process dynamic class names.
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+.journey-card-accent-sighting     { background: linear-gradient(90deg, #38bdf8, #22d3ee); }
+.journey-card-accent-interest     { background: linear-gradient(90deg, #fb7185, #f472b6); }
+.journey-card-accent-hail         { background: linear-gradient(90deg, #fb923c, #ef4444); }
+.journey-card-accent-boarding     { background: linear-gradient(90deg, #34d399, #14b8a6); }
+.journey-card-accent-sea-trial    { background: linear-gradient(90deg, #14b8a6, #22d3ee); }
+.journey-card-accent-provisioning { background: linear-gradient(90deg, #a78bfa, #c084fc); }
+.journey-card-accent-commendation { background: linear-gradient(90deg, #fbbf24, #facc15); }
+.journey-card-accent-system       { background: linear-gradient(90deg, #94a3b8, #64748b); }
+
+.journey-bubble-sighting     { background: linear-gradient(135deg, #38bdf8, #22d3ee); }
+.journey-bubble-interest     { background: linear-gradient(135deg, #fb7185, #f472b6); }
+.journey-bubble-hail         { background: linear-gradient(135deg, #fb923c, #ef4444); }
+.journey-bubble-boarding     { background: linear-gradient(135deg, #34d399, #14b8a6); }
+.journey-bubble-sea-trial    { background: linear-gradient(135deg, #14b8a6, #22d3ee); }
+.journey-bubble-provisioning { background: linear-gradient(135deg, #a78bfa, #c084fc); }
+.journey-bubble-commendation { background: linear-gradient(135deg, #fbbf24, #facc15); }
+.journey-bubble-system       { background: linear-gradient(135deg, #94a3b8, #64748b); }
+
+/* Sailboat marker styling (Phase 6) — no pointer events, hardware-accelerated. */
+.journey-sailboat-icon { pointer-events: none; will-change: transform; }
+.journey-sailboat-icon .boat-wrapper { transform-box: fill-box; }
+
+/* Waypoint pulse halo */
+@keyframes journey-waypoint-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50%      { transform: scale(1.4); opacity: 0.15; }
+}
+.journey-waypoint-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: journey-waypoint-pulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Splash burst for live-arriving waypoints */
+@keyframes journey-splash {
+  0%   { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.journey-new-splash { animation: journey-splash 900ms ease-out forwards; }
+
+/* Logbook day-header typography — "ship's log" feel */
+.journey-day-header {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* HUD readout (lat/lng, bearing, nearest port) overlaid on the globe */
+.journey-hud {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: rgba(0, 0, 0, 0.55);
+  color: #e2f3ff;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Sail sway + hull bob (Phase 6 — applied to the SVG sailboat) */
+@keyframes journey-sail-sway {
+  0%, 100% { transform: skewX(-2deg) scaleY(1); }
+  50%      { transform: skewX(1deg)  scaleY(0.98); }
+}
+@keyframes journey-hull-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-waypoint-pulse::before,
+  .journey-new-splash {
+    animation: none !important;
+  }
+}
+
+/* Atlas glossary links inside article prose */
+.atlas-glossary-link {
+  text-decoration: none !important;
+  border-bottom: 1.5px dotted rgba(14, 165, 233, 0.5);
+  color: inherit !important;
+  transition: border-color 0.2s, color 0.2s;
+  cursor: help;
+}
+
+.atlas-glossary-link:hover {
+  border-bottom-color: rgb(14, 165, 233);
+  color: rgb(14, 165, 233) !important;
+}
+
+.dark .atlas-glossary-link {
+  border-bottom-color: rgba(56, 189, 248, 0.4);
+}
+
+.dark .atlas-glossary-link:hover {
+  border-bottom-color: rgb(56, 189, 248);
+  color: rgb(56, 189, 248) !important;
+}
+
+/* Atlas article callout boxes — styled blockquotes */
+.prose blockquote {
+  border-left-width: 4px;
+  border-left-color: rgb(14, 165, 233); /* ocean-500 */
+  background: rgba(14, 165, 233, 0.05);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  font-style: normal;
+}
+
+.prose blockquote p {
+  margin: 0;
+  color: inherit;
+}
+
+:is(.dark) .prose blockquote {
+  background: rgba(14, 165, 233, 0.08);
+  border-left-color: rgb(56, 189, 248); /* sky-400 */
+}
+
+/* Bold formulas/key takeaways in blockquotes */
+.prose blockquote strong {
+  color: rgb(14, 165, 233);
+}
+
+:is(.dark) .prose blockquote strong {
+  color: rgb(125, 211, 252);
+}

@@ -1,0 +1,442 @@
+# SailNexus local home-server deployment (Cloudflare Tunnel + GHCR + Watchtower).
+#
+# Requirements: Docker & Docker Compose, ~8GB RAM, ~50GB disk, Cloudflare account,
+# domain registered with Cloudflare.
+#
+# Usage:
+#   ./scripts/local-deploy/generate-secrets.sh
+#   docker compose --env-file config/local-deploy.env --env-file .env \
+#     -f docker-compose.local.yml up -d
+#
+# CI/CD: push to GitHub → GitHub Actions builds images to GHCR → Watchtower
+# pulls new images on a 300s poll. Compose-file changes (env vars,
+# healthchecks, depends_on) DO NOT flow through Watchtower — those require
+# an operator to `git pull` on BFG and run `scripts/local-deploy/redeploy.ps1`
+# once the matching commit lands on main.
+
+services:
+  # WATCHTOWER - Auto-updates containers when new images are pushed
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: sailnexus-watchtower
+    restart: "no"
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_POLL_INTERVAL=300
+      - WATCHTOWER_INCLUDE_STOPPED=false
+      - WATCHTOWER_REVIVE_STOPPED=false
+      - WATCHTOWER_ROLLING_RESTART=true
+      - WATCHTOWER_TIMEOUT=120s
+      - WATCHTOWER_NOTIFICATIONS=shoutrrr
+      - WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL}
+      - DOCKER_API_VERSION=1.44
+      # Only watch containers with BOTH the enable label AND the sailnexus scope
+      - WATCHTOWER_LABEL_ENABLE=true
+      - WATCHTOWER_SCOPE=sailnexus
+      # Reduce log noise - only show warnings and errors
+      - WATCHTOWER_DEBUG=false
+      # GHCR authentication for pulling private images (Windows Docker Desktop compatible)
+      - REPO_USER=${GITHUB_USERNAME}
+      - REPO_PASS=${GITHUB_PAT}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - sailnexus-frontend
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
+      - "com.centurylinklabs.watchtower.scope=sailnexus"
+
+  # CLOUDFLARE TUNNEL - Secure External Access
+  # This is the ONLY way external traffic reaches your services
+  # No ports are exposed on your router - completely secure
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: sailnexus-tunnel
+    restart: "no"
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+      # Force HTTP/2 (TCP) transport. Default is QUIC (UDP), but Docker Desktop
+      # on Windows caps the UDP receive buffer at ~416 KiB — well below the
+      # 7 MiB QUIC asks for — which drops packets on POST bodies and causes
+      # Cloudflare-edge 502s after a ~3s upstream-read timeout. HTTP/2 over TCP
+      # has no such buffer pressure and is the recommended transport when QUIC
+      # can't hit its required buffer sizes.
+      - TUNNEL_TRANSPORT_PROTOCOL=http2
+    networks:
+      - sailnexus-frontend
+    depends_on:
+      - backend
+
+  # FRONTEND & BACKEND
+  # ASP.NET Core Backend (serves both API and frontend)
+  backend:
+    image: ghcr.io/${GITHUB_USERNAME}/sailnexus-backend:latest
+    container_name: sailnexus-backend
+    restart: "no"
+    env_file:
+      - .env
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:80
+      # Database connections
+      # MARS disabled: EF's savepoint-based transaction rollback doesn't work with MARS.
+      # Any code that needs nested enumeration must materialize with ToListAsync() first.
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=SailboatNexus;User ID=sa;Password=${SQL_SA_PASSWORD};TrustServerCertificate=True;
+      - ConnectionStrings__IdentityConnection=Server=sqlserver;Database=SailboatNexus_Identity;User ID=sa;Password=${SQL_SA_PASSWORD};TrustServerCertificate=True;
+      - ConnectionStrings__RedisConnection=redis:6379,password=${REDIS_PASSWORD}
+      # Internal service URLs
+      - PythonScraperService__BaseUrl=http://scraper:8001
+      - PythonScraperService__ApiKey=${PYTHON_SCRAPER_API_KEY}
+      - PythonScraperService__SigningSecret=${PYTHON_SCRAPER_SIGNING_SECRET}
+      - FlareSolverr__BaseUrl=http://flaresolverr:8191
+      - Qdrant__Url=http://qdrant:6333
+      # LLM endpoints are the Llm__LocalServer__* / Llm__EmbeddingServer__*
+      # keys further down (the seeder turns them into LlmServer rows).
+      # JWT & Security
+      - Jwt__Key=${JWT_SECRET_KEY}
+      - Jwt__Issuer=SailboatNexus
+      - Jwt__Audience=SailboatNexusUsers
+      - Jwt__ExpiryMinutes=1440
+      # Email (optional - configure if needed)
+      - SendGrid__ApiKey=${SENDGRID_API_KEY}
+      # Stripe (subscription management)
+      - Stripe__SecretKey=${STRIPE_SECRET_KEY}
+      - Stripe__PublishableKey=${STRIPE_PUBLISHABLE_KEY}
+      - Stripe__WebhookSecret=${STRIPE_WEBHOOK_SECRET}
+      # Application (non-secret; defaults live in appsettings / DB)
+      - RedisCacheSettings__ConnectionString=redis:6379,password=${REDIS_PASSWORD}
+      - RedisCacheSettings__InstanceName=SailboatNexus
+      # Image Storage
+      - ImageStorage__Type=Local
+      - ImageStorage__LocalPath=/app/wwwroot/images
+      - ImageStorage__LocalUrl=/images
+      # Security
+      - Security__EnableRateLimiting=true
+      - Security__MaxRequestsPerMinute=100
+      # Data Protection keys (persisted across container rebuilds)
+      - DATAPROTECTION_KEYS_PATH=/app/keys
+      # Application URL (used for CORS and self-referencing links)
+      - App__BaseUrl=https://sailboatnexus.com
+      # Admin Credentials (for initial setup)
+      - DEFAULT_ADMIN_EMAIL=${ADMIN_EMAIL}
+      - DEFAULT_ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      # Allow admin database operations (reset, clear, reseed) in production
+      - DatabaseAdmin__AllowDestructiveOperations=true
+      # Managed LLM runtime — DISABLED in the reference deployment. Generation
+      # goes through an external LLM gateway (see Llm:LocalServer:Url below).
+      # Docker socket + llm-models volume stay mounted in case the operator
+      # flips Enabled back on later via the admin UI without a redeploy.
+      - ManagedLlm__Enabled=false
+      - ManagedLlm__DockerSocketPath=/var/run/docker.sock
+      - ManagedLlm__ModelsPathOnBackend=/models
+      - ManagedLlm__ModelsVolumeName=llm-models
+      - ManagedLlm__LlmNetworkName=sailnexus-llm
+      # Generation (text / tools / vision): an OpenAI-compatible gateway,
+      # asking for the 'fleet-default' alias. The gateway owns KV budgets and
+      # queueing across its backends, so SailNexus never picks a node itself.
+      # The seeder upserts this as the "Local Llama" row. Set LLM_GATE_URL
+      # (see .env.example); the default is a documented placeholder host.
+      - Llm__LocalServer__Url=${LLM_GATE_URL:-http://llm-gate.example.internal:1236}
+      - Llm__LocalServer__Model=${LLM_GATE_MODEL:-fleet-default}
+      # Embeddings go DIRECT to the embedding server (LLM_EMBED_URL), not
+      # through the gateway. Seeded as the "Local Embed" row.
+      - Llm__EmbeddingServer__Url=${LLM_EMBED_URL:-http://llm-embed.example.internal:1234}
+      - Llm__EmbeddingServer__Model=${LLM_EMBED_MODEL:-text-embedding-nomic-embed-text-v1.5}
+      # SearXNG metasearch for the LLM web-search tools (see .env.example).
+      - SEARXNG_BASE_URL=${SEARXNG_BASE_URL:-}
+      - SEARXNG_STALE_BASE_URLS=${SEARXNG_STALE_BASE_URLS:-}
+      - LLM_RETIRED_SEED_URLS=${LLM_RETIRED_SEED_URLS:-}
+    volumes:
+      # Host bind mount so scraped boat images survive backend container
+      # rebuilds. A named volume was previously used here but got wiped in
+      # practice during image pulls on the local deployment host.
+      - ./dev-data/boat-images:/app/wwwroot/images
+      - backend-logs:/app/logs
+      - dataprotection-keys:/app/keys
+      # Managed LLM runtime: mount docker socket (read-write needed to create
+      # child containers) and the shared model volume so downloaded GGUF files
+      # reach the spawned llama-server containers without a round trip.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - llm-models:/models
+    networks:
+      - sailnexus-frontend
+      - sailnexus-backend
+      - sailnexus-data
+      - sailnexus-llm
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # /api/health/live is a sub-10ms liveness probe gated on
+      # IMigrationReadySignal (returns 503 with reason
+      # ef_migrations_not_yet_applied while EF migrations are still
+      # being applied — see HealthController.GetLiveness). We use it
+      # rather than /health (the heavier service-discovery sweep) so
+      # depends_on:service_healthy consumers don't flap during first-
+      # boot when SQL Server is doing its master-DB upgrade. start_period
+      # of 180s covers worst-case first boot on a fresh sqlserver-data
+      # volume (master upgrade ~9 min + EF migrations + Hangfire init).
+      test: ["CMD", "curl", "-fsS", "http://localhost:80/api/health/live"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+      - "com.centurylinklabs.watchtower.scope=sailnexus"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 512M
+
+  # PYTHON SCRAPER SERVICE
+  # NOTE: ALL configuration (LLM, service URLs, thresholds, etc.) comes from
+  # the DATABASE via the .NET API. Only bootstrap credentials are set here.
+  scraper:
+    image: ghcr.io/${GITHUB_USERNAME}/sailnexus-scraper:latest
+    container_name: sailnexus-scraper
+    restart: "no"
+    environment:
+      # --- BOOTSTRAP ONLY ---
+      # ALL other config (LLM URLs, service URLs, etc.) comes from DATABASE via .NET API
+      - PYTHON_SERVICE_PORT=8001
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - ENVIRONMENT=production
+      # Backend URL - Python fetches ALL config from here
+      - ASPNET_BASE_URL=http://backend:80
+      # Security credentials (bootstrap only)
+      - PYTHON_SCRAPER_API_KEY=${PYTHON_SCRAPER_API_KEY}
+      - REQUEST_SIGNING_SECRET=${PYTHON_SCRAPER_SIGNING_SECRET}
+      # Redis auth (used to connect to redis://redis:6379 from DB config)
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    ports:
+      # Expose to host for local development when running .NET backend outside Docker
+      - "127.0.0.1:8001:8001"
+    volumes:
+      # Share host fixtures with container (bind mount so host fixtures are visible)
+      - ./scraper_service/tests/integration/fixtures:/app/tests/integration/fixtures
+      - ./scraper_service/data/seed_data:/app/data/seed_data
+    networks:
+      - sailnexus-frontend
+      - sailnexus-backend
+      - sailnexus-data
+      # Reach managed llama-server containers by Docker DNS name; see
+      # docker-compose.yml comment for rationale.
+      - sailnexus-llm
+    depends_on:
+      backend:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      flaresolverr:
+        condition: service_healthy
+    healthcheck:
+      # Scraper bootstrap fetches /api/config/bootstrap/python from the
+      # backend with up to 10 retries. Worst-case bootstrap (backend mid-
+      # warm-up) takes ~30s. Plus the scraper's own service_health probes
+      # of redis/qdrant/flaresolverr (each up to 30s). Generous start_period
+      # absorbs that without flapping unhealthy. Matches dev compose.
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+      - "com.centurylinklabs.watchtower.scope=sailnexus"
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+
+  # SUPPORTING SERVICES
+  # FlareSolverr - Cloudflare bypass for scraping
+  # IMPORTANT: TZ and LANG must match the browser fingerprint locale/timezone
+  # that stealth injection uses (America/New_York + en_US). Mismatch is a
+  # strong Cloudflare bot signal on its own.
+  # Byparr (Cloudflare-bypass solver) — FlareSolverr-/v1-compatible, Camoufox-based.
+  # Service name kept `flaresolverr` so DNS (http://flaresolverr:8191) stays valid;
+  # only the image changed. Byparr ignores FlareSolverr's BROWSER_TIMEOUT (the
+  # Python client sends per-request maxTimeout).
+  flaresolverr:
+    image: ghcr.io/thephaseless/byparr:latest
+    container_name: sailnexus-flaresolverr
+    init: true
+    shm_size: "2gb"            # Camoufox/Firefox needs a large /dev/shm
+    restart: "no"
+    environment:
+      - TZ=America/New_York
+      - LANG=en_US.UTF-8
+    networks:
+      - sailnexus-frontend
+      - sailnexus-backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8191/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s   # Camoufox cold-boot is slower than FlareSolverr
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+
+  # Qdrant - Vector Database for semantic search
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: sailnexus-qdrant
+    restart: "no"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__HTTP_PORT=6333
+      - QDRANT__SERVICE__GRPC_PORT=6334
+      - QDRANT__LOG_LEVEL=INFO
+    networks:
+      - sailnexus-data
+    healthcheck:
+      # Qdrant 1.x images ship without curl/wget/nc — the only available
+      # network probe in the container is bash's /dev/tcp redirection.
+      # Probes the raw HTTP port (6333) being open; the container's
+      # `/healthz` endpoint requires a real HTTP client we don't have.
+      # If qdrant binds the port but the actor system is dead, this
+      # probe still succeeds — that hasn't been an observed failure
+      # mode and matches what dev compose has used for months.
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+
+  # DATA LAYER
+  # SQL Server Express - Main Database
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sailnexus-sqlserver
+    restart: "no"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SQL_SA_PASSWORD:?SQL_SA_PASSWORD is required}
+      - MSSQL_PID=Express
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+      - sqlserver-backup:/var/opt/mssql/backup
+    networks:
+      - sailnexus-data
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -C -Q "SELECT 1" -b -o /dev/null
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 1G
+
+  # Redis - Caching & Session Store
+  redis:
+    image: redis:7-alpine
+    container_name: sailnexus-redis
+    restart: "no"
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD}
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    volumes:
+      - redis-data:/data
+    networks:
+      - sailnexus-data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+        reservations:
+          memory: 64M
+
+# NETWORKS - Isolated for Security
+networks:
+  # Frontend network - only cloudflared and backend
+  sailnexus-frontend:
+    driver: bridge
+    internal: false
+
+  # Backend network - internal services
+  sailnexus-backend:
+    driver: bridge
+    internal: true
+
+  # Data network - databases only
+  sailnexus-data:
+    driver: bridge
+    internal: true
+
+  # LLM network - backend ↔ spawned llama-server containers.
+  # Declared as `external: true` so the .NET orchestrator's
+  # EnsureNetworkAsync AND compose cooperate: whichever starts first
+  # creates it, the other joins idempotently. Name is pinned literal
+  # (no compose project-prefix) because the orchestrator uses the
+  # literal name when attaching spawned containers.
+  # If the network does not yet exist: `docker network create sailnexus-llm`.
+  sailnexus-llm:
+    external: true
+    name: sailnexus-llm
+
+# VOLUMES - Persistent Data
+volumes:
+  sqlserver-data:
+    driver: local
+  sqlserver-backup:
+    driver: local
+  redis-data:
+    driver: local
+  qdrant-data:
+    driver: local
+  backend-logs:
+    driver: local
+  dataprotection-keys:
+    driver: local
+  # GGUF model files — shared between backend (download target, read-write)
+  # and spawned llama-server containers (read-only mount at /models).
+  # Pin the volume name explicitly so Compose does NOT prefix it with the
+  # project name. ManagedLlmOrchestrator passes the bare name `llm-models`
+  # when spawning llama siblings; without `name:` Compose creates
+  # `<project>_llm-models` for the backend, producing two distinct volumes
+  # and models downloaded by the backend never reach the llama containers.
+  # `external: true` so Compose never tries to manage this volume itself.
+  # It's pre-created once on the host and kept stable across stack recreates.
+  # Create it with: `docker volume create llm-models` (one-time).
+  llm-models:
+    name: llm-models
+    external: true

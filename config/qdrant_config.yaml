@@ -1,0 +1,85 @@
+# Qdrant Configuration for SailNexus
+# Optimized for semantic search and vector clustering
+
+log_level: INFO
+
+storage:
+  # Storage location
+  storage_path: /qdrant/storage
+  
+  # Snapshots
+  snapshots_path: /qdrant/snapshots
+  snapshots_config:
+    # Create snapshot every 6 hours
+    snapshots_per_day: 4
+    # Keep snapshots for 7 days
+    snapshot_recovery: true
+  
+  # Performance settings
+  performance:
+    max_segment_size: 100000
+    index_threshold: 20000
+    payload_m: 16
+    indexing_threshold: 20000
+    
+  # Memory mapping
+  mmap_threshold: 1000000
+  
+  # Optimizations for embeddings
+  optimizers:
+    # Number of threads for optimization
+    max_optimization_threads: 2
+    # Optimization interval in seconds
+    optimization_timeout_sec: 60
+    # Delete expired data
+    deleted_threshold: 0.2
+    # Vacuum minimum space
+    vacuum_min_vector_number: 1000
+    # Default vector size for new collections
+    default_segment_number: 2
+
+service:
+  # HTTP API
+  http_port: 6333
+  host: 0.0.0.0
+  
+  # gRPC API  
+  grpc_port: 6334
+  
+  # CORS settings for web access
+  enable_cors: true
+  cors_origins:
+    - "*"
+  
+  # API key authentication (optional)
+  # api_key: ${QDRANT_API_KEY}
+  
+  # Request limits
+  max_request_size_mb: 32
+  max_workers: 4
+
+# Cluster settings (for future scaling)
+cluster:
+  enabled: false
+  # node_id: 1
+  # bootstrap_timeout_sec: 5
+
+# Development/Debug settings  
+debug: false
+
+# Telemetry (disable for privacy)
+telemetry_disabled: true
+
+# Memory efficiency for small deployments
+hnsw_config:
+  m: 16
+  ef_construct: 200
+  full_scan_threshold: 10000
+  max_indexing_threads: 2
+  on_disk: false
+
+# Quantization for memory savings
+quantization_config:
+  scalar:
+    type: int8
+    always_ram: true

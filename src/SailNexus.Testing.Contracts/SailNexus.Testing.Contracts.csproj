@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      Shared contracts between the production backend (SailNexus.csproj
+      hosts the seeder + controller) and the E2E test process
+      (Tests/SailNexus.Tests.E2E.csproj consumes the snapshot DTO).
+
+      The whole point of a separate assembly is so both sides reference
+      the exact same record types — JSON round-trips become trivial,
+      and a wire-shape break shows up at compile time on the side that
+      didn't update, not at runtime in CI.
+
+      No application dependencies (no EF, no ASP.NET, no Logging, no
+      anything). Pure data carriers.
+    -->
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <RootNamespace>SailNexus.Testing.Contracts</RootNamespace>
+    <AssemblyName>SailNexus.Testing.Contracts</AssemblyName>
+  </PropertyGroup>
+
+</Project>
