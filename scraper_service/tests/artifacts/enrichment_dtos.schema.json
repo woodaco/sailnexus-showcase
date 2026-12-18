@@ -1,0 +1,339 @@
+{
+  "EnrichmentRequestPayload": {
+    "$defs": {
+      "EnrichmentScope": {
+        "description": "Mirror of ``SailNexus.Models.Enrichment.EnrichmentScope`` (C# int enum).",
+        "enum": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "title": "EnrichmentScope",
+        "type": "integer"
+      }
+    },
+    "description": "Mirror of ``EnrichmentRequestPayload`` record.",
+    "properties": {
+      "captureDom": {
+        "default": false,
+        "title": "Capturedom",
+        "type": "boolean"
+      },
+      "correlationId": {
+        "title": "Correlationid",
+        "type": "string"
+      },
+      "jobId": {
+        "title": "Jobid",
+        "type": "integer"
+      },
+      "make": {
+        "title": "Make",
+        "type": "string"
+      },
+      "model": {
+        "title": "Model",
+        "type": "string"
+      },
+      "scope": {
+        "$ref": "#/$defs/EnrichmentScope"
+      },
+      "year": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Year"
+      }
+    },
+    "required": [
+      "correlationId",
+      "jobId",
+      "scope",
+      "make",
+      "model"
+    ],
+    "title": "EnrichmentRequestPayload",
+    "type": "object"
+  },
+  "EnrichmentResultPayload": {
+    "$defs": {
+      "EnrichmentOutcome": {
+        "description": "Mirror of ``SailNexus.DTOs.Enrichment.EnrichmentOutcome`` (C# int enum).",
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "title": "EnrichmentOutcome",
+        "type": "integer"
+      },
+      "SailboatDataMatchDto": {
+        "description": "Mirror of ``SailboatDataMatchDto`` record.\n\n``id`` is always 0 on the Python side \u2014 .NET generates its own PKs\nwhen persisting. ``dom_capture_id`` is always None in this transport\n(DOM capture persistence goes through .NET).",
+        "properties": {
+          "canonicalName": {
+            "title": "Canonicalname",
+            "type": "string"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "domCaptureId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Domcaptureid"
+          },
+          "id": {
+            "default": 0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "sourceSlug": {
+            "title": "Sourceslug",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "title": "Sourceurl",
+            "type": "string"
+          },
+          "specs": {
+            "$ref": "#/$defs/SailboatDataSpecs"
+          }
+        },
+        "required": [
+          "canonicalName",
+          "sourceUrl",
+          "sourceSlug",
+          "confidence",
+          "rank",
+          "specs"
+        ],
+        "title": "SailboatDataMatchDto",
+        "type": "object"
+      },
+      "SailboatDataSpecs": {
+        "description": "Mirror of ``SailboatDataSpecs`` record. US units (feet / lbs / sq ft).",
+        "properties": {
+          "ballastLbs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ballastlbs"
+          },
+          "beamFt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Beamft"
+          },
+          "builder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Builder"
+          },
+          "designer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Designer"
+          },
+          "displacementLbs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Displacementlbs"
+          },
+          "draftFt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Draftft"
+          },
+          "firstYearBuilt": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Firstyearbuilt"
+          },
+          "hullType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hulltype"
+          },
+          "lastYearBuilt": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lastyearbuilt"
+          },
+          "lengthOverallFt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lengthoverallft"
+          },
+          "lengthWaterlineFt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lengthwaterlineft"
+          },
+          "rigType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rigtype"
+          },
+          "sailAreaSqFt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sailareasqft"
+          }
+        },
+        "title": "SailboatDataSpecs",
+        "type": "object"
+      }
+    },
+    "description": "Mirror of ``EnrichmentResultPayload`` record.",
+    "properties": {
+      "correlationId": {
+        "title": "Correlationid",
+        "type": "string"
+      },
+      "failureReason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Failurereason"
+      },
+      "jobId": {
+        "title": "Jobid",
+        "type": "integer"
+      },
+      "matches": {
+        "items": {
+          "$ref": "#/$defs/SailboatDataMatchDto"
+        },
+        "title": "Matches",
+        "type": "array"
+      },
+      "outcome": {
+        "$ref": "#/$defs/EnrichmentOutcome"
+      }
+    },
+    "required": [
+      "correlationId",
+      "jobId",
+      "outcome",
+      "matches"
+    ],
+    "title": "EnrichmentResultPayload",
+    "type": "object"
+  }
+}

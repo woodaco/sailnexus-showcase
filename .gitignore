@@ -119,6 +119,7 @@ BenchmarkDotNet.Artifacts/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+!scraper_service/tests/artifacts/
 
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt
